@@ -47,6 +47,13 @@ button{font:inherit}
 .note h1 em{font-style:normal;color:#304778}
 .note p{font-size:13px;line-height:1.55;margin:25px 0 0;color:#50566a}
 .note .scribble{font-size:11px;font-weight:800;color:#304778;margin-top:16px}
+.postit{position:absolute;left:8%;bottom:18%;width:270px;padding:22px 22px 24px;background:#ffe98a;color:#51451f;box-shadow:3px 8px 18px rgba(15,20,35,.22);transform:rotate(2.2deg);z-index:3;border-radius:2px 2px 5px 2px}
+.postit:after{content:"";position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 17px 17px;border-color:transparent transparent rgba(185,151,49,.35) transparent}
+.postit-pin{position:absolute;top:-8px;left:50%;width:13px;height:13px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,#bd5547 18%,#8d302b 75%);box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.postit-label{font-size:9px;font-weight:850;letter-spacing:.14em;color:#9b7830;margin-bottom:12px}
+.postit p{margin:0;font-family:"Segoe Print","Comic Sans MS",cursive;font-size:15px;line-height:1.55;font-weight:600}
+.postit strong{font-weight:800;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+@media(max-width:700px){.postit{left:5%;bottom:105px;width:min(245px,68vw);padding:16px 17px 18px}.postit p{font-size:12px}.postit-label{font-size:8px;margin-bottom:8px}}
 .dock-wrap{position:absolute;z-index:100;bottom:13px;left:50%;transform:translateX(-50%);padding:7px 9px 5px;border-radius:22px;background:rgba(247,248,255,.43);border:1px solid rgba(255,255,255,.55);backdrop-filter:blur(24px);box-shadow:0 9px 30px rgba(16,22,45,.17)}
 .dock{height:62px;display:flex;align-items:end;gap:7px}
 .app{width:53px;height:53px;border:0;border-radius:14px;cursor:pointer;position:relative;display:grid;place-items:center;box-shadow:0 5px 10px rgba(16,20,35,.2),inset 0 1px 1px rgba(255,255,255,.35);transition:transform .18s var(--ease),filter .18s}
@@ -301,6 +308,12 @@ button{font:inherit}
   <button class="folder" data-folder="identite"><i class="folder-icon" style="--folder:#eea9bd"></i><span>Mes projets et réalisations</span></button>
  </section>
  
+
+ <aside class="postit" aria-label="Conseil de navigation">
+  <div class="postit-pin" aria-hidden="true"></div>
+  <div class="postit-label">PETIT CONSEIL</div>
+  <p>Si vous souhaitez avoir un aperçu de mon travail, cliquez sur le dossier <strong>« Mes projets et réalisations »</strong>.</p>
+ </aside>
 
  <section class="dock-wrap" aria-label="Dock">
   <div class="dock" id="dock">
