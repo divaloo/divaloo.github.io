@@ -209,6 +209,7 @@ button{font:inherit}
 .window.about-mode .identity-signature{margin-top:14px;padding-top:0;width:min(100%,220px)}
 .window.about-mode .identity-signature img{max-height:68px}
 .window.about-mode .identity-portrait{padding:0;justify-content:center}
+.window.about-mode .traffic .close,.window.about-mode .traffic .min,#skills-window .traffic .close,#skills-window .traffic .min{visibility:hidden;pointer-events:none}
 .window.about-mode .portrait-frame{width:min(100%,225px)}
 @media(max-width:700px){
  #finder{height:min(650px,calc(100dvh - 100px))}
@@ -481,6 +482,7 @@ imageWindow.querySelector('.close').addEventListener('click',closeImage);
 imageWindow.querySelector('.min').addEventListener('click',closeImage);
 imageWindow.querySelector('.max').addEventListener('click',()=>imageWindow.classList.toggle('expanded'));
 function closeWindow(){
+ if(finder.classList.contains('about-mode'))return;
  if(!finder.classList.contains('open'))return;
  finder.classList.add('closing');finder.classList.remove('open');
  closeTimer=setTimeout(()=>{finder.classList.remove('closing');finder.style.setProperty('--origin-x','50%');finder.style.setProperty('--origin-y','90%');},400);
@@ -552,8 +554,8 @@ bar.addEventListener('pointermove',e=>{if(!drag)return;const x=Math.max(12,Math.
 bar.addEventListener('pointerup',()=>{drag=null;finder.style.transition=''});bar.addEventListener('pointercancel',()=>{drag=null;finder.style.transition=''});
 
 const skillsWindow=document.getElementById('skills-window');
-document.getElementById('skills-close').addEventListener('click',()=>skillsWindow.classList.remove('open'));
-document.getElementById('skills-min').addEventListener('click',()=>skillsWindow.classList.remove('open'));
+document.getElementById('skills-close').addEventListener('click',()=>{});
+document.getElementById('skills-min').addEventListener('click',()=>{});
 document.getElementById('skills-max').addEventListener('click',()=>skillsWindow.classList.toggle('expanded'));
 const skillsBar=document.getElementById('skills-titlebar');let skillsDrag=null;
 skillsBar.addEventListener('pointerdown',e=>{if(e.target.closest('.traffic'))return;const r=skillsWindow.getBoundingClientRect();skillsDrag={x:e.clientX-r.left,y:e.clientY-r.top};skillsWindow.style.transition='none';skillsBar.setPointerCapture(e.pointerId)});
