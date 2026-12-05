@@ -268,20 +268,6 @@ button{font:inherit}
 }
 
 
-/* Les fenêtres À propos et Compétences conservent leur taille et leur disposition d'origine.
-   Contact reprend les mêmes dimensions sans déplacer les deux autres fenêtres. */
-#contact-window{left:50%;top:50%;width:min(650px,calc(50vw - 34px));height:min(610px,calc(100dvh - 110px));z-index:22}
-#contact-window .finder-body{grid-template-columns:1fr}
-#contact-window .sidebar{display:none}
-#contact-window .file-area{padding:0;overflow:auto;background:#f8f6f0}
-#contact-window .about-content{height:100%;overflow:auto}
-@media(max-width:900px){
- #contact-window{left:50%;width:48vw}
-}
-@media(max-width:650px){
- #contact-window{left:50%;top:52%;width:calc(100vw - 24px);height:43dvh}
- #contact-window .file-area{padding:18px 14px}
-}
 </style>
 </head>
 <body>
