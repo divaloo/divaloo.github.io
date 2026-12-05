@@ -274,6 +274,7 @@ button{font:inherit}
  .skill-chips{gap:5px}
  .skill-chip{font-size:9px;padding:6px 7px}
 }
+ @media(max-width:650px){
  /* Fiche À propos : même composition horizontale que sur ordinateur, adaptée à l'écran mobile */
  #finder.about-mode{left:50%!important;top:50%!important;width:calc(100vw - 16px)!important;height:calc(100dvh - 92px)!important;max-height:calc(100dvh - 92px)}
  #finder.about-mode .titlebar{height:38px;min-height:38px}
@@ -300,6 +301,7 @@ button{font:inherit}
  /* Boutons fermer et réduire cliquables sur les fenêtres mobiles */
  #finder.about-mode .traffic .close,#finder.about-mode .traffic .min,#skills-window .traffic .close,#skills-window .traffic .min{visibility:visible;pointer-events:auto;cursor:pointer}
  #finder.about-mode .traffic button,#skills-window .traffic button{touch-action:manipulation}
+ }
 
 
 
