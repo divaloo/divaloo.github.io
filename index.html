@@ -338,6 +338,18 @@ button{font:inherit}
  .desktop-label{bottom:68px;left:10px;font-size:7px}
 }
 
+
+/* Raccourcis d'applications réservés au bureau mobile */
+.mobile-shortcut{display:none}
+@media(max-width:650px){
+ .postit{display:none!important}
+ .desktop-icons{grid-template-columns:repeat(3,68px);justify-items:center;gap:14px 7px}
+ .mobile-shortcut{width:68px;min-height:67px;padding:2px 1px;border:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;font:600 9px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center;text-shadow:0 2px 7px rgba(0,0,0,.8);cursor:pointer}
+ .shortcut-icon{width:43px;height:43px;border-radius:11px;display:grid;place-items:center;font-size:17px;font-weight:800;box-shadow:0 4px 10px rgba(0,0,0,.24),inset 0 1px 1px rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.5)}
+ .about-shortcut-icon{background:linear-gradient(145deg,#f7e5d1,#c49b70);color:#654a31;font-family:Georgia,serif}
+ .skills-shortcut-icon{background:linear-gradient(145deg,#d9e8ff,#738fc9);color:#fff;font-size:23px}
+ .mobile-shortcut:active .shortcut-icon{transform:scale(.94)}
+}
 </style>
 </head>
 <body>
@@ -367,8 +379,10 @@ button{font:inherit}
   <div class="scribble">Une vision créative de la communication</div>
  </section>
 
- <section class="desktop-icons" aria-label="Dossiers du bureau">
+ <section class="desktop-icons" aria-label="Dossiers et applications du bureau">
   <button class="folder" data-folder="identite"><i class="folder-icon" style="--folder:#eea9bd"></i><span>Mes projets et réalisations</span></button>
+  <button class="mobile-shortcut" id="mobile-about-shortcut" type="button" aria-label="Ouvrir À propos"><span class="shortcut-icon about-shortcut-icon">VG</span><span>À propos</span></button>
+  <button class="mobile-shortcut" id="mobile-skills-shortcut" type="button" aria-label="Ouvrir Mes compétences"><span class="shortcut-icon skills-shortcut-icon">✦</span><span>Mes compétences</span></button>
  </section>
  
 
@@ -639,8 +653,18 @@ skillsBar.addEventListener('pointermove',e=>{if(!skillsDrag)return;const x=Math.
 skillsBar.addEventListener('pointerup',()=>{skillsDrag=null;skillsWindow.style.transition=''});
 skillsBar.addEventListener('pointercancel',()=>{skillsDrag=null;skillsWindow.style.transition=''});
 
-// Afficher directement la fiche de présentation et les compétences sur le bureau au chargement.
-openInfo('about',null); // accueil automatique
+// Sur mobile, les fenêtres restent fermées au démarrage : elles se lancent depuis leurs raccourcis.
+if(window.matchMedia('(max-width: 650px)').matches){
+ finder.classList.remove('open');
+ skillsWindow.classList.remove('open');
+ document.getElementById('mobile-about-shortcut').addEventListener('click',e=>openInfo('about',e.currentTarget));
+ document.getElementById('mobile-skills-shortcut').addEventListener('click',()=>{
+  skillsWindow.classList.add('open');
+  skillsWindow.style.left='50%';skillsWindow.style.top='50%';skillsWindow.style.transform='translate(-50%,-50%)';
+ });
+}else{
+ openInfo('about',null);
+}
 </script>
 </body>
 </html>
