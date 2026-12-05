@@ -173,6 +173,13 @@ button{font:inherit}
 @media(max-width:700px){.identity-card{grid-template-columns:minmax(0,1fr) minmax(125px,.7fr);gap:15px;padding:24px 18px}.identity-fact{grid-template-columns:58px 1fr;gap:6px}.identity-fact strong,.identity-fact a{font-size:11px}.identity-name{font-size:clamp(42px,8vw,60px)!important}.identity-portrait{padding-bottom:25px}}
 @media(max-width:520px){.identity-card{grid-template-columns:1fr;gap:20px;padding:24px 20px}.identity-portrait{grid-row:1;padding:0 0 18px;align-items:flex-end}.portrait-frame{width:min(44%,160px);margin-left:auto;aspect-ratio:4/5}.portrait-caption{position:absolute;left:0;bottom:25px;max-width:48%;text-align:left;line-height:1.6}.portrait-index{bottom:0}.identity-copy{grid-row:2}.identity-name{margin-top:20px!important}.identity-signature{margin-top:24px}}
 
+
+/* Présentation affichée dès l'arrivée sur le bureau */
+#welcome-overlay{display:none!important}
+.window.about-mode .finder-body{grid-template-columns:1fr}
+.window.about-mode .sidebar{display:none}
+.window.about-mode .file-area{padding:0;overflow:auto;background:#f8f6f0}
+
 </style>
 </head>
 <body>
@@ -285,6 +292,7 @@ function openWindow(key,origin){
  document.querySelectorAll('.folder').forEach(x=>x.setAttribute('aria-expanded',x.dataset.folder===key?'true':'false'));
 }
 function renderFolder(title,items,crumb,origin){
+ finder.classList.remove('about-mode');
  document.getElementById('window-title').textContent=title;
  document.getElementById('breadcrumb').textContent=crumb;
  document.getElementById('file-count').textContent=items.length+' éléments';
@@ -360,6 +368,7 @@ finder.querySelector('.max').addEventListener('click',()=>finder.classList.toggl
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openInfo(b.dataset.open,b)));
 
 function openInfo(which,origin){
+ finder.classList.toggle('about-mode',which==='about');
  const title=which==='about'?'À propos':'Contact';
  document.getElementById('window-title').textContent=title;
  document.getElementById('breadcrumb').innerHTML='Bureau &nbsp; › &nbsp; '+title;
@@ -415,6 +424,9 @@ const bar=document.getElementById('finder-titlebar');let drag=null;
 bar.addEventListener('pointerdown',e=>{if(e.target.closest('.traffic'))return;const r=finder.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};finder.style.transition='none';bar.setPointerCapture(e.pointerId)});
 bar.addEventListener('pointermove',e=>{if(!drag)return;const x=Math.max(12,Math.min(innerWidth-finder.offsetWidth-12,e.clientX-drag.x));const y=Math.max(45,Math.min(innerHeight-finder.offsetHeight-90,e.clientY-drag.y));finder.style.left=x+'px';finder.style.top=y+'px';finder.style.transform='none'});
 bar.addEventListener('pointerup',()=>{drag=null;finder.style.transition=''});bar.addEventListener('pointercancel',()=>{drag=null;finder.style.transition=''});
+// Afficher directement la fiche de présentation sur le bureau au chargement.
+document.getElementById('welcome-overlay')?.remove();
+openInfo('about',null); // accueil automatique
 </script>
 </body>
 </html>
