@@ -28,7 +28,7 @@ button{font:inherit}
 .menu button{border:0;background:none;color:inherit;cursor:pointer;padding:6px 2px;font-size:12px}
 .menu button:hover{color:#3158c9}.status{opacity:.78}
 .desktop-label{position:absolute;left:34px;bottom:112px;color:rgba(255,255,255,.82);text-shadow:0 2px 8px rgba(0,0,0,.6);font-size:10px;font-weight:800;letter-spacing:.18em}
-.desktop-icons{position:absolute;top:72px;right:30px;display:grid;grid-template-columns:repeat(3,94px);gap:24px 18px;z-index:2}
+.desktop-icons{position:absolute;top:72px;right:30px;display:grid;grid-template-columns:94px;justify-items:end;gap:24px 18px;z-index:2}
 .folder{width:94px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.75);padding:3px;border-radius:12px}
 .folder:hover,.folder:focus-visible{background:rgba(255,255,255,.23);outline:1px solid rgba(255,255,255,.3)}
 .folder-icon{width:62px;height:47px;position:relative;filter:drop-shadow(0 5px 4px rgba(24,29,48,.2));transition:transform .2s var(--ease)}
@@ -298,8 +298,6 @@ button{font:inherit}
 
  <section class="desktop-icons" aria-label="Dossiers du bureau">
   <button class="folder" data-folder="identite"><i class="folder-icon" style="--folder:#eea9bd"></i><span>Mes projets et réalisations</span></button>
-  <button class="folder" data-folder="radio"><i class="folder-icon" style="--folder:#9ecce0"></i><span>Mes formations</span></button>
-  <button class="folder" data-folder="portfolio"><i class="folder-icon" style="--folder:#f0b47c"></i><span>À propos</span></button>
  </section>
  
 
