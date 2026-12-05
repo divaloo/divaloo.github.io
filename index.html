@@ -183,6 +183,14 @@ button{font:inherit}
 .window.about-mode .sidebar{display:none}
 .window.about-mode .file-area{padding:0;overflow:auto;background:#f8f6f0}
 
+
+/* Portrait sans cadre, fond ni légende */
+.identity-portrait{padding:0!important}
+.portrait-frame{display:block;width:auto!important;max-width:100%;height:auto;aspect-ratio:auto;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;overflow:visible!important}
+.portrait-frame:before,.portrait-frame:after,.portrait-frame>span{display:none!important;content:none!important}
+.portrait-frame img{position:static;width:auto;height:auto;max-width:100%;max-height:440px;object-fit:contain;display:block}
+@media(max-width:520px){.identity-portrait{grid-row:1;padding:0!important;align-items:flex-end}.portrait-frame{width:auto!important;max-width:100%}.portrait-frame img{max-height:300px}}
+
 </style>
 </head>
 <body>
@@ -404,8 +412,7 @@ function openInfo(which,origin){
    </div>
   </div>
   <div class="identity-portrait">
-   <div class="portrait-frame"><img src="PhotoVAL.png" alt="Portrait illustré de Valentin Gollion"><span>VALENTIN GOLLION</span></div>
-   <div class="portrait-caption">L’IMAGE DERRIÈRE LES IDÉES</div>
+   <div class="portrait-frame"><img src="PhotoVAL.png" alt="Portrait illustré de Valentin Gollion"></div>
   </div>
  </section>`;
  else panel.innerHTML='<h2>On se parle ?</h2><p>Vous souhaitez me recontacter, vous avez reçu ma candidature et souhaitez en parler avec moi ? Mes coordonnées sont juste ici :</p><div class="contact-links"><a href="mailto:valentin.gollion@outlook.com">M’envoyer un e-mail ↗</a><a href="https://www.linkedin.com/in/valentin-gollion/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div><div class="contact-details"><a href="tel:+33769023762">07 69 02 37 62</a><a href="mailto:valentin.gollion@outlook.com">VALENTIN.GOLLION@OUTLOOK.COM</a><span>60 AVENUE SIDOINE APOLLINAIRE<br>69009 LYON</span></div>';
