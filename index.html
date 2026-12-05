@@ -274,30 +274,33 @@ button{font:inherit}
  .skill-chips{gap:5px}
  .skill-chip{font-size:9px;padding:6px 7px}
 }
- /* Fenêtre À propos agrandie et fiche compacte, sans défilement */
+ /* Fiche À propos : même composition horizontale que sur ordinateur, adaptée à l'écran mobile */
  #finder.about-mode{left:50%!important;top:50%!important;width:calc(100vw - 16px)!important;height:calc(100dvh - 92px)!important;max-height:calc(100dvh - 92px)}
  #finder.about-mode .titlebar{height:38px;min-height:38px}
  #finder.about-mode .file-area{padding:0!important;overflow:hidden!important}
- #finder.about-mode .about-content{padding:5px 8px!important;height:100%;overflow:hidden!important}
- #finder.about-mode .identity-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(82px,.38fr);align-items:center;gap:7px;padding:5px 2px;height:100%;min-height:0}
- #finder.about-mode .identity-copy{min-width:0}
- #finder.about-mode .identity-heading{gap:7px;margin:0}
- #finder.about-mode .identity-logo{width:34px;height:34px}
- #finder.about-mode .identity-name,#finder.about-mode .identity-firstname{font-size:clamp(22px,6vw,31px)!important;line-height:.98}
- #finder.about-mode .identity-rule{margin:8px 0 7px}
- #finder.about-mode .identity-facts{gap:5px}
- #finder.about-mode .identity-fact{grid-template-columns:43px minmax(0,1fr);gap:4px;align-items:start}
+ #finder.about-mode .about-content{padding:0!important;height:100%;overflow:hidden!important}
+ #finder.about-mode .identity-card{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(88px,.65fr);align-items:center;gap:10px;padding:12px 10px;height:100%;min-height:0}
+ #finder.about-mode .identity-copy{min-width:0;min-height:0}
+ #finder.about-mode .identity-heading{gap:8px;margin:0}
+ #finder.about-mode .identity-logo{width:clamp(30px,8vw,42px);height:clamp(30px,8vw,42px)}
+ #finder.about-mode .identity-heading-text{gap:3px}
+ #finder.about-mode .identity-name,#finder.about-mode .identity-firstname{font-size:clamp(21px,6vw,32px)!important;line-height:.92!important}
+ #finder.about-mode .identity-rule{margin:10px 0 8px}
+ #finder.about-mode .identity-facts{gap:clamp(5px,1.2vh,9px)}
+ #finder.about-mode .identity-fact{grid-template-columns:42px minmax(0,1fr);gap:4px;align-items:start}
  #finder.about-mode .identity-label{font-size:7px;letter-spacing:.08em}
- #finder.about-mode .identity-fact strong,#finder.about-mode .identity-fact a{font-size:9px;line-height:1.2;overflow-wrap:anywhere}
- #finder.about-mode .about-linkedin{margin-top:9px}
+ #finder.about-mode .identity-fact strong,#finder.about-mode .identity-fact a{font-size:clamp(8px,2.4vw,10px);line-height:1.25;overflow-wrap:anywhere;word-break:normal}
+ #finder.about-mode .about-linkedin{margin-top:10px}
  #finder.about-mode .about-linkedin a{padding:5px 8px;font-size:9px}
- #finder.about-mode .identity-signature{width:min(100%,125px);margin-top:7px}
- #finder.about-mode .identity-signature img{max-height:36px}
- #finder.about-mode .identity-portrait{grid-column:2;grid-row:1;align-self:center;justify-content:center;padding:0!important}
- #finder.about-mode .portrait-frame{width:100%;max-width:125px}
- #finder.about-mode .portrait-frame img{max-height:180px;width:100%;object-fit:contain}
- /* Boutons fermer/réduire actifs sur mobile */
- #finder.about-mode .traffic .close,#finder.about-mode .traffic .min,#skills-window .traffic .close,#skills-window .traffic .min{visibility:visible;pointer-events:auto}
+ #finder.about-mode .identity-signature{width:min(100%,135px);margin-top:10px;padding-top:0}
+ #finder.about-mode .identity-signature img{max-height:38px;width:100%;object-fit:contain;object-position:left center}
+ #finder.about-mode .identity-portrait{grid-column:2;grid-row:1;align-self:center;justify-content:center;min-width:0;padding:0!important}
+ #finder.about-mode .portrait-frame{width:100%;max-width:155px;margin:0;aspect-ratio:4/5}
+ #finder.about-mode .portrait-frame img{max-height:210px;width:100%;height:100%;object-fit:contain}
+ /* Boutons fermer et réduire cliquables sur les fenêtres mobiles */
+ #finder.about-mode .traffic .close,#finder.about-mode .traffic .min,#skills-window .traffic .close,#skills-window .traffic .min{visibility:visible;pointer-events:auto;cursor:pointer}
+ #finder.about-mode .traffic button,#skills-window .traffic button{touch-action:manipulation}
+
 
 
 
@@ -597,7 +600,7 @@ imageWindow.querySelector('.close').addEventListener('click',closeImage);
 imageWindow.querySelector('.min').addEventListener('click',closeImage);
 imageWindow.querySelector('.max').addEventListener('click',()=>imageWindow.classList.toggle('expanded'));
 function closeWindow(){
- if(finder.classList.contains('about-mode'))return;
+ if(finder.classList.contains('about-mode')&&!window.matchMedia('(max-width: 650px)').matches)return;
  if(!finder.classList.contains('open'))return;
  finder.classList.add('closing');finder.classList.remove('open');
  closeTimer=setTimeout(()=>{finder.classList.remove('closing');finder.style.setProperty('--origin-x','50%');finder.style.setProperty('--origin-y','90%');},400);
@@ -669,8 +672,14 @@ bar.addEventListener('pointermove',e=>{if(!drag)return;const x=Math.max(12,Math.
 bar.addEventListener('pointerup',()=>{drag=null;finder.style.transition=''});bar.addEventListener('pointercancel',()=>{drag=null;finder.style.transition=''});
 
 const skillsWindow=document.getElementById('skills-window');
-document.getElementById('skills-close').addEventListener('click',()=>{});
-document.getElementById('skills-min').addEventListener('click',()=>{});
+function closeSkillsWindow(){
+ if(!window.matchMedia('(max-width: 650px)').matches)return;
+ skillsWindow.classList.add('closing');
+ skillsWindow.classList.remove('open','expanded');
+ setTimeout(()=>skillsWindow.classList.remove('closing'),400);
+}
+document.getElementById('skills-close').addEventListener('click',closeSkillsWindow);
+document.getElementById('skills-min').addEventListener('click',closeSkillsWindow);
 document.getElementById('skills-max').addEventListener('click',()=>skillsWindow.classList.toggle('expanded'));
 const skillsBar=document.getElementById('skills-titlebar');let skillsDrag=null;
 skillsBar.addEventListener('pointerdown',e=>{if(e.target.closest('.traffic'))return;const r=skillsWindow.getBoundingClientRect();skillsDrag={x:e.clientX-r.left,y:e.clientY-r.top};skillsWindow.style.transition='none';skillsBar.setPointerCapture(e.pointerId)});
