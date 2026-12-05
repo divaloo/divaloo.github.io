@@ -191,6 +191,11 @@ button{font:inherit}
 .portrait-frame img{position:static;width:auto;height:auto;max-width:100%;max-height:440px;object-fit:contain;display:block}
 @media(max-width:520px){.identity-portrait{grid-row:1;padding:0!important;align-items:flex-end}.portrait-frame{width:auto!important;max-width:100%}.portrait-frame img{max-height:300px}}
 
+
+/* Signature manuscrite fournie */
+.identity-signature{display:block;width:min(100%,260px);margin-top:24px}
+.identity-signature img{display:block;width:100%;height:auto;max-height:90px;object-fit:contain;object-position:left center}
+
 </style>
 </head>
 <body>
@@ -403,12 +408,8 @@ function openInfo(which,origin){
     <div class="identity-fact"><span class="identity-label">SITE</span><a href="https://divaloo.github.io" target="_blank" rel="noreferrer">divaloo.github.io ↗</a></div>
     <div class="identity-fact"><span class="identity-label">LIEU</span><strong>Lyon et alentours</strong></div>
    </div>
-   <div class="identity-signature" aria-label="Signature Valentin Gollion">
-    <svg viewBox="0 0 360 92" role="img" aria-label="Signature stylisée">
-     <path d="M12 61 C25 30 33 18 39 22 C45 27 20 69 29 72 C37 76 54 38 62 43 C67 46 49 69 57 72 C65 76 78 46 85 48 C91 50 78 69 86 72 C96 76 112 43 121 45 C130 48 109 70 119 73 C129 77 146 40 155 43 C163 47 142 69 151 73 C162 79 183 48 192 49 C199 50 185 70 195 73 C205 77 217 49 227 49 C236 50 222 71 233 73 C245 76 258 49 267 51 C276 54 259 72 271 74 C286 77 300 48 310 51 C318 54 302 68 312 71 C322 74 333 65 346 57" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-     <path d="M16 82 C104 76 218 85 345 77" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
-    </svg>
-    <span>Valentin Gollion</span>
+   <div class="identity-signature" aria-label="Signature manuscrite Valentin Gollion">
+    <img src="Signature%20manuscrite%20Valentin%20GOLLION.png" alt="Signature manuscrite de Valentin Gollion">
    </div>
   </div>
   <div class="identity-portrait">
