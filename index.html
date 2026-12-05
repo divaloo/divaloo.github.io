@@ -196,6 +196,54 @@ button{font:inherit}
 .identity-signature{display:block;width:min(100%,260px);margin-top:24px}
 .identity-signature img{display:block;width:100%;height:auto;max-height:90px;object-fit:contain;object-position:left center}
 
+
+/* Deux fenêtres ouvertes côte à côte sur le bureau */
+#finder{left:73%;top:52%;width:min(650px,calc(50vw - 34px));height:min(610px,calc(100dvh - 110px))}
+#skills-window{left:27%;top:52%;width:min(650px,calc(50vw - 34px));height:min(610px,calc(100dvh - 110px));z-index:21}
+.skills-body{padding:26px 28px 30px;overflow:auto;background:linear-gradient(145deg,#fbfbfd,#f1f3f8);flex:1}
+.skills-kicker{font-size:9px;font-weight:800;letter-spacing:.16em;color:#9298a8;margin:0 0 7px}
+.skills-heading{font-size:25px;letter-spacing:-.055em;margin:0 0 20px;color:#252a3b}
+.skills-section{margin:0 0 23px}
+.skills-section-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.skills-section-head span{font-size:10px;font-weight:800;letter-spacing:.12em;color:#62697b}
+.skills-section-head:after{content:"";height:1px;background:#dfe2e9;flex:1}
+.training-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.training-card{min-height:75px;display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid #e7e9ef;border-radius:12px;background:#fff;box-shadow:0 3px 12px #20243708}
+.training-card img{width:43px;height:43px;object-fit:contain;flex:none}
+.training-card strong{display:block;font-size:11px;line-height:1.35;color:#303548}
+.training-card small{display:block;font-size:9px;color:#9298a7;margin-top:4px}
+.skill-chips{display:flex;flex-wrap:wrap;gap:8px}
+.skill-chip{display:flex;align-items:center;gap:8px;padding:9px 11px;background:#fff;border:1px solid #e7e9ef;border-radius:10px;font-size:11px;font-weight:650;color:#3b4154;box-shadow:0 3px 10px #20243706}
+.skill-chip i{width:7px;height:7px;border-radius:3px;background:var(--chip,#6476c8);display:inline-block}
+.skill-foot{font-size:9px;color:#9aa0ad;margin-top:18px;letter-spacing:.04em}
+@media(max-width:900px){
+ #finder{left:74%;width:48vw}
+ #skills-window{left:26%;width:48vw}
+ .skills-body{padding:19px 16px}
+ .training-grid{grid-template-columns:1fr}
+ .training-card{min-height:62px}
+ .skills-heading{font-size:21px}
+ .skill-chip{font-size:10px;padding:8px}
+}
+@media(max-width:650px){
+ #finder{left:50%;top:28%;width:calc(100vw - 24px);height:43dvh}
+ #skills-window{left:50%;top:73%;width:calc(100vw - 24px);height:43dvh}
+ #finder .finder-body{grid-template-columns:1fr}
+ #finder .sidebar{display:none}
+ #finder .file-area{padding:18px 14px}
+ .skills-body{padding:14px}
+ .skills-heading{font-size:18px;margin-bottom:12px}
+ .skills-section{margin-bottom:14px}
+ .training-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .training-card{padding:7px;gap:7px;min-height:58px}
+ .training-card img{width:29px;height:29px}
+ .training-card strong{font-size:9px}
+ .training-card small{font-size:8px}
+ .skills-section-head{margin-bottom:8px}
+ .skill-chips{gap:5px}
+ .skill-chip{font-size:9px;padding:6px 7px}
+}
+
 </style>
 </head>
 <body>
@@ -262,6 +310,47 @@ button{font:inherit}
     <div class="file-count" id="file-count">6 éléments</div>
     <div class="files" id="files"></div>
    </div>
+  </div>
+ </section>
+
+
+ <section class="window skills-window open" id="skills-window" role="dialog" aria-modal="false" aria-label="Fenêtre Mes compétences">
+  <header class="titlebar" id="skills-titlebar">
+   <div class="traffic"><button class="close" id="skills-close" aria-label="Fermer"></button><button class="min" id="skills-min" aria-label="Réduire"></button><button class="max" id="skills-max" aria-label="Agrandir"></button></div>
+   <span class="window-title">Mes compétences</span><span class="window-tools">▦ &nbsp; ⇅</span>
+  </header>
+  <div class="skills-body">
+   <p class="skills-kicker">VALENTIN GOLLION · PROFIL CRÉATIF</p>
+   <h2 class="skills-heading">MES COMPÉTENCES</h2>
+   <section class="skills-section">
+    <div class="skills-section-head"><span>FORMATIONS &amp; CERTIFICATIONS</span></div>
+    <div class="training-grid">
+     <article class="training-card"><img src="GOOGLEDIGITALACTIVE.avif" alt="Google Digital Active"><div><strong>Google Digital Active</strong><small>Certification digitale</small></div></article>
+     <article class="training-card"><img src="ECOLEDELAVOIX.avif" alt="L’École de la Voix"><div><strong>L’École de la Voix</strong><small>Formation voix</small></div></article>
+     <article class="training-card"><img src="TOSA.avif" alt="TOSA"><div><strong>TOSA Graphics</strong><small>Certification Graphiste</small></div></article>
+     <article class="training-card"><img src="TUTO.avif" alt="Tuto.com"><div><strong>Tuto.com</strong><small>Formation Graphiste</small></div></article>
+    </div>
+   </section>
+   <section class="skills-section">
+    <div class="skills-section-head"><span>LOGICIELS MAÎTRISÉS</span></div>
+    <div class="skill-chips">
+     <span class="skill-chip"><i style="--chip:#6b55d9"></i>Canva</span>
+     <span class="skill-chip"><i style="--chip:#31a8ff"></i>Photoshop</span>
+     <span class="skill-chip"><i style="--chip:#9999ff"></i>Premiere Pro</span>
+     <span class="skill-chip"><i style="--chip:#ff9a00"></i>Illustrator</span>
+     <span class="skill-chip"><i style="--chip:#24c5a5"></i>CapCut</span>
+    </div>
+   </section>
+   <section class="skills-section">
+    <div class="skills-section-head"><span>RÉSEAUX SOCIAUX</span></div>
+    <div class="skill-chips">
+     <span class="skill-chip"><i style="--chip:#e84b86"></i>Instagram</span>
+     <span class="skill-chip"><i style="--chip:#242424"></i>TikTok</span>
+     <span class="skill-chip"><i style="--chip:#2677d8"></i>Facebook</span>
+     <span class="skill-chip"><i style="--chip:#1684bd"></i>LinkedIn</span>
+    </div>
+   </section>
+   <div class="skill-foot">CRÉATIVITÉ · DESIGN · COMMUNICATION DIGITALE</div>
   </div>
  </section>
 
@@ -437,7 +526,18 @@ const bar=document.getElementById('finder-titlebar');let drag=null;
 bar.addEventListener('pointerdown',e=>{if(e.target.closest('.traffic'))return;const r=finder.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};finder.style.transition='none';bar.setPointerCapture(e.pointerId)});
 bar.addEventListener('pointermove',e=>{if(!drag)return;const x=Math.max(12,Math.min(innerWidth-finder.offsetWidth-12,e.clientX-drag.x));const y=Math.max(45,Math.min(innerHeight-finder.offsetHeight-90,e.clientY-drag.y));finder.style.left=x+'px';finder.style.top=y+'px';finder.style.transform='none'});
 bar.addEventListener('pointerup',()=>{drag=null;finder.style.transition=''});bar.addEventListener('pointercancel',()=>{drag=null;finder.style.transition=''});
-// Afficher directement la fiche de présentation sur le bureau au chargement.
+
+const skillsWindow=document.getElementById('skills-window');
+document.getElementById('skills-close').addEventListener('click',()=>skillsWindow.classList.remove('open'));
+document.getElementById('skills-min').addEventListener('click',()=>skillsWindow.classList.remove('open'));
+document.getElementById('skills-max').addEventListener('click',()=>skillsWindow.classList.toggle('expanded'));
+const skillsBar=document.getElementById('skills-titlebar');let skillsDrag=null;
+skillsBar.addEventListener('pointerdown',e=>{if(e.target.closest('.traffic'))return;const r=skillsWindow.getBoundingClientRect();skillsDrag={x:e.clientX-r.left,y:e.clientY-r.top};skillsWindow.style.transition='none';skillsBar.setPointerCapture(e.pointerId)});
+skillsBar.addEventListener('pointermove',e=>{if(!skillsDrag)return;const x=Math.max(12,Math.min(innerWidth-skillsWindow.offsetWidth-12,e.clientX-skillsDrag.x));const y=Math.max(45,Math.min(innerHeight-skillsWindow.offsetHeight-90,e.clientY-skillsDrag.y));skillsWindow.style.left=x+'px';skillsWindow.style.top=y+'px';skillsWindow.style.transform='none'});
+skillsBar.addEventListener('pointerup',()=>{skillsDrag=null;skillsWindow.style.transition=''});
+skillsBar.addEventListener('pointercancel',()=>{skillsDrag=null;skillsWindow.style.transition=''});
+
+// Afficher directement la fiche de présentation et les compétences sur le bureau au chargement.
 document.getElementById('welcome-overlay')?.remove();
 openInfo('about',null); // accueil automatique
 </script>
