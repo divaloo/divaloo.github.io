@@ -267,6 +267,26 @@ button{font:inherit}
  .skill-chip{font-size:9px;padding:6px 7px}
 }
 
+
+/* Fenêtres À propos, Contact et Compétences indépendantes et ouvertes ensemble */
+#finder{left:83%;top:52%;width:min(540px,35vw);height:min(610px,calc(100dvh - 110px));z-index:23}
+#contact-window{left:17%;top:52%;width:min(540px,35vw);height:min(610px,calc(100dvh - 110px));z-index:22}
+#skills-window{left:50%;top:52%;width:min(540px,35vw);height:min(610px,calc(100dvh - 110px));z-index:21}
+#contact-window .finder-body{grid-template-columns:1fr}
+#contact-window .sidebar{display:none}
+#contact-window .file-area{padding:0;overflow:auto;background:#f8f6f0}
+#contact-window .about-content{height:100%;overflow:auto}
+@media(max-width:900px){
+ #finder{left:75%;width:46vw}
+ #contact-window{left:25%;width:46vw}
+ #skills-window{left:50%;top:80%;width:46vw}
+}
+@media(max-width:650px){
+ #finder{left:50%;top:27%;width:calc(100vw - 24px);height:40dvh}
+ #contact-window{left:50%;top:52%;width:calc(100vw - 24px);height:40dvh}
+ #skills-window{left:50%;top:77%;width:calc(100vw - 24px);height:40dvh}
+ #contact-window .file-area{padding:18px 14px}
+}
 </style>
 </head>
 <body>
@@ -400,6 +420,22 @@ const projects={
  ]},
 };
 const finder=document.getElementById('finder'),filesEl=document.getElementById('files'),toast=document.getElementById('toast');
+const contactWindow=finder.cloneNode(true);
+contactWindow.id='contact-window';
+contactWindow.classList.remove('about-mode','open','closing','expanded');
+contactWindow.classList.add('contact-mode','contact-window');
+contactWindow.setAttribute('aria-label','Fenêtre Contact');
+contactWindow.querySelector('#window-title').id='contact-window-title';
+contactWindow.querySelector('#breadcrumb').id='contact-breadcrumb';
+contactWindow.querySelector('#file-count').id='contact-file-count';
+contactWindow.querySelector('#files').id='contact-files';
+contactWindow.querySelector('#finder-titlebar').id='contact-titlebar';
+finder.after(contactWindow);
+const contactFilesEl=contactWindow.querySelector('#contact-files');
+contactWindow.querySelector('.close').disabled=true;
+contactWindow.querySelector('.min').disabled=true;
+contactWindow.querySelector('.max').addEventListener('click',()=>contactWindow.classList.toggle('expanded'));
+
 const imageWindow=document.getElementById('image-window');
 let activeFolder=null,closeTimer=null,activeTree=null;
 function setWindowOrigin(win,origin){
@@ -490,13 +526,13 @@ finder.querySelector('.max').addEventListener('click',()=>finder.classList.toggl
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openInfo(b.dataset.open,b)));
 
 function openInfo(which,origin){
- finder.classList.toggle('about-mode',which==='about');
- finder.classList.toggle('contact-mode',which==='contact');
+ const target=which==='contact'?contactWindow:finder;
+ const targetFiles=which==='contact'?contactFilesEl:filesEl;
  const title=which==='about'?'À propos':'Contact';
- document.getElementById('window-title').textContent=title;
- document.getElementById('breadcrumb').innerHTML='Bureau &nbsp; › &nbsp; '+title;
- document.getElementById('file-count').textContent='';
- filesEl.innerHTML='';
+ target.querySelector('.window-title').textContent=title;
+ target.querySelector('.breadcrumb').innerHTML='Bureau &nbsp; › &nbsp; '+title;
+ target.querySelector('.file-count').textContent='';
+ targetFiles.innerHTML='';
  const panel=document.createElement('div');panel.className='about-content';panel.style.gridColumn='1/-1';
  if(which==='about')panel.innerHTML=`<section class="identity-card" aria-label="Fiche de présentation de Valentin Gollion">
   <div class="identity-copy">
@@ -524,9 +560,9 @@ function openInfo(which,origin){
   </div>
  </section>`;
  else panel.innerHTML='<h2>On se parle ?</h2><p>Vous souhaitez me recontacter, vous avez reçu ma candidature et souhaitez en parler avec moi ? Mes coordonnées sont juste ici :</p><div class="contact-links"><a href="mailto:valentin.gollion@outlook.com">M’envoyer un e-mail ↗</a><a href="https://www.linkedin.com/in/valentin-gollion/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div><div class="contact-details"><a href="tel:+33769023762">07 69 02 37 62</a><a href="mailto:valentin.gollion@outlook.com">VALENTIN.GOLLION@OUTLOOK.COM</a><span>60 AVENUE SIDOINE APOLLINAIRE<br>69009 LYON</span></div>';
- filesEl.appendChild(panel);openWindowShell(origin);
+ targetFiles.appendChild(panel);openWindowShell(target,origin);
 }
-function openWindowShell(origin){const rect=origin?.getBoundingClientRect();if(rect){finder.style.setProperty('--origin-x',((rect.left+rect.width/2)/innerWidth*100)+'%');finder.style.setProperty('--origin-y',((rect.top+rect.height/2)/innerHeight*100)+'%');}finder.classList.remove('closing');finder.classList.add('open');}
+function openWindowShell(target,origin){setWindowOrigin(target,origin);target.classList.remove('closing');target.classList.add('open');}
 document.querySelectorAll('[data-action="cv"]').forEach(b=>b.addEventListener('click',openCV));
 function openCV(){window.open('https://divaloo.github.io/CV-%20Valentin%20gollion.pdf.pdf','_blank','noopener,noreferrer');}
 function showToast(message){toast.textContent=message;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2500)}
@@ -544,6 +580,12 @@ const bar=document.getElementById('finder-titlebar');let drag=null;
 bar.addEventListener('pointerdown',e=>{if(e.target.closest('.traffic'))return;const r=finder.getBoundingClientRect();drag={x:e.clientX-r.left,y:e.clientY-r.top};finder.style.transition='none';bar.setPointerCapture(e.pointerId)});
 bar.addEventListener('pointermove',e=>{if(!drag)return;const x=Math.max(12,Math.min(innerWidth-finder.offsetWidth-12,e.clientX-drag.x));const y=Math.max(45,Math.min(innerHeight-finder.offsetHeight-90,e.clientY-drag.y));finder.style.left=x+'px';finder.style.top=y+'px';finder.style.transform='none'});
 bar.addEventListener('pointerup',()=>{drag=null;finder.style.transition=''});bar.addEventListener('pointercancel',()=>{drag=null;finder.style.transition=''});
+const contactBar=document.getElementById('contact-titlebar');let contactDrag=null;
+contactBar.addEventListener('pointerdown',e=>{if(e.target.closest('.traffic'))return;const r=contactWindow.getBoundingClientRect();contactDrag={x:e.clientX-r.left,y:e.clientY-r.top};contactWindow.style.transition='none';contactBar.setPointerCapture(e.pointerId)});
+contactBar.addEventListener('pointermove',e=>{if(!contactDrag)return;const x=Math.max(12,Math.min(innerWidth-contactWindow.offsetWidth-12,e.clientX-contactDrag.x));const y=Math.max(45,Math.min(innerHeight-contactWindow.offsetHeight-90,e.clientY-contactDrag.y));contactWindow.style.left=x+'px';contactWindow.style.top=y+'px';contactWindow.style.transform='none'});
+contactBar.addEventListener('pointerup',()=>{contactDrag=null;contactWindow.style.transition=''});
+contactBar.addEventListener('pointercancel',()=>{contactDrag=null;contactWindow.style.transition=''});
+
 
 const skillsWindow=document.getElementById('skills-window');
 document.getElementById('skills-close').disabled=true;
@@ -556,7 +598,7 @@ skillsBar.addEventListener('pointerup',()=>{skillsDrag=null;skillsWindow.style.t
 skillsBar.addEventListener('pointercancel',()=>{skillsDrag=null;skillsWindow.style.transition=''});
 
 // Afficher directement la fiche de présentation et les compétences sur le bureau au chargement.
-openInfo('contact',null); // accueil automatique
+openInfo('about',null); // présentation ouverte au chargement\nopenInfo('contact',null); // contact ouvert au chargement
 </script>
 </body>
 </html>
