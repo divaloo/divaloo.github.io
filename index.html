@@ -378,6 +378,22 @@ button{font:inherit}
  .skills-shortcut-icon{background:linear-gradient(145deg,#d9e8ff,#738fc9);color:#fff;font-size:23px}
  .mobile-shortcut:active .shortcut-icon{transform:scale(.94)}
 }
+
+/* Post-it d'accueil réservé à la version mobile */
+.mobile-postit{display:none}
+@media(max-width:650px){
+ .note{display:none!important}
+ .mobile-postit{
+  display:block;position:absolute;left:50%;top:15%;transform:translateX(-50%) rotate(-1.2deg);
+  width:min( calc(100vw - 42px), 330px);padding:20px 19px;
+  background:#f49a36;color:#352719;border:1px solid rgba(135,75,20,.18);
+  border-radius:2px 2px 5px 2px;box-shadow:3px 8px 18px rgba(15,20,35,.28);
+  z-index:3;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ }
+ .mobile-postit:before{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 10%,#b95d22 18%,#8d401c 75%);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+ .mobile-postit:after{content:"";position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 16px 16px;border-color:transparent transparent rgba(160,79,19,.3) transparent}
+ .mobile-postit p{margin:0;font-size:13px;line-height:1.55;font-weight:500;letter-spacing:0}
+}
 </style>
 </head>
 <body>
@@ -406,6 +422,10 @@ button{font:inherit}
   <p>Chargé de communication · Graphiste · Concepteur</p>
   <div class="scribble">Une vision créative de la communication</div>
  </section>
+
+ <aside class="mobile-postit" aria-label="Conseil pour profiter du portfolio sur ordinateur">
+  <p>Vous profitez d'une version Mobile Responsive, pour une expérience plus immersive, testez avec un ordinateur. Cliquez sur les dossiers pour découvrir mon CV interactif.</p>
+ </aside>
 
  <section class="desktop-icons" aria-label="Dossiers et applications du bureau">
   <button class="folder" data-folder="identite"><i class="folder-icon" style="--folder:#eea9bd"></i><span>Mes projets et réalisations</span></button>
