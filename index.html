@@ -274,6 +274,31 @@ button{font:inherit}
  .skill-chips{gap:5px}
  .skill-chip{font-size:9px;padding:6px 7px}
 }
+ /* Fenêtre À propos agrandie et fiche compacte, sans défilement */
+ #finder.about-mode{left:50%!important;top:50%!important;width:calc(100vw - 16px)!important;height:calc(100dvh - 92px)!important;max-height:calc(100dvh - 92px)}
+ #finder.about-mode .titlebar{height:38px;min-height:38px}
+ #finder.about-mode .file-area{padding:0!important;overflow:hidden!important}
+ #finder.about-mode .about-content{padding:5px 8px!important;height:100%;overflow:hidden!important}
+ #finder.about-mode .identity-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(82px,.38fr);align-items:center;gap:7px;padding:5px 2px;height:100%;min-height:0}
+ #finder.about-mode .identity-copy{min-width:0}
+ #finder.about-mode .identity-heading{gap:7px;margin:0}
+ #finder.about-mode .identity-logo{width:34px;height:34px}
+ #finder.about-mode .identity-name,#finder.about-mode .identity-firstname{font-size:clamp(22px,6vw,31px)!important;line-height:.98}
+ #finder.about-mode .identity-rule{margin:8px 0 7px}
+ #finder.about-mode .identity-facts{gap:5px}
+ #finder.about-mode .identity-fact{grid-template-columns:43px minmax(0,1fr);gap:4px;align-items:start}
+ #finder.about-mode .identity-label{font-size:7px;letter-spacing:.08em}
+ #finder.about-mode .identity-fact strong,#finder.about-mode .identity-fact a{font-size:9px;line-height:1.2;overflow-wrap:anywhere}
+ #finder.about-mode .about-linkedin{margin-top:9px}
+ #finder.about-mode .about-linkedin a{padding:5px 8px;font-size:9px}
+ #finder.about-mode .identity-signature{width:min(100%,125px);margin-top:7px}
+ #finder.about-mode .identity-signature img{max-height:36px}
+ #finder.about-mode .identity-portrait{grid-column:2;grid-row:1;align-self:center;justify-content:center;padding:0!important}
+ #finder.about-mode .portrait-frame{width:100%;max-width:125px}
+ #finder.about-mode .portrait-frame img{max-height:180px;width:100%;object-fit:contain}
+ /* Boutons fermer/réduire actifs sur mobile */
+ #finder.about-mode .traffic .close,#finder.about-mode .traffic .min,#skills-window .traffic .close,#skills-window .traffic .min{visibility:visible;pointer-events:auto}
+
 
 
 /* Ajustements mobiles uniquement */
