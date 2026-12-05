@@ -142,6 +142,37 @@ button{font:inherit}
 .image-window.gallery-mode .image-nav{display:flex;align-items:center;justify-content:center}
 .image-window.gallery-mode .image-viewer img{max-width:calc(100% - 112px)}
 @media(max-width:520px){.image-nav{flex-basis:34px;width:34px;height:34px;font-size:24px}.image-window.gallery-mode .image-viewer img{max-width:calc(100% - 82px)}}
+
+/* Fiche de présentation */
+.about-content{width:100%;min-width:0;padding:0!important;overflow:visible!important}
+.identity-card{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(210px,.8fr);gap:clamp(20px,3vw,42px);width:100%;min-height:100%;padding:clamp(24px,3.2vw,42px);overflow:hidden;background:#f8f6f0;color:#202437}
+.identity-card:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:#c99e6d}
+.identity-copy{position:relative;z-index:1;display:flex;flex-direction:column;min-width:0}
+.identity-kicker{display:flex;align-items:center;gap:9px;color:#8a8175;font-size:9px;font-weight:800;letter-spacing:.16em}
+.identity-kicker span{width:7px;height:7px;border-radius:50%;background:#c59a68}.identity-kicker b{color:#c59a68}
+.identity-name{margin:clamp(22px,3vw,36px) 0 0!important;font-size:clamp(48px,6.5vw,82px)!important;line-height:.84!important;letter-spacing:-.085em!important;font-weight:850!important;color:#202437}
+.identity-name span{color:#c59a68}.identity-firstname{margin:13px 0 0 5px;color:#8b8174;font-size:12px;font-weight:750;letter-spacing:.38em}
+.identity-rule{height:1px;background:#ded8cd;margin:24px 0 20px}
+.identity-facts{display:grid;gap:13px}.identity-fact{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:start}
+.identity-label{padding-top:2px;color:#a49a8c;font-size:9px;font-weight:800;letter-spacing:.16em}
+.identity-fact strong,.identity-fact a{color:#33384a;font-size:12px;line-height:1.55;font-weight:650;text-decoration:none}
+.identity-fact a{color:#8e663d;border-bottom:1px solid #d6bea0;width:max-content;max-width:100%}
+.identity-signature{margin-top:auto;padding-top:22px;color:#34466f;max-width:290px}
+.identity-signature svg{display:block;width:100%;height:auto;overflow:visible}
+.identity-signature span{display:block;margin-top:-3px;font-family:"Brush Script MT","Segoe Script",cursive;font-size:19px;font-style:italic;letter-spacing:.02em;transform:rotate(-4deg);transform-origin:left center}
+.identity-portrait{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;padding:12px 0 28px}
+.portrait-frame{position:relative;width:min(100%,285px);aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;padding:0 0 13px;background:#dce7f1;border:9px solid #fff;box-shadow:0 15px 35px #2923161c;overflow:hidden}
+.portrait-frame:before,.portrait-frame:after{content:"";position:absolute;z-index:1;width:42px;height:42px;border:1px solid #ffffffa8}
+.portrait-frame:before{top:12px;left:12px;border-right:0;border-bottom:0}.portrait-frame:after{right:12px;bottom:12px;border-left:0;border-top:0}
+.portrait-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.portrait-frame>span{position:relative;z-index:2;padding:7px 10px;background:#f8f6f0e8;color:#4b5568;font-size:8px;font-weight:800;letter-spacing:.2em}
+.portrait-caption{margin-top:14px;color:#8b8174;font-size:8px;font-weight:800;letter-spacing:.14em;text-align:center}
+.portrait-index{position:absolute;right:0;bottom:0;color:#9a9185;font-size:9px;font-weight:800;letter-spacing:.16em}
+.portrait-index i{font-style:normal;color:#c59a68;padding:0 4px}
+.identity-number{position:absolute;right:18px;top:8px;color:#e3ddd2;font-family:Georgia,serif;font-size:46px;line-height:1}
+@media(max-width:700px){.identity-card{grid-template-columns:minmax(0,1fr) minmax(125px,.7fr);gap:15px;padding:24px 18px}.identity-fact{grid-template-columns:58px 1fr;gap:6px}.identity-fact strong,.identity-fact a{font-size:11px}.identity-name{font-size:clamp(42px,8vw,60px)!important}.identity-portrait{padding-bottom:25px}}
+@media(max-width:520px){.identity-card{grid-template-columns:1fr;gap:20px;padding:24px 20px}.identity-portrait{grid-row:1;padding:0 0 18px;align-items:flex-end}.portrait-frame{width:min(44%,160px);margin-left:auto;aspect-ratio:4/5}.portrait-caption{position:absolute;left:0;bottom:25px;max-width:48%;text-align:left;line-height:1.6}.portrait-index{bottom:0}.identity-copy{grid-row:2}.identity-name{margin-top:20px!important}.identity-signature{margin-top:24px}}
+
 </style>
 </head>
 <body>
@@ -335,7 +366,34 @@ function openInfo(which,origin){
  document.getElementById('file-count').textContent='';
  filesEl.innerHTML='';
  const panel=document.createElement('div');panel.className='about-content';panel.style.gridColumn='1/-1';
- if(which==='about')panel.innerHTML='<h2>Communication, création &amp; idées.</h2><p>Depuis 6 ans, je me forme auprès de différents organismes afin de développer une véritable expertise dans le domaine de la création.</p><p>Mon parcours a débuté dans l’événementiel, en tant qu’organisateur, avec notamment la responsabilité des supports visuels et de la promotion sur les réseaux sociaux. J’ai ensuite occupé des postes de responsable communication au sein de plusieurs associations nationales.</p><p>Depuis 3 ans, j’évolue dans l’univers de la création digitale et radiophonique, ainsi que dans celui de la voix off, notamment pour NRJ.</p><p>J’ai également bénéficié d’une formation à la voix off dispensée par l’interprète français de Mickey Mouse.</p>';
+ if(which==='about')panel.innerHTML=`<section class="identity-card" aria-label="Fiche de présentation de Valentin Gollion">
+  <div class="identity-copy">
+   <div class="identity-kicker"><span></span> PROFIL CRÉATIF <b>·</b> LYON, FRANCE</div>
+   <h2 class="identity-name">GOLLION<span>.</span></h2>
+   <div class="identity-firstname">VALENTIN</div>
+   <div class="identity-rule"></div>
+   <div class="identity-facts">
+    <div class="identity-fact"><span class="identity-label">NOM</span><strong>GOLLION</strong></div>
+    <div class="identity-fact"><span class="identity-label">PRÉNOM</span><strong>Valentin</strong></div>
+    <div class="identity-fact"><span class="identity-label">MÉTIER</span><strong>Concepteur-rédacteur<br>Graphiste &amp; Community manager</strong></div>
+    <div class="identity-fact"><span class="identity-label">SITE</span><a href="https://divaloo.github.io" target="_blank" rel="noreferrer">divaloo.github.io ↗</a></div>
+    <div class="identity-fact"><span class="identity-label">LIEU</span><strong>Lyon et alentours</strong></div>
+   </div>
+   <div class="identity-signature" aria-label="Signature Valentin Gollion">
+    <svg viewBox="0 0 360 92" role="img" aria-label="Signature stylisée">
+     <path d="M12 61 C25 30 33 18 39 22 C45 27 20 69 29 72 C37 76 54 38 62 43 C67 46 49 69 57 72 C65 76 78 46 85 48 C91 50 78 69 86 72 C96 76 112 43 121 45 C130 48 109 70 119 73 C129 77 146 40 155 43 C163 47 142 69 151 73 C162 79 183 48 192 49 C199 50 185 70 195 73 C205 77 217 49 227 49 C236 50 222 71 233 73 C245 76 258 49 267 51 C276 54 259 72 271 74 C286 77 300 48 310 51 C318 54 302 68 312 71 C322 74 333 65 346 57" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M16 82 C104 76 218 85 345 77" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+    </svg>
+    <span>Valentin Gollion</span>
+   </div>
+  </div>
+  <div class="identity-portrait">
+   <div class="portrait-frame"><img src="Portrait%20vector%20professionnel%20sur%20fond%20bleu.png" alt="Portrait illustré de Valentin Gollion"><span>VALENTIN GOLLION</span></div>
+   <div class="portrait-caption">L’IMAGE DERRIÈRE LES IDÉES</div>
+   <div class="portrait-index">01 <i>—</i> PROFIL</div>
+  </div>
+  <div class="identity-number">01</div>
+ </section>`;
  else panel.innerHTML='<h2>On se parle ?</h2><p>Vous souhaitez me recontacter, vous avez reçu ma candidature et souhaitez en parler avec moi ? Mes coordonnées sont juste ici :</p><div class="contact-links"><a href="mailto:valentin.gollion@outlook.com">M’envoyer un e-mail ↗</a><a href="https://www.linkedin.com/in/valentin-gollion/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div><div class="contact-details"><a href="tel:+33769023762">07 69 02 37 62</a><a href="mailto:valentin.gollion@outlook.com">VALENTIN.GOLLION@OUTLOOK.COM</a><span>60 AVENUE SIDOINE APOLLINAIRE<br>69009 LYON</span></div>';
  filesEl.appendChild(panel);openWindowShell(origin);
 }
