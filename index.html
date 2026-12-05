@@ -148,10 +148,13 @@ button{font:inherit}
 .identity-card{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(210px,.8fr);gap:clamp(20px,3vw,42px);width:100%;min-height:100%;padding:clamp(24px,3.2vw,42px);overflow:hidden;background:#f8f6f0;color:#202437}
 .identity-card:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:#c99e6d}
 .identity-copy{position:relative;z-index:1;display:flex;flex-direction:column;min-width:0}
-.identity-kicker{display:flex;align-items:center;gap:9px;color:#8a8175;font-size:9px;font-weight:800;letter-spacing:.16em}
-.identity-kicker span{width:7px;height:7px;border-radius:50%;background:#c59a68}.identity-kicker b{color:#c59a68}
-.identity-name{margin:clamp(22px,3vw,36px) 0 0!important;font-size:clamp(48px,6.5vw,82px)!important;line-height:.84!important;letter-spacing:-.085em!important;font-weight:850!important;color:#202437}
-.identity-name span{color:#c59a68}.identity-firstname{margin:13px 0 0 5px;color:#8b8174;font-size:12px;font-weight:750;letter-spacing:.38em}
+.identity-kicker{display:none}
+.identity-heading{display:flex;align-items:center;gap:18px;margin:clamp(22px,3vw,36px) 0 0}
+.identity-logo{width:clamp(54px,6vw,78px);height:clamp(54px,6vw,78px);object-fit:contain;flex:0 0 auto}
+.identity-heading-text{display:flex;flex-direction:column;gap:5px;min-width:0}
+.identity-name,.identity-firstname{margin:0!important;font-size:clamp(38px,5.2vw,66px)!important;line-height:.9!important;letter-spacing:-.065em!important;font-weight:850!important;color:#202437}
+.identity-name span{color:#c59a68}
+.identity-firstname{color:#8b8174!important}
 .identity-rule{height:1px;background:#ded8cd;margin:24px 0 20px}
 .identity-facts{display:grid;gap:13px}.identity-fact{display:grid;grid-template-columns:74px 1fr;gap:10px;align-items:start}
 .identity-label{padding-top:2px;color:#a49a8c;font-size:9px;font-weight:800;letter-spacing:.16em}
@@ -377,9 +380,13 @@ function openInfo(which,origin){
  const panel=document.createElement('div');panel.className='about-content';panel.style.gridColumn='1/-1';
  if(which==='about')panel.innerHTML=`<section class="identity-card" aria-label="Fiche de présentation de Valentin Gollion">
   <div class="identity-copy">
-   <div class="identity-kicker"><span></span> PROFIL CRÉATIF <b>·</b> LYON, FRANCE</div>
-   <h2 class="identity-name">GOLLION<span>.</span></h2>
-   <div class="identity-firstname">VALENTIN</div>
+   <div class="identity-heading">
+    <img class="identity-logo" src="Fichier%201.png" alt="Logo Valentin Gollion">
+    <div class="identity-heading-text">
+     <h2 class="identity-name">VALENTIN</h2>
+     <div class="identity-firstname">GOLLION</div>
+    </div>
+   </div>
    <div class="identity-rule"></div>
    <div class="identity-facts">
     <div class="identity-fact"><span class="identity-label">NOM</span><strong>GOLLION</strong></div>
@@ -399,9 +406,7 @@ function openInfo(which,origin){
   <div class="identity-portrait">
    <div class="portrait-frame"><img src="Portrait%20vector%20professionnel%20sur%20fond%20bleu.png" alt="Portrait illustré de Valentin Gollion"><span>VALENTIN GOLLION</span></div>
    <div class="portrait-caption">L’IMAGE DERRIÈRE LES IDÉES</div>
-   <div class="portrait-index">01 <i>—</i> PROFIL</div>
   </div>
-  <div class="identity-number">01</div>
  </section>`;
  else panel.innerHTML='<h2>On se parle ?</h2><p>Vous souhaitez me recontacter, vous avez reçu ma candidature et souhaitez en parler avec moi ? Mes coordonnées sont juste ici :</p><div class="contact-links"><a href="mailto:valentin.gollion@outlook.com">M’envoyer un e-mail ↗</a><a href="https://www.linkedin.com/in/valentin-gollion/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div><div class="contact-details"><a href="tel:+33769023762">07 69 02 37 62</a><a href="mailto:valentin.gollion@outlook.com">VALENTIN.GOLLION@OUTLOOK.COM</a><span>60 AVENUE SIDOINE APOLLINAIRE<br>69009 LYON</span></div>';
  filesEl.appendChild(panel);openWindowShell(origin);
