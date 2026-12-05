@@ -178,7 +178,6 @@ button{font:inherit}
 
 
 /* Présentation affichée dès l'arrivée sur le bureau */
-#welcome-overlay{display:none!important}
 .window.about-mode .finder-body{grid-template-columns:1fr}
 .window.about-mode .sidebar{display:none}
 .window.about-mode .file-area{padding:0;overflow:auto;background:#f8f6f0}
@@ -537,7 +536,6 @@ skillsBar.addEventListener('pointerup',()=>{skillsDrag=null;skillsWindow.style.t
 skillsBar.addEventListener('pointercancel',()=>{skillsDrag=null;skillsWindow.style.transition=''});
 
 // Afficher directement la fiche de présentation et les compétences sur le bureau au chargement.
-document.getElementById('welcome-overlay')?.remove();
 openInfo('about',null); // accueil automatique
 </script>
 </body>
