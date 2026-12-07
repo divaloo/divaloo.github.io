@@ -621,6 +621,23 @@ function closeImage(){
 imageWindow.querySelector('.close').addEventListener('click',closeImage);
 imageWindow.querySelector('.min').addEventListener('click',closeImage);
 imageWindow.querySelector('.max').addEventListener('click',()=>imageWindow.classList.toggle('expanded'));
+const imageBar=document.getElementById('image-titlebar');let imageDrag=null;
+imageBar.style.touchAction='none';
+imageBar.addEventListener('pointerdown',e=>{
+ if(e.target.closest('.traffic'))return;
+ const r=imageWindow.getBoundingClientRect();
+ imageDrag={x:e.clientX-r.left,y:e.clientY-r.top};
+ imageWindow.style.transition='none';
+ imageBar.setPointerCapture(e.pointerId);
+});
+imageBar.addEventListener('pointermove',e=>{
+ if(!imageDrag)return;
+ const x=Math.max(12,Math.min(innerWidth-imageWindow.offsetWidth-12,e.clientX-imageDrag.x));
+ const y=Math.max(45,Math.min(innerHeight-imageWindow.offsetHeight-12,e.clientY-imageDrag.y));
+ imageWindow.style.left=x+'px';imageWindow.style.top=y+'px';imageWindow.style.transform='none';
+});
+imageBar.addEventListener('pointerup',()=>{imageDrag=null;imageWindow.style.transition=''});
+imageBar.addEventListener('pointercancel',()=>{imageDrag=null;imageWindow.style.transition=''});
 function closeWindow(){
  if(finder.classList.contains('about-mode')&&!window.matchMedia('(max-width: 650px)').matches)return;
  if(!finder.classList.contains('open'))return;
