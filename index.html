@@ -116,6 +116,7 @@ button{font:inherit}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .thumb img{display:block;width:100%;height:100%;object-fit:contain!important;background:#f4f5f8}.about-content img{max-width:100%;height:auto}\n.folder-file .thumb{display:grid;place-items:center;overflow:hidden}.folder-file .folder-logo{display:block;width:62%;height:62%;object-fit:contain;background:transparent;filter:none}\n
 .image-window{z-index:30;width:min(1000px,88vw);height:min(720px,82vh);min-height:260px;display:none}
+.image-window.expanded{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;min-height:0!important;border-radius:0!important;transform:none!important;z-index:150!important}
 .image-window.open{display:flex}
 .image-viewer{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px;background:#eef0f5;overflow:auto}
 .image-viewer img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 4px 24px rgba(0,0,0,.12);border-radius:3px}
@@ -646,11 +647,15 @@ function closeImage(){
 }
 imageWindow.querySelector('.close').addEventListener('click',closeImage);
 imageWindow.querySelector('.min').addEventListener('click',closeImage);
-imageWindow.querySelector('.max').addEventListener('click',()=>imageWindow.classList.toggle('expanded'));
+imageWindow.querySelector('.max').addEventListener('click',()=>{
+ const expanding=!imageWindow.classList.contains('expanded');
+ imageWindow.classList.toggle('expanded',expanding);
+ imageWindow.style.left='';imageWindow.style.top='';imageWindow.style.transform='';
+});
 const imageBar=document.getElementById('image-titlebar');let imageDrag=null;
 imageBar.style.touchAction='none';
 imageBar.addEventListener('pointerdown',e=>{
- if(e.target.closest('.traffic'))return;
+ if(imageWindow.classList.contains('expanded')||e.target.closest('.traffic'))return;
  const r=imageWindow.getBoundingClientRect();
  imageDrag={x:e.clientX-r.left,y:e.clientY-r.top};
  imageWindow.style.transition='none';
