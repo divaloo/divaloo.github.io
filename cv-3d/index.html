@@ -137,14 +137,6 @@ for(let i=0;i<18;i++){const y=.68+Math.random()*.15,angle=i*2.399,r=.08+Math.ran
  const leaf=part(plant,leafGeo,mat([0x315b38,0x496d3b,0x66834b][i%3],.86),mid.x,mid.y,mid.z);
  leaf.scale.set(.12,length*.38,.035);leaf.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),end.clone().sub(start).normalize());
 }
-// Grande bibliothèque en bois et métal, à gauche comme sur la référence
-const shelfWood=wood,shelfMetal=mat(0x171a19,.42,.55);
-for(const x of [-5.15,-3.35]){box('Montant bibliothèque',x,2.05,-1.95,.09,4.1,.12,shelfMetal);}
-for(const y of [.22,1.28,2.35,3.42,4.35]){box('Étagère bibliothèque',-4.25,y,-1.95,1.9,.12,.62,shelfWood);}
-function addBooks(x,y,z,count){for(let i=0;i<count;i++){const h=.38+Math.random()*.28,w=.09+Math.random()*.07;const book=box('Livre',x+i*.14,y+h/2,z,w,h,.38,[mat(0x40352b,.9),mat(0x62503e,.9),mat(0x28332e,.9),mat(0x88745d,.9)][i%4]);book.rotation.z=(Math.random()-.5)*.035;}}
-addBooks(-5.0,1.36,-1.95,8);addBooks(-5.0,2.43,-1.95,7);addBooks(-5.0,3.5,-1.95,5);
-box('Boîte de rangement',-4.25,.72,-1.95,1.05,.72,.48,mat(0x968675,.98));
-const cameraBody=mat(0x202323,.42,.45);box('Appareil photo',-3.85,2.68,-1.55,.48,.27,.25,cameraBody);cyl(-3.85,2.68,-1.39,.12,.12,.13,black);
 // Fauteuil de bureau détaillé : coussins, dossier, accoudoirs, vérin et roulettes
 const chair=new THREE.Group();chair.position.set(0,0,2);scene.add(chair);
 part(chair,new THREE.BoxGeometry(1.08,.2,.94),fabric,0,.86,0);
