@@ -325,7 +325,7 @@ const penGroup=new THREE.Group();penGroup.position.set(-1.7,1.83,.5);penGroup.ro
 const penMat=new THREE.MeshStandardMaterial({color:0x343a3b,metalness:.72,roughness:.28});
 const penBarrel=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,.61,24),penMat);penBarrel.rotation.x=Math.PI/2;penBarrel.position.set(0,0,.02);penGroup.add(penBarrel);
 const penTip=new THREE.Mesh(new THREE.ConeGeometry(.012,.055,24),silver);penTip.rotation.x=-Math.PI/2;penTip.position.z=-.31;penGroup.add(penTip);
-const penCap=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.075,24),brushedMetal);penCap.rotation.x=Math.PI/2;penCap.position.z=.34;penGroup.add(penCap);
+const penCap=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.075,24),new THREE.MeshStandardMaterial({color:0x858b8a,metalness:.9,roughness:.25}));penCap.rotation.x=Math.PI/2;penCap.position.z=.34;penGroup.add(penCap);
 notebook.userData={name:"Carnet",desc:"Un carnet de notes relié, toujours prêt à accueillir une idée, une accroche ou le début d'un nouveau projet."};
 // Tasse à café en céramique, avec anse arrondie, café visible et vapeur légère
 const cup=new THREE.Group();cup.position.set(1.72,1.72,.55);scene.add(cup);
