@@ -31,6 +31,36 @@ function proceduralTexture(base,grain,kind="wood"){
  const tex=new THREE.CanvasTexture(canvas);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();return tex;
 }
 const woodTex=proceduralTexture("#805638","rgba(210,160,105,","wood");
+// Texture dédiée au plateau : veinage de chêne naturel, planches, nœuds et micro-relief
+function makeOakMaps(){
+ const w=2048,h=1024,canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+ const ctx=canvas.getContext("2d");ctx.fillStyle="#765037";ctx.fillRect(0,0,w,h);
+ const plankH=h/5;
+ for(let p=0;p<5;p++){
+  const y=p*plankH,base=105+Math.random()*22;
+  const g=ctx.createLinearGradient(0,y,0,y+plankH);g.addColorStop(0,"rgb("+(base+23)+","+(base+3)+","+(base-17)+")");g.addColorStop(.45,"rgb("+(base+8)+","+(base-8)+","+(base-25)+")");g.addColorStop(1,"rgb("+(base+27)+","+(base+5)+","+(base-13)+")");
+  ctx.fillStyle=g;ctx.fillRect(0,y,w,plankH);
+  for(let i=0;i<420;i++){
+   const yy=y+Math.random()*plankH,amp=1+Math.random()*4,phase=Math.random()*Math.PI*2,freq=.004+Math.random()*.018;
+   ctx.beginPath();ctx.moveTo(0,yy);
+   for(let x=0;x<=w;x+=24)ctx.lineTo(x,yy+Math.sin(x*freq+phase)*amp+Math.sin(x*.003+phase)*2);
+   ctx.strokeStyle=Math.random()>.5?"rgba(39,20,10,.18)":"rgba(232,190,135,.13)";ctx.lineWidth=.5+Math.random()*2.2;ctx.stroke();
+  }
+  for(let k=0;k<2;k++){
+   const nx=150+Math.random()*(w-300),ny=y+Math.random()*plankH;
+   for(let ring=0;ring<5;ring++){ctx.beginPath();ctx.ellipse(nx,ny,7+ring*5,2+ring*1.5,Math.random()*.15,0,Math.PI*2);ctx.strokeStyle="rgba(48,26,13,.22)";ctx.lineWidth=1.2;ctx.stroke();}
+  }
+ }
+ for(let p=1;p<5;p++){ctx.fillStyle="rgba(34,20,12,.26)";ctx.fillRect(0,p*plankH-2,w,3);ctx.fillStyle="rgba(232,190,135,.12)";ctx.fillRect(0,p*plankH+2,w,1);}
+ const color=new THREE.CanvasTexture(canvas);color.colorSpace=THREE.SRGBColorSpace;color.wrapS=color.wrapT=THREE.RepeatWrapping;color.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ const bumpCanvas=document.createElement("canvas");bumpCanvas.width=w;bumpCanvas.height=h;const bctx=bumpCanvas.getContext("2d");bctx.drawImage(canvas,0,0);
+ const pixels=bctx.getImageData(0,0,w,h);for(let i=0;i<pixels.data.length;i+=4){const n=(Math.random()-.5)*28;pixels.data[i]=pixels.data[i]+n;pixels.data[i+1]=pixels.data[i+1]+n;pixels.data[i+2]=pixels.data[i+2]+n;}bctx.putImageData(pixels,0,0);
+ const bump=new THREE.CanvasTexture(bumpCanvas);bump.wrapS=bump.wrapT=THREE.RepeatWrapping;bump.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ return {color,bump};
+}
+const oakMaps=makeOakMaps();
+const deskWood=new THREE.MeshStandardMaterial({map:oakMaps.color,bumpMap:oakMaps.bump,bumpScale:.035,roughness:.43,metalness:0});
+
 const fabricTex=proceduralTexture("#56534d","","fabric");
 const wallTex=proceduralTexture("#24272b","","wall");
 const wood=new THREE.MeshStandardMaterial({map:woodTex,roughness:.48});
@@ -71,8 +101,22 @@ for(let i=0;i<3;i++){
  const art=new THREE.Mesh(new THREE.PlaneGeometry(.61,.81),new THREE.MeshStandardMaterial({map:artworkTexture(i),roughness:.82}));
  art.position.set(x,y,z+.052);scene.add(art);
 }
-box('Plateau du bureau',0,1.65,0,5.2,.18,2.2,wood);
-for(const x of [-2.25,2.25])for(const z of [-.85,.85])box('Pied de bureau',x,.82,z,.12,1.55,.12,dark);
+// Plateau massif aux chants adoucis, avec texture chêne dédiée
+const topShape=new THREE.Shape();const tw=5.2,td=2.2,r=.09;
+topShape.moveTo(-tw/2+r,-td/2);topShape.lineTo(tw/2-r,-td/2);topShape.quadraticCurveTo(tw/2,-td/2,tw/2,-td/2+r);topShape.lineTo(tw/2,td/2-r);topShape.quadraticCurveTo(tw/2,td/2,tw/2-r,td/2);topShape.lineTo(-tw/2+r,td/2);topShape.quadraticCurveTo(-tw/2,td/2,-tw/2,td/2-r);topShape.lineTo(-tw/2,-td/2+r);topShape.quadraticCurveTo(-tw/2,-td/2,-tw/2+r,-td/2);
+const topGeo=new THREE.ExtrudeGeometry(topShape,{depth:.14,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.025,bevelThickness:.025,curveSegments:8});
+topGeo.rotateX(-Math.PI/2);
+const top=new THREE.Mesh(topGeo,deskWood);top.position.y=1.57;top.castShadow=true;top.receiveShadow=true;top.userData={name:"Plateau du bureau",desc:"Un plateau en chêne chaleureux aux chants arrondis."};scene.add(top);
+// Piètement métal noir satiné, pieds cylindriques et traverses discrètes
+const legMat=new THREE.MeshStandardMaterial({color:0x17191a,metalness:.72,roughness:.31});
+for(const x of [-2.28,2.28]){
+ for(const z of [-.86,.86]){
+  const leg=new THREE.Mesh(new THREE.CylinderGeometry(.065,.075,1.52,32),legMat);leg.position.set(x,.79,z);leg.castShadow=true;leg.receiveShadow=true;scene.add(leg);
+  const foot=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.045,32),mat(0x111314,.55,.55));foot.position.set(x,.045,z);scene.add(foot);
+ }
+ const rail=new THREE.Mesh(new THREE.BoxGeometry(.075,.09,1.7),legMat);rail.position.set(x,1.43,0);rail.castShadow=true;scene.add(rail);
+}
+const apron=new THREE.Mesh(new THREE.BoxGeometry(4.35,.16,.07),new THREE.MeshStandardMaterial({color:0x30251e,roughness:.68}));apron.position.set(0,1.47,-.92);apron.castShadow=true;scene.add(apron);
 // Ordinateur portable détaillé : châssis, écran, clavier, charnière et trackpad
 const laptop=new THREE.Group();laptop.position.set(-.15,1.78,-.05);scene.add(laptop);
 const laptopMetal=new THREE.MeshStandardMaterial({color:0x9ca5a8,metalness:.78,roughness:.27});
