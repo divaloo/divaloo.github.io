@@ -40,7 +40,7 @@ function startScreenTransition(){
  if(screenTransitioning)return;
  screenTransitioning=true;screenTransitionStart=performance.now();
  document.body.style.overflow="hidden";
- const header=document.querySelector("header");header.style.transition="opacity .5s";header.style.opacity="0";
+
  const info=document.getElementById("info");if(info)info.classList.remove("show");
 }
 function reverseScreenTransition(){
@@ -659,7 +659,7 @@ if(returnFromPortfolio){
  controls.target.copy(screenTargetEnd);
  camera.fov=9;camera.updateProjectionMatrix();
  introPanel.style.opacity="0";
- document.querySelector("header").style.opacity="0";
+
  returnAnimationStart=performance.now();
 }
 function animate(){
@@ -676,12 +676,12 @@ function animate(){
   controls.target.lerp(desiredTarget,.16);
   camera.fov=THREE.MathUtils.lerp(innerWidth<700?52:38,9,reverse);camera.updateProjectionMatrix();
   introPanel.style.opacity=String(1-reverse);
-  document.querySelector("header").style.opacity=String(1-reverse);
+
   if(raw>=1){
    returnFromPortfolio=false;
    camera.position.copy(cameraDesk);controls.target.copy(targetDesk);
    camera.fov=innerWidth<700?52:38;camera.updateProjectionMatrix();
-   introPanel.style.opacity="0";document.querySelector("header").style.opacity="1";
+   introPanel.style.opacity="0";
    history.replaceState(null,"",location.pathname);
   }
  }else if(screenTransitioning){
