@@ -515,8 +515,8 @@ for(let i=-2;i<=2;i++){
 // Accoudoirs rembourrés, supports métalliques courbés
 for(const x of [-.57,.57]){
  const support=new THREE.Mesh(new THREE.CapsuleGeometry(.025,.28,5,12),chairMetal);support.position.set(x,1.04,.05);support.rotation.z=x<0?-.12:.12;chair.add(support);
- const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.065,.43,6,20),chairSide);arm.scale.set(1,.72,1);arm.rotation.z=Math.PI/2;arm.position.set(x,1.24,.015);chair.add(arm);
- const armPad=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.38,6,20),chairFabric);armPad.scale.set(1,.72,1);armPad.rotation.z=Math.PI/2;armPad.position.set(x,1.265,.015);chair.add(armPad);
+ const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.065,.43,6,20),chairSide);arm.scale.set(1,.72,1);arm.rotation.x=Math.PI/2;arm.position.set(x,1.24,-.015);chair.add(arm);
+ const armPad=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.38,6,20),chairFabric);armPad.scale.set(1,.72,1);armPad.rotation.x=Math.PI/2;armPad.position.set(x,1.265,-.015);chair.add(armPad);
 }
 // Vérin à gaz, cache télescopique et embase
 const gasLift=new THREE.Mesh(new THREE.CylinderGeometry(.043,.052,.48,32),chairMetal);gasLift.position.set(0,.48,0);chair.add(gasLift);
