@@ -85,14 +85,13 @@ const slatBacking=mat(0x17191d,.9),slatWood=new THREE.MeshStandardMaterial({colo
 for(const x of [-4.75,-4.58,-4.41,-4.24,-4.07,-3.90,-3.73,-3.56,-3.39,-3.22,-3.05,-2.88,-2.71,-2.54,-2.37,-2.20,-2.03,-1.86,-1.69,-1.52,-1.35,-1.18,-1.01,-.84,-.67,-.50,.50,.67,.84,1.01,1.18,1.35,1.52,1.69,1.86,2.03,2.20,2.37,2.54,2.71,2.88,3.05,3.22,3.39,3.56,3.73,3.90,4.07,4.24,4.41,4.58,4.75]){
  const slat=box('Tasseau mural',x,2.5,-2.51,.075,4.95,.09,slatWood);slat.castShadow=true;
 }
-// Trois petits cadres photo posés sur le bureau, à gauche de l'ordinateur
-function artworkTexture(index){
- const canvas=document.createElement('canvas');canvas.width=256;canvas.height=320;const ctx=canvas.getContext('2d');
- const palettes=[['#d7c7aa','#6f796f','#34454a'],['#c9b9a2','#8a735e','#343b3c'],['#d9d0bd','#687b7b','#343c43']];
- const p=palettes[index%3];ctx.fillStyle=p[0];ctx.fillRect(0,0,256,320);
- ctx.fillStyle=p[1];ctx.beginPath();ctx.moveTo(0,205);ctx.lineTo(65,125);ctx.lineTo(118,190);ctx.lineTo(174,100);ctx.lineTo(256,210);ctx.lineTo(256,320);ctx.lineTo(0,320);ctx.fill();
- ctx.fillStyle=p[2];ctx.beginPath();ctx.moveTo(0,250);ctx.lineTo(85,180);ctx.lineTo(145,245);ctx.lineTo(210,165);ctx.lineTo(256,220);ctx.lineTo(256,320);ctx.lineTo(0,320);ctx.fill();
- ctx.fillStyle='rgba(255,255,255,.25)';ctx.beginPath();ctx.arc(190,65,24,0,Math.PI*2);ctx.fill();
+// Un unique cadre photo posé à droite de l'ordinateur
+function artworkTexture(){
+ const canvas=document.createElement('canvas');canvas.width=512;canvas.height=640;const ctx=canvas.getContext('2d');
+ const grad=ctx.createLinearGradient(0,0,512,640);grad.addColorStop(0,'#d7c7aa');grad.addColorStop(1,'#b7b19e');ctx.fillStyle=grad;ctx.fillRect(0,0,512,640);
+ ctx.fillStyle='#6f796f';ctx.beginPath();ctx.moveTo(0,410);ctx.lineTo(130,250);ctx.lineTo(235,390);ctx.lineTo(350,205);ctx.lineTo(512,420);ctx.lineTo(512,640);ctx.lineTo(0,640);ctx.fill();
+ ctx.fillStyle='#34454a';ctx.beginPath();ctx.moveTo(0,500);ctx.lineTo(170,360);ctx.lineTo(290,485);ctx.lineTo(420,330);ctx.lineTo(512,440);ctx.lineTo(512,640);ctx.lineTo(0,640);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.28)';ctx.beginPath();ctx.arc(380,130,48,0,Math.PI*2);ctx.fill();
  const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;
 }
 function roundedFramePanel(width,height,depth,radius){
@@ -101,30 +100,32 @@ function roundedFramePanel(width,height,depth,radius){
  s.lineTo(x+width,y+height-radius);s.quadraticCurveTo(x+width,y+height,x+width-radius,y+height);
  s.lineTo(x+radius,y+height);s.quadraticCurveTo(x,y+height,x,y+height-radius);
  s.lineTo(x,y+radius);s.quadraticCurveTo(x,y,x+radius,y);
- const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.006,bevelThickness:.006,curveSegments:12});
+ const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.009,bevelThickness:.009,curveSegments:16});
  g.translate(0,0,-depth/2);g.computeVertexNormals();return g;
 }
-const frameWood=[0x302a25,0x806044,0x242729].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.48,metalness:.12}));
-const frameMat=new THREE.MeshStandardMaterial({color:0xe4ddce,roughness:.9});
-const frameGlass=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.13,roughness:.12,metalness:0,clearcoat:1,clearcoatRoughness:.06,side:THREE.DoubleSide,depthWrite:false});
-for(let i=0;i<3;i++){
- const frame=new THREE.Group();
- frame.position.set(-2.22+i*.45,1.755,-.28);
- frame.rotation.y=-.08+i*.08;
- scene.add(frame);
- // Cadre épais en bois/métal, avec un passe-partout clair et une image en retrait
- part(frame,roundedFramePanel(.36,.46,.045,.025),frameWood[i],0,.255,0);
- part(frame,roundedFramePanel(.316,.414,.008,.014),frameMat,0,.255,.027);
- const picture=new THREE.Mesh(new THREE.PlaneGeometry(.276,.37),new THREE.MeshStandardMaterial({map:artworkTexture(i),roughness:.82}));
- picture.position.set(0,.255,.033);picture.castShadow=false;frame.add(picture);
- // Reflet très léger du verre, sans masquer l'illustration
- const glass=new THREE.Mesh(new THREE.PlaneGeometry(.296,.394),frameGlass);glass.position.set(0,.255,.038);frame.add(glass);
- // Petit pied arrière incliné et patin de maintien sur le plateau
- const support=part(frame,new THREE.BoxGeometry(.035,.31,.025),frameWood[i],0,.13,-.095);
- support.rotation.x=-.28;
- part(frame,new THREE.BoxGeometry(.23,.018,.12),frameWood[i],0,.012,-.015);
- frame.userData={name:"Petit cadre photo",desc:"Un petit cadre décoratif posé sur le bureau."};
-}
+const singleFrame=new THREE.Group();
+singleFrame.position.set(2.02,1.755,-.32);
+singleFrame.rotation.y=-.12;
+scene.add(singleFrame);
+const frameBody=new THREE.MeshStandardMaterial({color:0x4a3829,roughness:.43,metalness:.08});
+const frameInner=new THREE.MeshStandardMaterial({color:0xe4ddce,roughness:.9});
+const frameGlass=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.10,roughness:.1,metalness:0,clearcoat:1,clearcoatRoughness:.05,side:THREE.DoubleSide,depthWrite:false});
+// Cadre épais, chanfreiné, avec un passe-partout ivoire
+part(singleFrame,roundedFramePanel(.48,.62,.055,.035),frameBody,0,.32,0);
+part(singleFrame,roundedFramePanel(.428,.568,.009,.023),frameInner,0,.32,.034);
+const framePicture=new THREE.Mesh(new THREE.PlaneGeometry(.386,.526),new THREE.MeshStandardMaterial({map:artworkTexture(),roughness:.82}));
+framePicture.position.set(0,.32,.04);singleFrame.add(framePicture);
+const frameGlassMesh=new THREE.Mesh(new THREE.PlaneGeometry(.408,.548),frameGlass);
+frameGlassMesh.position.set(0,.32,.046);singleFrame.add(frameGlassMesh);
+// Pied chevalet arrière : fixé au dos du cadre, il s'incline vers l'arrière
+// (vers -Z), avec son extrémité basse reculée pour assurer une assise stable.
+const easelLeg=part(singleFrame,new THREE.BoxGeometry(.045,.43,.035),frameBody,0,.235,-.145);
+easelLeg.rotation.x=-.34;
+part(singleFrame,new THREE.BoxGeometry(.30,.025,.20),frameBody,0,.018,-.22);
+// Petite charnière haute du chevalet et patins antidérapants sous l'appui
+part(singleFrame,new THREE.CylinderGeometry(.025,.025,.12,20),frameBody,0,.48,-.045).rotation.z=Math.PI/2;
+part(singleFrame,new THREE.BoxGeometry(.32,.012,.12),mat(0x252321,.85),0,.012,-.12);
+singleFrame.userData={name:"Cadre photo",desc:"Un cadre décoratif posé à droite de l'ordinateur."};
 // Plateau massif aux chants adoucis, avec texture chêne dédiée
 const topShape=new THREE.Shape();const tw=5.2,td=2.2,r=.09;
 topShape.moveTo(-tw/2+r,-td/2);topShape.lineTo(tw/2-r,-td/2);topShape.quadraticCurveTo(tw/2,-td/2,tw/2,-td/2+r);topShape.lineTo(tw/2,td/2-r);topShape.quadraticCurveTo(tw/2,td/2,tw/2-r,td/2);topShape.lineTo(-tw/2+r,td/2);topShape.quadraticCurveTo(-tw/2,td/2,-tw/2,td/2-r);topShape.lineTo(-tw/2,-td/2+r);topShape.quadraticCurveTo(-tw/2,-td/2,-tw/2+r,-td/2);
