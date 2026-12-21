@@ -206,10 +206,20 @@ part(laptop,roundedLaptopPlate(.435,.265,.003,.03,.001),laptopMetal,0,.03,.38);
 const hinge=part(laptop,new THREE.CylinderGeometry(.032,.032,1.42,32),laptopEdge,0,.026,-.49);hinge.rotation.z=Math.PI/2;
 for(const x of [-.73,.73])part(laptop,new THREE.SphereGeometry(.038,20,16),laptopMetal,x,.026,-.49);
 const display=new THREE.Group();display.position.set(0,.11,-.49);display.rotation.x=-.19;laptop.add(display);
-// Coque arrière et cadre d’écran arrondis, sans modifier la dalle ni son fond
-part(display,roundedLaptopPlate(1.68,1.02,.065,.075,.012),laptopMetal,0,.5,-.025);
-part(display,roundedLaptopPlate(1.57,.9,.012,.052,.002),laptopEdge,0,.5,.014);
-part(display,new THREE.BoxGeometry(1.48,.8,.008),screenGlow,0,.5,.023);
+// Coque verticale : géométrie dans le plan XY pour conserver l’écran debout
+function roundedLaptopScreenPanel(width,height,depth,radius,bevel){
+ const shape=new THREE.Shape(),x=-width/2,y=-height/2;
+ shape.moveTo(x+radius,y);shape.lineTo(x+width-radius,y);shape.quadraticCurveTo(x+width,y,x+width,y+radius);
+ shape.lineTo(x+width,y+height-radius);shape.quadraticCurveTo(x+width,y+height,x+width-radius,y+height);
+ shape.lineTo(x+radius,y+height);shape.quadraticCurveTo(x,y+height,x,y+height-radius);
+ shape.lineTo(x,y+radius);shape.quadraticCurveTo(x,y,x+radius,y);
+ const g=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:12});
+ g.translate(0,0,-depth/2);g.computeVertexNormals();return g;
+}
+// Coque arrière et cadre arrondis, en gardant exactement la texture de l’écran
+part(display,roundedLaptopScreenPanel(1.68,1.02,.065,.075,.012),laptopMetal,0,.5,-.025);
+part(display,roundedLaptopScreenPanel(1.57,.9,.012,.052,.002),laptopEdge,0,.5,.014);
+part(display,new THREE.PlaneGeometry(1.48,.8),screenGlow,0,.5,.023);
 // Webcam discrète et petit témoin dans la bordure supérieure
 part(display,new THREE.SphereGeometry(.012,16,12),black,0,.94,.025);
 part(display,new THREE.SphereGeometry(.004,12,8),silver,.035,.94,.026);
