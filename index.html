@@ -741,6 +741,18 @@ bar.addEventListener('pointerdown',e=>{if(e.target.closest('.traffic'))return;co
 bar.addEventListener('pointermove',e=>{if(!drag)return;const x=Math.max(12,Math.min(innerWidth-finder.offsetWidth-12,e.clientX-drag.x));const y=Math.max(45,Math.min(innerHeight-finder.offsetHeight-90,e.clientY-drag.y));finder.style.left=x+'px';finder.style.top=y+'px';finder.style.transform='none'});
 bar.addEventListener('pointerup',()=>{drag=null;finder.style.transition=''});bar.addEventListener('pointercancel',()=>{drag=null;finder.style.transition=''});
 
+// Retour vers le bureau 3D au défilement vers le haut.
+let returningTo3D=false;
+function returnTo3D(){
+ if(returningTo3D)return;
+ returningTo3D=true;
+ document.body.style.transition='filter .35s,opacity .35s';
+ document.body.style.filter='blur(8px)';
+ document.body.style.opacity='0';
+ setTimeout(()=>{window.location.href='https://divaloo.github.io/cv-3d/?return=1';},320);
+}
+window.addEventListener('wheel',e=>{if(e.deltaY<0){e.preventDefault();returnTo3D();}},{passive:false});
+window.addEventListener('keydown',e=>{if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();returnTo3D();}});
 const skillsWindow=document.getElementById('skills-window');
 function closeSkillsWindow(){
  if(!window.matchMedia('(max-width: 650px)').matches)return;
