@@ -199,10 +199,27 @@ cyl(1.72,1.86,.55,.25,.25,.28,cream);
 const phone=new THREE.Group();phone.position.set(1.05,1.79,.15);phone.rotation.y=-.18;scene.add(phone);
 const phoneFrame=new THREE.MeshStandardMaterial({color:0x252a2d,metalness:.82,roughness:.22});
 const phoneGlass=new THREE.MeshPhysicalMaterial({color:0x111923,metalness:.28,roughness:.1,clearcoat:1,clearcoatRoughness:.06});
-const phoneScreen=new THREE.MeshBasicMaterial({color:0x344c59});
+function makeCallScreen(){
+ const canvas=document.createElement('canvas');canvas.width=640;canvas.height=1280;
+ const ctx=canvas.getContext('2d');
+ const bg=ctx.createLinearGradient(0,0,0,1280);bg.addColorStop(0,'#24364a');bg.addColorStop(1,'#101b2a');ctx.fillStyle=bg;ctx.fillRect(0,0,640,1280);
+ ctx.fillStyle='rgba(255,255,255,.92)';ctx.font='bold 27px Arial';ctx.fillText('9:41',42,58);
+ ctx.textAlign='right';ctx.font='25px Arial';ctx.fillText('●  Wi-Fi  ▰',598,58);ctx.textAlign='center';
+ ctx.fillStyle='rgba(255,255,255,.13)';ctx.beginPath();ctx.arc(320,355,142,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#b9c9d6';ctx.beginPath();ctx.arc(320,310,65,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.ellipse(320,445,112,78,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#fff';ctx.font='bold 45px Arial';ctx.fillText('Appel en cours',320,590);
+ ctx.fillStyle='rgba(255,255,255,.72)';ctx.font='32px Arial';ctx.fillText('00:08',320,645);
+ const controls=[{x:170,y:825,s:'⌁',t:'muet'},{x:320,y:825,s:'▦',t:'clavier'},{x:470,y:825,s:'◖',t:'audio'},{x:170,y:1015,s:'＋',t:'ajouter'},{x:320,y:1015,s:'▣',t:'vidéo'},{x:470,y:1015,s:'…',t:'plus'}];
+ controls.forEach(c=>{ctx.fillStyle='rgba(255,255,255,.17)';ctx.beginPath();ctx.arc(c.x,c.y,58,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='48px Arial';ctx.fillText(c.s,c.x,c.y+16);ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='19px Arial';ctx.fillText(c.t,c.x,c.y+91);});
+ ctx.fillStyle='#e64d54';ctx.beginPath();ctx.arc(320,1170,65,0,Math.PI*2);ctx.fill();
+ ctx.save();ctx.translate(320,1170);ctx.rotate(Math.PI/4);ctx.fillStyle='#fff';ctx.beginPath();ctx.roundRect(-17,-39,34,78,17);ctx.fill();ctx.restore();
+ const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();return texture;
+}
+const callTexture=makeCallScreen();
+const phoneScreen=new THREE.MeshBasicMaterial({map:callTexture,toneMapped:false});
 part(phone,new THREE.BoxGeometry(.38,.045,.76),phoneFrame,0,0,0);
 part(phone,new THREE.BoxGeometry(.345,.008,.705),phoneGlass,0,.026,0);
-part(phone,new THREE.BoxGeometry(.31,.004,.65),phoneScreen,0,.032,0);
+const callDisplay=part(phone,new THREE.PlaneGeometry(.31,.65),phoneScreen,0,.035,0);callDisplay.rotation.x=-Math.PI/2;
 part(phone,new THREE.BoxGeometry(.09,.006,.012),black,0,.036,.29);
 part(phone,new THREE.CircleGeometry(.022,20),silver,-.105,.036,-.29);
 for(const x of [-.12,.12]){const lens=part(phone,new THREE.CylinderGeometry(.035,.035,.012,24),black,x,.039,-.29);lens.rotation.x=Math.PI/2;}
