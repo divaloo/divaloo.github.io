@@ -68,6 +68,20 @@ part(laptop,new THREE.BoxGeometry(.18,.012,.012),silver,0,.08,.54);
 laptop.userData={name:"Ordinateur",desc:"Mon outil de création : rédaction, graphisme et production de contenus."};
 box('Carnet',-1.75,1.77,.5,.75,.07,.55,mat(0x292c2b));box('Stylo',-1.7,1.83,.5,.08,.04,.65,silver);
 cyl(1.72,1.86,.55,.25,.25,.28,cream);
+// Smartphone posé à plat sur le bureau, à droite de l'ordinateur
+const phone=new THREE.Group();phone.position.set(1.05,1.79,.15);phone.rotation.y=-.18;scene.add(phone);
+const phoneFrame=new THREE.MeshStandardMaterial({color:0x252a2d,metalness:.82,roughness:.22});
+const phoneGlass=new THREE.MeshPhysicalMaterial({color:0x111923,metalness:.28,roughness:.1,clearcoat:1,clearcoatRoughness:.06});
+const phoneScreen=new THREE.MeshBasicMaterial({color:0x344c59});
+part(phone,new THREE.BoxGeometry(.38,.045,.76),phoneFrame,0,0,0);
+part(phone,new THREE.BoxGeometry(.345,.008,.705),phoneGlass,0,.026,0);
+part(phone,new THREE.BoxGeometry(.31,.004,.65),phoneScreen,0,.032,0);
+part(phone,new THREE.BoxGeometry(.09,.006,.012),black,0,.036,.29);
+part(phone,new THREE.CircleGeometry(.022,20),silver,-.105,.036,-.29);
+for(const x of [-.12,.12]){const lens=part(phone,new THREE.CylinderGeometry(.035,.035,.012,24),black,x,.039,-.29);lens.rotation.x=Math.PI/2;}
+part(phone,new THREE.BoxGeometry(.07,.006,.025),silver,0,.038,-.32);
+phone.userData={name:"Téléphone",desc:"Toujours connecté aux idées, aux projets et aux échanges."};
+
 // Lampe articulée en métal avec abat-jour conique et ampoule
 const lamp=new THREE.Group();lamp.position.set(-1.9,1.82,-.55);scene.add(lamp);
 const metalLamp=new THREE.MeshStandardMaterial({color:0x242829,metalness:.82,roughness:.24});
@@ -81,7 +95,7 @@ const shadeGeo=new THREE.CylinderGeometry(.17,.39,.34,48,1,true);
 const shadeMesh=part(lamp,shadeGeo,metalLamp,.42,1.22,0);shadeMesh.rotation.z=-.2;
 part(lamp,new THREE.SphereGeometry(.095,24,16),new THREE.MeshStandardMaterial({color:0xffe6b5,emissive:0xffc66b,emissiveIntensity:1.2}),.42,1.04,0);
 lamp.userData={name:"Lampe",desc:"Une lumière douce pour les longues sessions de création."};
-cyl(-1.1,1.9,-.7,.3,.3,.42,cream);for(let i=0;i<5;i++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(.18,12,10),green);leaf.scale.set(.7,1.4,.45);leaf.position.set(-1.1+(Math.random()-.5)*.6,2.25+Math.random()*.4,-.7+(Math.random()-.5)*.5);leaf.castShadow=true;scene.add(leaf)}
+cyl(2.05,1.9,-.7,.3,.3,.42,cream);for(let i=0;i<5;i++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(.18,12,10),green);leaf.scale.set(.7,1.4,.45);leaf.position.set(2.05+(Math.random()-.5)*.6,2.25+Math.random()*.4,-.7+(Math.random()-.5)*.5);leaf.castShadow=true;scene.add(leaf)}
 // étagère et livres
 box('Étagère',0,3.55,-1.25,3.7,.12,.45,wood);
 for(let i=0;i<5;i++){const b=box('Livre',-1.3+i*.25,3.83,-1.25,.19,.48,.28,[mat(0x343b37),mat(0x66513b),mat(0x9a8465)][i%3]);b.rotation.z=(Math.random()-.5)*.08}
