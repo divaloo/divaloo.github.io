@@ -89,9 +89,40 @@ function cyl(x,y,z,rt,rb,h,material){const o=new THREE.Mesh(new THREE.CylinderGe
 const floorTex=proceduralTexture("#70513a","","wood");floorTex.repeat.set(5,5);
 const floorMat=new THREE.MeshStandardMaterial({map:floorTex,roughness:.82});
 box('Sol',0,-.12,0,200,.2,200,floorMat);
-const rugTex=proceduralTexture("#a18a70","","fabric");rugTex.repeat.set(2,2);
-const rug=new THREE.Mesh(new THREE.BoxGeometry(6.3,.035,4.2),new THREE.MeshStandardMaterial({map:rugTex,roughness:1}));
-rug.position.set(0,.005,.8);rug.receiveShadow=true;scene.add(rug);
+// Grand tapis vert profond, tissage dense et bordure textile légèrement plus sombre
+const rugGroup=new THREE.Group();rugGroup.position.set(0,.006,.8);scene.add(rugGroup);
+const rugTex=proceduralTexture("#183b2c","","fabric");rugTex.repeat.set(3,2);
+const rugMat=new THREE.MeshStandardMaterial({map:rugTex,color:0xffffff,roughness:1});
+const rugEdgeMat=new THREE.MeshStandardMaterial({color:0x10291f,roughness:1});
+const rugBase=new THREE.Mesh(new THREE.BoxGeometry(6.3,.055,4.2),rugEdgeMat);rugBase.position.y=.018;rugBase.receiveShadow=true;rugBase.castShadow=true;rugGroup.add(rugBase);
+// Surface bombée et douce, obtenue par une grille de sommets ondulés
+const rugGeo=new THREE.PlaneGeometry(6.18,4.08,100,70);
+rugGeo.rotateX(-Math.PI/2);
+const pos=rugGeo.attributes.position;
+for(let i=0;i<pos.count;i++){
+ const x=pos.getX(i),z=pos.getZ(i);
+ const edge=Math.min(1,Math.max(0,(3.09-Math.abs(x))/.12),Math.max(0,(2.04-Math.abs(z))/.12));
+ pos.setY(i,.047+edge*(.012*Math.sin(x*5.2+z*2.7)*Math.sin(z*4.3-x*1.8)+.004*Math.sin(x*19+z*13)));
+}
+rugGeo.computeVertexNormals();
+const rugSurface=new THREE.Mesh(rugGeo,rugMat);rugSurface.position.y=.03;rugSurface.receiveShadow=true;rugSurface.castShadow=true;rugGroup.add(rugSurface);
+// Bordure tissée discrète, avec angles adoucis
+function rugBorder(w,d,y,material){
+ const curve=new THREE.Shape(),x=-w/2,z=-d/2,r=.09;
+ curve.moveTo(x+r,z);curve.lineTo(x+w-r,z);curve.quadraticCurveTo(x+w,z,x+w,z+r);curve.lineTo(x+w,z+d-r);curve.quadraticCurveTo(x+w,z+d,x+w-r,z+d);curve.lineTo(x+r,z+d);curve.quadraticCurveTo(x,z+d,x,z+d-r);curve.lineTo(x,z+r);curve.quadraticCurveTo(x,z,x+r,z);
+ const pts=curve.getPoints(120).map(p=>new THREE.Vector3(p.x,y,p.y));pts.push(pts[0].clone());
+ const line=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),240,.018,8,false),material);rugGroup.add(line);
+}
+rugBorder(6.08,3.98,.075,new THREE.MeshStandardMaterial({color:0x42634d,roughness:1}));
+rugBorder(5.98,3.88,.076,new THREE.MeshStandardMaterial({color:0x294a37,roughness:1}));
+// Fibres courtes et fines sur les bords pour suggérer un velours bouclé
+const fringeMat=new THREE.MeshStandardMaterial({color:0x31543d,roughness:1});
+for(let side=0;side<2;side++)for(let i=0;i<150;i++){
+ const x=-2.92+i*(5.84/149),z=side?2.02:-2.02;
+ const strand=new THREE.Mesh(new THREE.CylinderGeometry(.0015,.0025,.045+Math.random()*.018,5),fringeMat);
+ strand.position.set(x,.065,z+(side?.012:-.012));strand.rotation.z=(Math.random()-.5)*.35;rugGroup.add(strand);
+}
+rugGroup.userData={name:"Tapis",desc:"Un grand tapis vert profond, au tissage dense et au toucher visuellement doux, qui réchauffe l'espace de travail."};
 
 // Mur d'accent contemporain : anthracite mat et tasseaux verticaux en chêne
 box('Mur du fond',0,2.5,-2.65,12,5,.18,wallMat);
