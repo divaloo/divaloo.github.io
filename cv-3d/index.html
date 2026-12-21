@@ -232,7 +232,7 @@ chassis.receiveShadow=true;
 const glassBase=part(phone,roundedPhoneSlab(.344,.714,.008,.047,.002),phoneGlass,0,.034,0);
 glassBase.receiveShadow=true;
 const callDisplay=part(phone,new THREE.PlaneGeometry(.31,.65),phoneScreen,0,.043,0);callDisplay.rotation.x=-Math.PI/2;
-const rim=part(phone,roundedPhoneSlab(.354,.724,.003,.05,.001),phoneRail,0,.039,0);
+const phoneRim=part(phone,roundedPhoneSlab(.354,.724,.003,.05,.001),phoneRail,0,.039,0);
 const screenInset=part(phone,roundedPhoneSlab(.337,.704,.002,.046,0),phoneGlass,0,.041,0);
 for(const z of [-.13,.08])part(phone,new THREE.BoxGeometry(.012,.018,.075),phoneRail,-.194,.027,z);
 part(phone,new THREE.BoxGeometry(.012,.012,.09),phoneRail,.194,.026,-.12);
