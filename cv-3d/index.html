@@ -656,7 +656,7 @@ renderer.domElement.addEventListener('pointerdown',e=>{
   }else if(object?.userData?.isNotebook){
    showExperiences();
   }else if(object?.userData?.isPlant){
-   object.userData.isOn=!object.userData.isOn;plantSpot.intensity=object.userData.isOn?145:0;if(object.userData.isOn){mouse.visible=true;mouse.position.copy(mouseHidden);mouse.rotation.y=0;mouseExitStart=performance.now();mouseExiting=true;}else{mouse.visible=false;mouse.position.copy(mouseHidden);mouseExiting=false;}
+   object.userData.isOn=!object.userData.isOn;plantSpot.intensity=object.userData.isOn?145:0;if(object.userData.isOn){plantMouse.visible=true;plantMouse.position.copy(mouseHidden);plantMouse.rotation.y=0;mouseExitStart=performance.now();mouseExiting=true;}else{plantMouse.visible=false;plantMouse.position.copy(mouseHidden);mouseExiting=false;}
   }else if(object?.userData?.isLamp){
    object.userData.isOn=!object.userData.isOn;
    const on=object.userData.isOn;lampLight.intensity=on?3.2:0;lampSpot.intensity=on?5:0;bulbMat.emissiveIntensity=on?2.1:0;lightPool.visible=on;
@@ -694,7 +694,7 @@ if(returnFromPortfolio){
 }
 function animate(){
  requestAnimationFrame(animate);
- if(mouseExiting){const t=Math.min(1,(performance.now()-mouseExitStart)/1250);const easedMouse=1-Math.pow(1-t,3);mouse.position.lerpVectors(mouseHidden,mouseExit,easedMouse);mouse.rotation.y=Math.sin(easedMouse*Math.PI)*.22;if(t>=1)mouseExiting=false;}
+ if(mouseExiting){const t=Math.min(1,(performance.now()-mouseExitStart)/1250);const easedMouse=1-Math.pow(1-t,3);plantMouse.position.lerpVectors(mouseHidden,mouseExit,easedMouse);plantMouse.rotation.y=Math.sin(easedMouse*Math.PI)*.22;if(t>=1)mouseExiting=false;}
  const eased=scrollProgress*scrollProgress*(3-2*scrollProgress);
  startSceneFill.intensity=95*(1-eased);
  desiredCamera.lerpVectors(cameraStart,cameraDesk,eased);
