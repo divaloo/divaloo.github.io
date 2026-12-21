@@ -161,13 +161,17 @@ modelLoader.load("https://cdn.mint.gg/owned-artifacts/9f03d713b7d8d132aaa0766a52
  officeModel.rotation.y=Math.PI;
  officeModel.updateMatrixWorld(true);
  const scaledBounds=new THREE.Box3().setFromObject(officeModel);
- officeModel.position.set(0,-scaledBounds.min.y,0);
+ const modelCenter=scaledBounds.getCenter(new THREE.Vector3());
+ officeModel.position.set(-modelCenter.x,-scaledBounds.min.y,-modelCenter.z);
  officeModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
  officeModel.userData={name:"Espace de travail",desc:"Un véritable ensemble de mobilier 3D avec textures intégrées."};
  scene.add(officeModel);
+ targets.push(officeModel);
+ loadingScreen.classList.add('hide');
 },undefined,error=>{
  console.warn("Modèle GLB indisponible, conservation de la scène de secours.",error);
  legacyVisibility.forEach(o=>o.visible=true);
+ loadingScreen.classList.add('hide');
 });
 
 const targets=[];scene.traverse(o=>{if(o.userData.name)targets.push(o)});
@@ -178,5 +182,4 @@ const content={about:['À propos','Valentin Gollion — concepteur-rédacteur, g
 document.querySelectorAll('.dock button').forEach(b=>b.addEventListener('click',()=>show(...content[b.dataset.id])));
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
-setTimeout(()=>loadingScreen.classList.add('hide'),700);
 </script></body></html>
