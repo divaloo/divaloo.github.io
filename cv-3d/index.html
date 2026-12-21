@@ -123,6 +123,7 @@ const laptopMetal=new THREE.MeshStandardMaterial({color:0x9ca5a8,metalness:.78,r
 const laptopEdge=new THREE.MeshStandardMaterial({color:0x51585a,metalness:.65,roughness:.32});
 const screenMat=new THREE.MeshPhysicalMaterial({color:0x111923,metalness:.22,roughness:.12,clearcoat:1,clearcoatRoughness:.08});
 const screenGlow=new THREE.MeshBasicMaterial({color:0x273b4a});
+function rodBetween(parent,p1,p2,r,material){const d=new THREE.Vector3().subVectors(p2,p1);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),20),material);mesh.position.copy(p1).add(p2).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());mesh.castShadow=true;parent.add(mesh);return mesh;}
 function part(parent,geo,material,x,y,z){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
 part(laptop,new THREE.BoxGeometry(1.7,.075,1.08),laptopMetal,0,0,0);
 part(laptop,new THREE.BoxGeometry(1.62,.018,.98),laptopEdge,0,.045,0);
