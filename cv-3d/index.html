@@ -684,8 +684,8 @@ renderer.domElement.addEventListener('pointerdown',e=>{
 function adaptCameraToViewport(){
  camera.aspect=innerWidth/innerHeight;
  if(innerWidth<700){
-  camera.fov=52;
-  cameraDesk.set(0,5.65,8.85);
+  camera.fov=46;
+  cameraDesk.set(0,5.65,8.35);
  }else{
   camera.fov=38;
   cameraDesk.set(0,5.15,5.75);
@@ -722,7 +722,7 @@ function animate(){
   desiredTarget.lerpVectors(targetDesk,screenTargetEnd,reverse);
   camera.position.lerp(desiredCamera,.16);
   controls.target.lerp(desiredTarget,.16);
-  camera.fov=THREE.MathUtils.lerp(innerWidth<700?52:38,9,reverse);camera.updateProjectionMatrix();
+  camera.fov=THREE.MathUtils.lerp(innerWidth<700?46:38,9,reverse);camera.updateProjectionMatrix();
   introPanel.style.opacity=String(1-reverse);
 
   if(raw>=1){
