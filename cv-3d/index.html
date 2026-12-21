@@ -32,7 +32,7 @@ function proceduralTexture(base,grain,kind="wood"){
 }
 const woodTex=proceduralTexture("#805638","rgba(210,160,105,","wood");
 const fabricTex=proceduralTexture("#56534d","","fabric");
-const wallTex=proceduralTexture("#aaa79c","","wall");
+const wallTex=proceduralTexture("#24272b","","wall");
 const wood=new THREE.MeshStandardMaterial({map:woodTex,roughness:.48});
 const dark=mat(0x252725,.65),black=mat(0x171a19,.35),cream=mat(0xd8cbb5,.75),green=mat(0x315b38,.8),silver=mat(0x9ca3a5,.24,.72);
 const fabric=new THREE.MeshStandardMaterial({map:fabricTex,roughness:.96});
@@ -47,14 +47,30 @@ const rugTex=proceduralTexture("#a18a70","","fabric");rugTex.repeat.set(2,2);
 const rug=new THREE.Mesh(new THREE.BoxGeometry(6.3,.035,4.2),new THREE.MeshStandardMaterial({map:rugTex,roughness:1}));
 rug.position.set(0,.005,.8);rug.receiveShadow=true;scene.add(rug);
 
-// Mur du fond, plinthes et fenêtre lumineuse
-box('Mur du fond',0,2.5,-2.65,12,5,.18,wallMat);box('Mur gauche',-5.8,2.5,0,.18,5,5,wallMat);box('Plinthe',0,.12,-2.52,11.6,.22,.12,mat(0x594a3b));
-const windowFrame=mat(0x242729,.32,.55);
-box('Encadrement fenêtre',4.45,3.05,-2.51,2.65,2.65,.16,windowFrame);
-box('Vue extérieure',4.45,3.05,-2.41,2.42,2.4,.025,mat(0xaac6b2,.8));
-for(let i=0;i<32;i++){const tree=new THREE.Mesh(new THREE.SphereGeometry(.12+Math.random()*.22,10,8),mat([0x66865a,0x829c67,0x486d4b][i%3],1));tree.position.set(3.35+Math.random()*2.2,2.2+Math.random()*1.8,-2.37);tree.scale.z=.18;scene.add(tree);}
-box('Montant fenêtre vertical',4.45,3.05,-2.34,.07,2.35,.07,black);box('Montant fenêtre horizontal',4.45,3.05,-2.34,2.4,.07,.07,black);
-box('Appui fenêtre',4.45,1.72,-2.36,2.7,.12,.3,wood);
+// Mur d'accent contemporain : anthracite mat et tasseaux verticaux en chêne
+box('Mur du fond',0,2.5,-2.65,12,5,.18,wallMat);
+box('Mur gauche',-5.8,2.5,0,.18,5,5,wallMat);
+box('Plinthe',0,.12,-2.52,11.6,.22,.12,mat(0x17191b,.8));
+const slatBacking=mat(0x17191d,.9),slatWood=new THREE.MeshStandardMaterial({color:0xb88756,roughness:.72});
+for(const x of [-4.75,-4.58,-4.41,-4.24,-4.07,-3.90,-3.73,-3.56,-3.39,-3.22,-3.05,-2.88,-2.71,-2.54,-2.37,-2.20,-2.03,-1.86,-1.69,-1.52,-1.35,-1.18,-1.01,-.84,-.67,-.50,.50,.67,.84,1.01,1.18,1.35,1.52,1.69,1.86,2.03,2.20,2.37,2.54,2.71,2.88,3.05,3.22,3.39,3.56,3.73,3.90,4.07,4.24,4.41,4.58,4.75]){
+ const slat=box('Tasseau mural',x,2.5,-2.51,.075,4.95,.09,slatWood);slat.castShadow=true;
+}
+// Trois petits cadres décoratifs au-dessus du bureau
+function artworkTexture(index){
+ const canvas=document.createElement('canvas');canvas.width=256;canvas.height=320;const ctx=canvas.getContext('2d');
+ const palettes=[['#d7c7aa','#6f796f','#34454a'],['#c9b9a2','#8a735e','#343b3c'],['#d9d0bd','#687b7b','#343c43']];
+ const p=palettes[index%3];ctx.fillStyle=p[0];ctx.fillRect(0,0,256,320);
+ ctx.fillStyle=p[1];ctx.beginPath();ctx.moveTo(0,205);ctx.lineTo(65,125);ctx.lineTo(118,190);ctx.lineTo(174,100);ctx.lineTo(256,210);ctx.lineTo(256,320);ctx.lineTo(0,320);ctx.fill();
+ ctx.fillStyle=p[2];ctx.beginPath();ctx.moveTo(0,250);ctx.lineTo(85,180);ctx.lineTo(145,245);ctx.lineTo(210,165);ctx.lineTo(256,220);ctx.lineTo(256,320);ctx.lineTo(0,320);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.25)';ctx.beginPath();ctx.arc(190,65,24,0,Math.PI*2);ctx.fill();
+ const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+for(let i=0;i<3;i++){
+ const x=(i-1)*1.05,y=3.12,z=-2.48;
+ box('Cadre décoratif',x,y,z,.72,.92,.09,mat(0x171717,.4,.35));
+ const art=new THREE.Mesh(new THREE.PlaneGeometry(.61,.81),new THREE.MeshStandardMaterial({map:artworkTexture(i),roughness:.82}));
+ art.position.set(x,y,z+.052);scene.add(art);
+}
 box('Plateau du bureau',0,1.65,0,5.2,.18,2.2,wood);
 for(const x of [-2.25,2.25])for(const z of [-.85,.85])box('Pied de bureau',x,.82,z,.12,1.55,.12,dark);
 // Ordinateur portable détaillé : châssis, écran, clavier, charnière et trackpad
