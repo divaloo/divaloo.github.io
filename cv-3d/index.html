@@ -290,7 +290,29 @@ part(display,new THREE.SphereGeometry(.004,12,8),silver,.035,.94,.026);
 laptop.userData={name:"Ordinateur",desc:"Ouvrir le portfolio de Valentin.",url:"https://divaloo.github.io/"};
 
 box('Carnet',-1.75,1.77,.5,.75,.07,.55,mat(0x292c2b));box('Stylo',-1.7,1.83,.5,.08,.04,.65,silver);
-cyl(1.72,1.86,.55,.25,.25,.28,cream);
+// Tasse à café en céramique, avec anse arrondie, café visible et vapeur légère
+const cup=new THREE.Group();cup.position.set(1.72,1.72,.55);scene.add(cup);
+const cupCeramic=new THREE.MeshStandardMaterial({color:0xe6dfd2,roughness:.24,metalness:0,side:THREE.DoubleSide});
+const cupProfile=[[0,0],[.105,0],[.122,.012],[.139,.245],[.137,.263],[.119,.263],[.118,.244],[.101,.035],[0,.035]];
+const cupBody=new THREE.Mesh(new THREE.LatheGeometry(cupProfile.map(p=>new THREE.Vector2(p[0],p[1])),64),cupCeramic);
+cupBody.position.y=.012;cupBody.castShadow=true;cupBody.receiveShadow=true;cup.add(cupBody);
+const cupHandle=new THREE.Mesh(new THREE.TorusGeometry(.092,.022,20,56,Math.PI*2),cupCeramic);
+cupHandle.position.set(.145,.145,0);cupHandle.scale.set(1,1.12,1);cup.add(cupHandle);
+const coffeeMat=new THREE.MeshStandardMaterial({color:0x382016,roughness:.22,metalness:0});
+const coffee=new THREE.Mesh(new THREE.CircleGeometry(.113,64),coffeeMat);coffee.rotation.x=-Math.PI/2;coffee.position.y=.246;cup.add(coffee);
+const crema=new THREE.Mesh(new THREE.TorusGeometry(.105,.004,8,64),new THREE.MeshStandardMaterial({color:0x9b6940,roughness:.35}));
+crema.rotation.x=Math.PI/2;crema.position.y=.247;cup.add(crema);
+// Trois volutes fines et irrégulières pour une vapeur discrète et naturelle
+const steamMat=new THREE.MeshBasicMaterial({color:0xe8e5df,transparent:true,opacity:.32,depthWrite:false});
+for(let i=0;i<3;i++){
+ const x=(i-1)*.055;
+ const points=[];
+ for(let j=0;j<7;j++){const t=j/6;points.push(new THREE.Vector3(x+Math.sin(t*5+i*1.7)*(.018+t*.012),.27+t*.23,Math.cos(t*4+i)*.012));}
+ const curve=new THREE.CatmullRomCurve3(points);
+ const steam=new THREE.Mesh(new THREE.TubeGeometry(curve,32,.006-i*.0007,8,false),steamMat);
+ cup.add(steam);
+}
+cup.userData={name:"Tasse de café",desc:"Un café bien chaud posé à portée de main, le temps de laisser infuser les idées."};
 // Smartphone posé à plat sur le bureau, à droite de l'ordinateur
 const phone=new THREE.Group();phone.position.set(1.05,1.79,.15);phone.rotation.y=-.18;scene.add(phone);
 const phoneFrame=new THREE.MeshStandardMaterial({color:0x30363a,metalness:.9,roughness:.2});
