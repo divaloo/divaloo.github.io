@@ -667,9 +667,9 @@ chair.userData={name:"Fauteuil",desc:"Un fauteuil de bureau rembourré, avec dos
 const targets=[];scene.traverse(o=>{if(o.userData.name)targets.push(o)});
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();const info=document.querySelector('#info');
 const missionDock=document.getElementById("missionDock"),missionToast=document.getElementById("missionToast"),missionToggle=document.getElementById("missionToggle"),missionPanel=document.getElementById("missionPanel"),missionList=document.getElementById("missionList"),missionCount=document.getElementById("missionCount"),missionReward=document.getElementById("missionReward");
-const missionRequiredNames=["Tapis","Cadre photo","Plateau du bureau","Carnet","Tasse de café","Smartphone","Lampe","Plante","Fauteuil","Mur du fond","Mur gauche"];
+const missionRequiredNames=["Tapis","Mon logo","Plateau du bureau","Carnet","Tasse de café","Smartphone","Lampe","Plante","Fauteuil","Mur du fond","Mur gauche"];
 const missionState={lampOff:false,lampOn:false,metMimi:false,clicked:[]};
-try{const saved=JSON.parse(localStorage.getItem("valentinSecretMissions")||"null");if(saved){missionState.lampOff=!!saved.lampOff;missionState.lampOn=!!saved.lampOn;missionState.metMimi=!!saved.metMimi;missionState.clicked=Array.isArray(saved.clicked)?saved.clicked.filter(n=>missionRequiredNames.includes(n)):[];}}catch(e){}
+try{const saved=JSON.parse(localStorage.getItem("valentinSecretMissions")||"null");if(saved){missionState.lampOff=!!saved.lampOff;missionState.lampOn=!!saved.lampOn;missionState.metMimi=!!saved.metMimi;missionState.clicked=Array.isArray(saved.clicked)?saved.clicked.map(n=>n==="Cadre photo"?"Mon logo":n).filter(n=>missionRequiredNames.includes(n)):[];}}catch(e){}
 function missionDone(){return [missionState.lampOff&&missionState.lampOn,missionState.metMimi,missionRequiredNames.every(n=>missionState.clicked.includes(n))];}
 function saveMissions(){try{localStorage.setItem("valentinSecretMissions",JSON.stringify(missionState));}catch(e){}}
 function renderMissions(){
