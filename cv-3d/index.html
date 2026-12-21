@@ -12,7 +12,6 @@ window.addEventListener("unhandledrejection",e=>showLoadError(e.reason?.message|
 <script type="module">
 import * as THREE from 'https://esm.sh/three@0.160.0';
 import {OrbitControls} from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-import {GLTFLoader} from 'https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x171916);scene.fog=new THREE.Fog(0x171916,10,22);
 const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);camera.position.set(7,5.2,9);
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){document.getElementById('load').textContent='WebGL indisponible : '+e.message;throw e;}renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(renderer.domElement);
@@ -141,39 +140,6 @@ part(chair,new THREE.CylinderGeometry(.07,.09,.58,24),silver,0,.48,0);
 part(chair,new THREE.CylinderGeometry(.22,.22,.07,32),black,0,.18,0);
 for(let i=0;i<5;i++){const angle=i*Math.PI*2/5;const end=new THREE.Vector3(Math.cos(angle)*.55,.16,Math.sin(angle)*.55);rodBetween(chair,new THREE.Vector3(0,.18,0),end,.035,black);part(chair,new THREE.SphereGeometry(.09,16,12),black,end.x,.1,end.z);}
 chair.userData={name:"Fauteuil",desc:"Un siège confortable pour imaginer, écrire et créer."};
-// Remplace les accessoires provisoires par un véritable ensemble GLB texturé (CC0).
-// Le modèle comprend bureau, écran, lampe, mug, fauteuil, meuble et plante.
-const roomKeep=new Set(["Sol","Mur du fond","Mur gauche","Plinthe","Encadrement fenêtre","Vue extérieure","Montant fenêtre vertical","Montant fenêtre horizontal","Appui fenêtre"]);
-const legacyVisibility=[];
-scene.children.forEach(child=>{
- const keep=roomKeep.has(child.userData?.name)||child===rug||child===phone||!child.isMesh&&!child.isGroup;
- if(!keep){legacyVisibility.push(child);child.visible=false;}
-});
-const loadingScreen=document.querySelector("#load");
-const modelLoader=new GLTFLoader();
-modelLoader.load("https://cdn.mint.gg/owned-artifacts/9f03d713b7d8d132aaa0766a52235b8ee9a5ac5aef9def5887459ef0a2c0573d",gltf=>{
- const officeModel=gltf.scene;
- officeModel.updateMatrixWorld(true);
- const bounds=new THREE.Box3().setFromObject(officeModel);
- const size=bounds.getSize(new THREE.Vector3());
- const scale=5.0/Math.max(size.x,size.z);
- officeModel.scale.setScalar(scale);
- officeModel.rotation.y=Math.PI;
- officeModel.updateMatrixWorld(true);
- const scaledBounds=new THREE.Box3().setFromObject(officeModel);
- const modelCenter=scaledBounds.getCenter(new THREE.Vector3());
- officeModel.position.set(-modelCenter.x,-scaledBounds.min.y,-modelCenter.z);
- officeModel.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
- officeModel.userData={name:"Espace de travail",desc:"Un véritable ensemble de mobilier 3D avec textures intégrées."};
- scene.add(officeModel);
- targets.push(officeModel);
- loadingScreen.classList.add('hide');
-},undefined,error=>{
- console.warn("Modèle GLB indisponible, conservation de la scène de secours.",error);
- legacyVisibility.forEach(o=>o.visible=true);
- loadingScreen.classList.add('hide');
-});
-
 const targets=[];scene.traverse(o=>{if(o.userData.name)targets.push(o)});
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();const info=document.querySelector('#info');
 function show(name,desc){document.querySelector('#ititle').textContent=name;document.querySelector('#idesc').textContent=desc;info.classList.add('show')}
