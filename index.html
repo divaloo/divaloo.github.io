@@ -375,6 +375,10 @@ button{font:inherit}
 }
 
 
+/* Raccourcis pour rouvrir les fenêtres depuis le bureau */
+.desktop-shortcut{display:flex}
+@media(max-width:700px){.desktop-shortcut{display:none}}
+
 /* Raccourcis d'applications réservés au bureau mobile */
 .mobile-shortcut{display:none}
 @media(max-width:650px){
@@ -437,6 +441,8 @@ button{font:inherit}
 
  <section class="desktop-icons" aria-label="Dossiers et applications du bureau">
   <button class="folder" data-folder="identite"><i class="folder-icon" style="--folder:#eea9bd"></i><span>Mes projets et réalisations</span></button>
+  <button class="folder desktop-shortcut" id="desktop-about-shortcut" type="button" aria-label="Ouvrir À propos"><i class="folder-icon" style="--folder:#c49b70"></i><span>À propos</span></button>
+  <button class="folder desktop-shortcut" id="desktop-skills-shortcut" type="button" aria-label="Ouvrir Mes compétences"><i class="folder-icon" style="--folder:#738fc9"></i><span>Mes compétences</span></button>
   <button class="mobile-shortcut" id="mobile-about-shortcut" type="button" aria-label="Ouvrir À propos"><span class="shortcut-icon about-shortcut-icon">VG</span><span>À propos</span></button>
   <button class="mobile-shortcut" id="mobile-skills-shortcut" type="button" aria-label="Ouvrir Mes compétences"><span class="shortcut-icon skills-shortcut-icon">✦</span><span>Mes compétences</span></button>
  </section>
@@ -772,6 +778,13 @@ function closeSkillsWindow(){
  },true);
 });
 document.getElementById('skills-max').addEventListener('click',()=>skillsWindow.classList.toggle('expanded'));
+document.getElementById('desktop-about-shortcut').addEventListener('click',e=>openInfo('about',e.currentTarget));
+document.getElementById('desktop-skills-shortcut').addEventListener('click',e=>{
+ skillsWindow.classList.remove('closing');
+ skillsWindow.classList.add('open');
+ skillsWindow.style.setProperty('--origin-x',((e.currentTarget.getBoundingClientRect().left+e.currentTarget.offsetWidth/2)/innerWidth*100)+'%');
+ skillsWindow.style.setProperty('--origin-y',((e.currentTarget.getBoundingClientRect().top+e.currentTarget.offsetHeight/2)/innerHeight*100)+'%');
+});
 const skillsBar=document.getElementById('skills-titlebar');let skillsDrag=null;
 skillsBar.addEventListener('pointerdown',e=>{if(e.target.closest('.traffic'))return;const r=skillsWindow.getBoundingClientRect();skillsDrag={x:e.clientX-r.left,y:e.clientY-r.top};skillsWindow.style.transition='none';skillsBar.setPointerCapture(e.pointerId)});
 skillsBar.addEventListener('pointermove',e=>{if(!skillsDrag)return;const x=Math.max(12,Math.min(innerWidth-skillsWindow.offsetWidth-12,e.clientX-skillsDrag.x));const y=Math.max(45,Math.min(innerHeight-skillsWindow.offsetHeight-90,e.clientY-skillsDrag.y));skillsWindow.style.left=x+'px';skillsWindow.style.top=y+'px';skillsWindow.style.transform='none'});
