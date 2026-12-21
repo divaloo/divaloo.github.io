@@ -231,9 +231,10 @@ const chassis=part(phone,roundedPhoneSlab(.38,.76,.045,.055,.006),phoneFrame,0,.
 chassis.receiveShadow=true;
 const glassBase=part(phone,roundedPhoneSlab(.344,.714,.008,.047,.002),phoneGlass,0,.034,0);
 glassBase.receiveShadow=true;
-const callDisplay=part(phone,new THREE.PlaneGeometry(.326,.68),phoneScreen,0,.047,0);callDisplay.rotation.x=-Math.PI/2;
+
 const phoneRim=part(phone,roundedPhoneSlab(.354,.724,.003,.05,.001),phoneRail,0,.039,0);
 const screenInset=part(phone,roundedPhoneSlab(.337,.704,.002,.046,0),phoneGlass,0,.041,0);
+const callDisplay=part(phone,new THREE.PlaneGeometry(.326,.68),phoneScreen,0,.056,0);callDisplay.rotation.x=-Math.PI/2;callDisplay.material.side=THREE.DoubleSide;callDisplay.renderOrder=10;callDisplay.material.depthTest=false;
 for(const z of [-.13,.08])part(phone,new THREE.BoxGeometry(.012,.018,.075),phoneRail,-.194,.027,z);
 part(phone,new THREE.BoxGeometry(.012,.012,.09),phoneRail,.194,.026,-.12);
 
