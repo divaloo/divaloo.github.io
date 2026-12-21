@@ -194,18 +194,40 @@ part(laptop,roundedLaptopPlate(1.7,1.08,.075,.075,.012),laptopMetal,0,-.0375,0);
 part(laptop,roundedLaptopPlate(1.674,1.055,.009,.067,.003),laptopEdge,0,.006,-.002);
 // Surface supérieure légèrement en retrait
 part(laptop,roundedLaptopPlate(1.59,.94,.006,.052,.002),laptopMetal,0,.016,.005);
-// Clavier et touches à profil adouci
-const keyMat=mat(0x303638,.48);
-for(let row=0;row<5;row++)for(let col=0;col<13;col++){
- const key=part(laptop,roundedLaptopPlate(.078,.082,.012,.012,.002),keyMat,-.58+col*.097,.029,-.29+row*.115);
-}
+// Clavier chiclet réaliste : rangée de fonctions, chiffres, lettres et barre espace
+const keyMat=new THREE.MeshStandardMaterial({color:0x252a2c,metalness:.12,roughness:.58});
+const keyTopMat=new THREE.MeshStandardMaterial({color:0x343a3c,metalness:.08,roughness:.52});
+const keyRows=[
+ {z:-.345, keys:[1,1,1,1,1,1,1,1,1,1,1,1,1,1]},
+ {z:-.235, keys:[1.35,1,1,1,1,1,1,1,1,1,1,1,1,1.35]},
+ {z:-.125, keys:[1.55,1,1,1,1,1,1,1,1,1,1,1,1.55]},
+ {z:-.015, keys:[1.75,1,1,1,1,1,1,1,1,1,1,1.75]},
+ {z:.095, keys:[1.15,1.15,1.15,1.15,5.1,1.15,1.15,1.15,1.15]}
+];
+const unit=.073,pitch=.083;
+keyRows.forEach((row,ri)=>{
+ const total=row.keys.reduce((sum,n)=>sum+n,0)*unit+(row.keys.length-1)*.008;
+ let x=-total/2;
+ row.keys.forEach((u,ci)=>{
+  const w=u*unit;
+  part(laptop,roundedLaptopPlate(w,.075,.014,.009,.002),keyMat,x+w/2,.029,row.z);
+  part(laptop,roundedLaptopPlate(w-.008,.066,.003,.008,.001),keyTopMat,x+w/2,.044,row.z);
+  x+=w+.008;
+ });
+});
+// Touches de fonction discrètes, légèrement plus petites sur la première rangée
+// Le pavé reste volontairement sans marquage excessif pour conserver l'échelle 3D.
 // Trackpad affleurant, avec contour discret
 part(laptop,roundedLaptopPlate(.46,.29,.004,.035,.001),laptopEdge,0,.026,.38);
 part(laptop,roundedLaptopPlate(.435,.265,.003,.03,.001),laptopMetal,0,.03,.38);
-// Charnière métallique continue, avec embouts arrondis
-const hinge=part(laptop,new THREE.CylinderGeometry(.032,.032,1.42,32),laptopEdge,0,.026,-.49);hinge.rotation.z=Math.PI/2;
-for(const x of [-.73,.73])part(laptop,new THREE.SphereGeometry(.038,20,16),laptopMetal,x,.026,-.49);
-const display=new THREE.Group();display.position.set(0,.11,-.49);display.rotation.x=-.19;laptop.add(display);
+// Charnière arrière continue, avec deux articulations métalliques visibles
+const hinge=part(laptop,new THREE.CylinderGeometry(.026,.026,1.42,32),laptopEdge,0,.052,-.49);hinge.rotation.z=Math.PI/2;
+for(const x of [-.68,.68]){
+ const barrel=part(laptop,new THREE.CylinderGeometry(.038,.038,.16,32),laptopMetal,x,.052,-.49);barrel.rotation.z=Math.PI/2;
+ part(laptop,new THREE.SphereGeometry(.027,20,16),silver,x,.052,-.49);
+}
+// Le bas de la dalle part exactement de l'axe de charnière : aucun jour entre écran et base.
+const display=new THREE.Group();display.position.set(0,.052,-.49);display.rotation.x=-.19;laptop.add(display);
 // Coque verticale : géométrie dans le plan XY pour conserver l’écran debout
 function roundedLaptopScreenPanel(width,height,depth,radius,bevel){
  const shape=new THREE.Shape(),x=-width/2,y=-height/2;
