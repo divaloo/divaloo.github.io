@@ -39,6 +39,7 @@ const screenTargetEnd=new THREE.Vector3(-.15,2.28,-.52);
 function startScreenTransition(){
  if(screenTransitioning)return;
  screenTransitioning=true;screenTransitionStart=performance.now();
+ introPanel.style.opacity="0";
  document.body.style.overflow="hidden";
 
  const info=document.getElementById("info");if(info)info.classList.remove("show");
@@ -724,7 +725,7 @@ function animate(){
   camera.position.lerp(desiredCamera,.055+suction*.22);
   controls.target.lerp(desiredTarget,.055+suction*.22);
   camera.fov=THREE.MathUtils.lerp(innerWidth<700?52:38,9,suction);camera.updateProjectionMatrix();
-  introPanel.style.opacity=String(1-suction);
+  introPanel.style.opacity="0";
   if(raw>=1){window.location.href="https://divaloo.github.io/portfolio/";return;}
  }else{
   camera.position.lerp(desiredCamera,.09);
