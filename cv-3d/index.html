@@ -65,7 +65,7 @@ part(display,new THREE.BoxGeometry(1.48,.8,.008),screenGlow,0,.5,.023);
 part(display,new THREE.SphereGeometry(.018,12,8),black,0,.94,.02);
 part(display,new THREE.CircleGeometry(.045,24),silver,0,.05,.024);
 part(laptop,new THREE.BoxGeometry(.18,.012,.012),silver,0,.08,.54);
-laptop.userData={name:"Ordinateur",desc:"Mon outil de création : rédaction, graphisme et production de contenus."};targets.push(laptop);
+laptop.userData={name:"Ordinateur",desc:"Mon outil de création : rédaction, graphisme et production de contenus."};
 box('Carnet',-1.75,1.77,.5,.75,.07,.55,mat(0x292c2b));box('Stylo',-1.7,1.83,.5,.08,.04,.65,silver);
 cyl(1.72,1.86,.55,.25,.25,.28,cream);
 // Lampe articulée en métal avec abat-jour conique et ampoule
@@ -80,7 +80,7 @@ part(lamp,new THREE.SphereGeometry(.075,24,16),silver,.05,.78,0);
 const shadeGeo=new THREE.CylinderGeometry(.17,.39,.34,48,1,true);
 const shadeMesh=part(lamp,shadeGeo,metalLamp,.42,1.22,0);shadeMesh.rotation.z=-.2;
 part(lamp,new THREE.SphereGeometry(.095,24,16),new THREE.MeshStandardMaterial({color:0xffe6b5,emissive:0xffc66b,emissiveIntensity:1.2}),.42,1.04,0);
-lamp.userData={name:"Lampe",desc:"Une lumière douce pour les longues sessions de création."};targets.push(lamp);
+lamp.userData={name:"Lampe",desc:"Une lumière douce pour les longues sessions de création."};
 cyl(-1.1,1.9,-.7,.3,.3,.42,cream);for(let i=0;i<5;i++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(.18,12,10),green);leaf.scale.set(.7,1.4,.45);leaf.position.set(-1.1+(Math.random()-.5)*.6,2.25+Math.random()*.4,-.7+(Math.random()-.5)*.5);leaf.castShadow=true;scene.add(leaf)}
 // étagère et livres
 box('Étagère',0,3.55,-1.25,3.7,.12,.45,wood);
@@ -95,7 +95,7 @@ for(const x of [-.61,.61]){rodBetween(chair,new THREE.Vector3(x,.9,.02),new THRE
 part(chair,new THREE.CylinderGeometry(.07,.09,.58,24),silver,0,.48,0);
 part(chair,new THREE.CylinderGeometry(.22,.22,.07,32),black,0,.18,0);
 for(let i=0;i<5;i++){const angle=i*Math.PI*2/5;const end=new THREE.Vector3(Math.cos(angle)*.55,.16,Math.sin(angle)*.55);rodBetween(chair,new THREE.Vector3(0,.18,0),end,.035,black);part(chair,new THREE.SphereGeometry(.09,16,12),black,end.x,.1,end.z);}
-chair.userData={name:"Fauteuil",desc:"Un siège confortable pour imaginer, écrire et créer."};targets.push(chair);
+chair.userData={name:"Fauteuil",desc:"Un siège confortable pour imaginer, écrire et créer."};
 const targets=[];scene.traverse(o=>{if(o.userData.name)targets.push(o)});
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();const info=document.querySelector('#info');
 function show(name,desc){document.querySelector('#ititle').textContent=name;document.querySelector('#idesc').textContent=desc;info.classList.add('show')}
