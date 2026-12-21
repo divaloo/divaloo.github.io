@@ -116,7 +116,7 @@ for(let i=0;i<18;i++){const y=.68+Math.random()*.15,angle=i*2.399,r=.08+Math.ran
  const start=new THREE.Vector3(Math.cos(angle)*r,y,Math.sin(angle)*r);
  const length=1.1+Math.random()*.9,spread=.35+Math.random()*.65;
  const end=new THREE.Vector3(Math.cos(angle)*spread,y+length,Math.sin(angle)*spread);
- rodBetween(plant,start,end,.012,mat(0x53643b,.9));
+ const stemDir=end.clone().sub(start);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,stemDir.length(),10),mat(0x53643b,.9));stem.position.copy(start).add(end).multiplyScalar(.5);stem.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),stemDir.normalize());plant.add(stem);
  const mid=start.clone().lerp(end,.55);const leafGeo=new THREE.SphereGeometry(1,16,12);
  const leaf=part(plant,leafGeo,mat([0x315b38,0x496d3b,0x66834b][i%3],.86),mid.x,mid.y,mid.z);
  leaf.scale.set(.12,length*.38,.035);leaf.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),end.clone().sub(start).normalize());
