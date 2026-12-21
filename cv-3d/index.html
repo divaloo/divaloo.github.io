@@ -39,7 +39,10 @@ const fabric=new THREE.MeshStandardMaterial({map:fabricTex,roughness:.96});
 const wallMat=new THREE.MeshStandardMaterial({map:wallTex,roughness:1});
 function box(name,x,y,z,sx,sy,sz,material,desc){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;o.userData={name,desc};scene.add(o);return o}
 function cyl(x,y,z,rt,rb,h,material){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,24),material);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
-box('Sol',0,-.12,0,200,.2,200,mat(0x51483e,.92));\n// Mur du fond, plinthes et fenêtre lumineuse\nbox('Mur du fond',0,2.5,-2.35,12,5,.18,wallMat);box('Mur gauche',-5.8,2.5,0,.18,5,5,wallMat);box('Plinthe',0,.12,-2.22,11.6,.22,.12,mat(0x594a3b));\nconst windowFrame=mat(0x332f2a,.35);box('Fenêtre',3.2,3.05,-2.22,2.35,2.15,.12,windowFrame);box('Vue lumineuse',3.2,3.05,-2.14,2.12,1.92,.025,mat(0xd7e3df,.22));box('Montant fenêtre',3.2,3.05,-2.08,.055,1.95,.05,cream);box('Traverse fenêtre',3.2,3.05,-2.08,2.1,.055,.05,cream);
+box('Sol',0,-.12,0,200,.2,200,mat(0x51483e,.92));
+// Mur du fond, plinthes et fenêtre lumineuse
+box('Mur du fond',0,2.5,-2.35,12,5,.18,wallMat);box('Mur gauche',-5.8,2.5,0,.18,5,5,wallMat);box('Plinthe',0,.12,-2.22,11.6,.22,.12,mat(0x594a3b));
+const windowFrame=mat(0x332f2a,.35);box('Fenêtre',3.2,3.05,-2.22,2.35,2.15,.12,windowFrame);box('Vue lumineuse',3.2,3.05,-2.14,2.12,1.92,.025,mat(0xd7e3df,.22));box('Montant fenêtre',3.2,3.05,-2.08,.055,1.95,.05,cream);box('Traverse fenêtre',3.2,3.05,-2.08,2.1,.055,.05,cream);
 box('Plateau du bureau',0,1.65,0,5.2,.18,2.2,wood);
 for(const x of [-2.25,2.25])for(const z of [-.85,.85])box('Pied de bureau',x,.82,z,.12,1.55,.12,dark);
 box('Ordinateur portable',-.15,1.79,-.05,1.65,.12,1.05,silver);box('Clavier',-.15,1.86,.02,1.25,.025,.62,dark);
