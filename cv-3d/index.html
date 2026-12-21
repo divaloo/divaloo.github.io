@@ -557,12 +557,12 @@ for(let i=0;i<frondCount;i++){
  }
 }
 // Petite souris cachée dans le feuillage, qui sort lorsque la plante s'illumine.
-const mouse=new THREE.Group();mouse.position.set(0,.69,-.02);mouse.visible=false;plant.add(mouse);
+const plantMouse=new THREE.Group();plantMouse.position.set(0,.69,-.02);plantMouse.visible=false;plant.add(plantMouse);
 const mouseFur=new THREE.MeshStandardMaterial({color:0xaaa49a,roughness:.92});
 const mouseLightFur=new THREE.MeshStandardMaterial({color:0xd5c9b8,roughness:.9});
 const mousePink=new THREE.MeshStandardMaterial({color:0xb97878,roughness:.8});
 const mouseEye=new THREE.MeshStandardMaterial({color:0x171411,roughness:.3});
-function mousePart(geometry,material,x,y,z,sx=1,sy=1,sz=1){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;mouse.add(m);return m;}
+function mousePart(geometry,material,x,y,z,sx=1,sy=1,sz=1){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;plantMouse.add(m);return m;}
 mousePart(new THREE.SphereGeometry(1,24,18),mouseFur,0,.015,-.075,.145,.105,.205);
 mousePart(new THREE.SphereGeometry(1,24,18),mouseLightFur,0,-.035,.005,.112,.045,.12);
 mousePart(new THREE.SphereGeometry(1,24,18),mouseFur,0,.075,.105,.105,.095,.105);
@@ -573,7 +573,7 @@ for(const side of [-1,1]){
 }
 mousePart(new THREE.SphereGeometry(.025,16,12),mousePink,0,.055,.207,.8,.7,.8);
 const tailCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.015,-.23),new THREE.Vector3(.06,.025,-.31),new THREE.Vector3(.1,.055,-.39),new THREE.Vector3(.16,.045,-.42)]);
-const mouseTail=new THREE.Mesh(new THREE.TubeGeometry(tailCurve,24,.012,8,false),mousePink);mouse.add(mouseTail);
+const mouseTail=new THREE.Mesh(new THREE.TubeGeometry(tailCurve,24,.012,8,false),mousePink);plantMouse.add(mouseTail);
 const mouseHidden=new THREE.Vector3(0,.69,-.02),mouseExit=new THREE.Vector3(.04,.7,.58);
 let mouseExitStart=0,mouseExiting=false;
 plant.userData={name:"Plante",desc:"Une plante tropicale luxuriante, aux longues frondes souples et aux folioles délicates.",isPlant:true,isOn:false};const plantSpot=new THREE.SpotLight(0xffd49a,0,12,.72,.72,2);plantSpot.position.set(5.15,5.1,3.7);plantSpot.target.position.set(5.05,1.25,.75);plantSpot.castShadow=true;plantSpot.shadow.mapSize.set(1024,1024);scene.add(plantSpot,plantSpot.target);
