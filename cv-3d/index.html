@@ -12,7 +12,7 @@ window.addEventListener("unhandledrejection",e=>showLoadError(e.reason?.message|
 <script type="module">
 import * as THREE from 'https://esm.sh/three@0.160.0';
 import {OrbitControls} from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x171916);scene.fog=new THREE.Fog(0x171916,10,22);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x090b0a);scene.fog=new THREE.Fog(0x090b0a,5.5,12);
 const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);camera.position.set(7,5.2,9);
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){document.getElementById('load').textContent='WebGL indisponible : '+e.message;throw e;}renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);
@@ -65,7 +65,7 @@ window.addEventListener("keydown",e=>{
   if(deskKeyDown>=3)startScreenTransition();
  }else if(["ArrowUp","PageUp"].includes(e.key)){deskKeyDown=0;deskScrollDown=0;}
 });
-scene.add(new THREE.HemisphereLight(0xffead2,0x343b3c,1.65));const key=new THREE.DirectionalLight(0xffdfb8,3.2);key.position.set(3.5,7,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;key.shadow.bias=-.00015;scene.add(key);const fill=new THREE.DirectionalLight(0xc8d9ed,1.1);fill.position.set(-5,4,-3);scene.add(fill);
+scene.add(new THREE.HemisphereLight(0xffead2,0x202522,.38));const key=new THREE.DirectionalLight(0xffdfb8,1.35);key.position.set(3.5,7,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;key.shadow.bias=-.00015;scene.add(key);const fill=new THREE.DirectionalLight(0xc8d9ed,.16);fill.position.set(-5,4,-3);scene.add(fill);const deskSpot=new THREE.SpotLight(0xffd7a4,32,10,.78,.72,2);deskSpot.position.set(.1,6.2,3.7);deskSpot.target.position.set(0,1.45,-.05);deskSpot.castShadow=true;deskSpot.shadow.mapSize.set(1024,1024);scene.add(deskSpot,deskSpot.target);
 const mat=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 function proceduralTexture(base,grain,kind="wood"){
  const canvas=document.createElement("canvas");canvas.width=1024;canvas.height=1024;const ctx=canvas.getContext("2d");
@@ -556,6 +556,7 @@ for(let i=0;i<frondCount;i++){
   makeSoftLeaf(base,tip,.065,leafMats[(i+k+5)%leafMats.length],-.018);
  }
 }
+plant.userData={name:"Plante",desc:"Une plante tropicale luxuriante, aux longues frondes souples et aux folioles délicates.",isPlant:true,isOn:false};const plantSpot=new THREE.SpotLight(0xffd49a,0,8,.62,.72,2);plantSpot.position.set(5.15,5.1,3.7);plantSpot.target.position.set(5.05,1.25,.75);plantSpot.castShadow=true;plantSpot.shadow.mapSize.set(1024,1024);scene.add(plantSpot,plantSpot.target);
 // Fauteuil de bureau rembourré : coque galbée, coussins doux, coutures et piètement métal
 const chair=new THREE.Group();chair.position.set(0,0,2);scene.add(chair);
 const chairFabric=new THREE.MeshStandardMaterial({color:0x454943,roughness:.96,metalness:0});
@@ -634,6 +635,8 @@ renderer.domElement.addEventListener('pointerdown',e=>{
    showContact();
   }else if(object?.userData?.isNotebook){
    showExperiences();
+  }else if(object?.userData?.isPlant){
+   object.userData.isOn=!object.userData.isOn;plantSpot.intensity=object.userData.isOn?38:0;
   }else if(object?.userData?.isLamp){
    object.userData.isOn=!object.userData.isOn;
    const on=object.userData.isOn;lampLight.intensity=on?3.2:0;lampSpot.intensity=on?5:0;bulbMat.emissiveIntensity=on?2.1:0;lightPool.visible=on;
