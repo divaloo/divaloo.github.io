@@ -32,6 +32,24 @@ function updateScrollProgress(){
 }
 window.addEventListener("scroll",updateScrollProgress,{passive:true});
 updateScrollProgress();
+// Second défilement : aspiration vers l'écran puis ouverture du portfolio.
+let screenTransitionStart=0,screenTransitioning=false;
+const screenCameraEnd=new THREE.Vector3(-.15,2.55,1.28);
+const screenTargetEnd=new THREE.Vector3(-.15,2.28,-.52);
+function startScreenTransition(){
+ if(screenTransitioning)return;
+ screenTransitioning=true;screenTransitionStart=performance.now();
+ document.body.style.overflow="hidden";
+ const header=document.querySelector("header");header.style.transition="opacity .5s";header.style.opacity="0";
+ const info=document.getElementById("info");if(info)info.classList.remove("show");
+}
+window.addEventListener("wheel",e=>{
+ const atDesk=scrollProgress>=.995 || window.scrollY>=document.documentElement.scrollHeight-innerHeight-2;
+ if(atDesk && e.deltaY>0){e.preventDefault();startScreenTransition();}
+},{passive:false});
+window.addEventListener("keydown",e=>{
+ if(["ArrowDown","PageDown"," "].includes(e.key) && !screenTransitioning && (scrollProgress>=.995 || window.scrollY>=document.documentElement.scrollHeight-innerHeight-2)){e.preventDefault();startScreenTransition();}
+});
 scene.add(new THREE.HemisphereLight(0xffead2,0x343b3c,1.65));const key=new THREE.DirectionalLight(0xffdfb8,3.2);key.position.set(3.5,7,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;key.shadow.bias=-.00015;scene.add(key);const fill=new THREE.DirectionalLight(0xc8d9ed,1.1);fill.position.set(-5,4,-3);scene.add(fill);
 const mat=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
 function proceduralTexture(base,grain,kind="wood"){
@@ -571,11 +589,22 @@ function animate(){
  const eased=scrollProgress*scrollProgress*(3-2*scrollProgress);
  desiredCamera.lerpVectors(cameraStart,cameraDesk,eased);
  desiredTarget.lerpVectors(targetStart,targetDesk,eased);
- camera.position.lerp(desiredCamera,.09);
- controls.target.lerp(desiredTarget,.09);
- introPanel.style.opacity=String(1-eased);
- controls.update();
- renderer.render(scene,camera);
+ if(screenTransitioning){
+  const raw=Math.min(1,(performance.now()-screenTransitionStart)/1850);
+  const suction=raw*raw*raw;
+  desiredCamera.lerpVectors(cameraDesk,screenCameraEnd,suction);
+  desiredTarget.lerpVectors(targetDesk,screenTargetEnd,suction);
+  camera.position.lerp(desiredCamera,.055+suction*.22);
+  controls.target.lerp(desiredTarget,.055+suction*.22);
+  camera.fov=THREE.MathUtils.lerp(innerWidth<700?52:38,9,suction);camera.updateProjectionMatrix();
+  introPanel.style.opacity=String(1-suction);
+  if(raw>=1){window.location.href="https://divaloo.github.io/";return;}
+ }else{
+  camera.position.lerp(desiredCamera,.09);
+  controls.target.lerp(desiredTarget,.09);
+  introPanel.style.opacity=String(1-eased);
+ }
+ controls.update();renderer.render(scene,camera);
 }animate();
 document.getElementById("load").classList.add("hide");
 </script></body></html>
