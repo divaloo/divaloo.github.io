@@ -670,7 +670,6 @@ imageBar.addEventListener('pointermove',e=>{
 imageBar.addEventListener('pointerup',()=>{imageDrag=null;imageWindow.style.transition=''});
 imageBar.addEventListener('pointercancel',()=>{imageDrag=null;imageWindow.style.transition=''});
 function closeWindow(){
- if(finder.classList.contains('about-mode')&&!window.matchMedia('(max-width: 650px)').matches)return;
  if(!finder.classList.contains('open'))return;
  finder.classList.add('closing');finder.classList.remove('open');
  closeTimer=setTimeout(()=>{finder.classList.remove('closing');finder.style.setProperty('--origin-x','50%');finder.style.setProperty('--origin-y','90%');},400);
@@ -755,7 +754,7 @@ window.addEventListener('wheel',e=>{if(e.deltaY<0){e.preventDefault();returnTo3D
 window.addEventListener('keydown',e=>{if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();returnTo3D();}});
 const skillsWindow=document.getElementById('skills-window');
 function closeSkillsWindow(){
- if(!window.matchMedia('(max-width: 650px)').matches)return;
+ if(!skillsWindow.classList.contains('open'))return;
  skillsWindow.classList.add('closing');
  skillsWindow.classList.remove('open','expanded');
  setTimeout(()=>skillsWindow.classList.remove('closing'),400);
