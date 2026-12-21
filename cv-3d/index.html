@@ -122,7 +122,61 @@ const laptop=new THREE.Group();laptop.position.set(-.15,1.78,-.05);scene.add(lap
 const laptopMetal=new THREE.MeshStandardMaterial({color:0x9ca5a8,metalness:.78,roughness:.27});
 const laptopEdge=new THREE.MeshStandardMaterial({color:0x51585a,metalness:.65,roughness:.32});
 const screenMat=new THREE.MeshPhysicalMaterial({color:0x111923,metalness:.22,roughness:.12,clearcoat:1,clearcoatRoughness:.08});
-const screenGlow=new THREE.MeshBasicMaterial({color:0x273b4a});
+// Capture graphique du portfolio en vue ordinateur, adaptée à la dalle du portable
+function makePortfolioScreen(){
+ const canvas=document.createElement('canvas');canvas.width=1600;canvas.height=900;
+ const ctx=canvas.getContext('2d');
+ const grad=ctx.createLinearGradient(0,0,1600,900);grad.addColorStop(0,'#27324d');grad.addColorStop(.55,'#56627d');grad.addColorStop(1,'#1d2439');
+ ctx.fillStyle=grad;ctx.fillRect(0,0,1600,900);
+ // Fond d'écran illustré, silhouettes de montagnes et lumière
+ ctx.fillStyle='rgba(20,29,51,.36)';ctx.beginPath();ctx.moveTo(0,620);ctx.lineTo(260,390);ctx.lineTo(510,600);ctx.lineTo(800,330);ctx.lineTo(1110,630);ctx.lineTo(1370,410);ctx.lineTo(1600,600);ctx.lineTo(1600,900);ctx.lineTo(0,900);ctx.fill();
+ ctx.fillStyle='rgba(12,20,37,.42)';ctx.beginPath();ctx.moveTo(0,730);ctx.lineTo(340,540);ctx.lineTo(610,720);ctx.lineTo(980,510);ctx.lineTo(1280,720);ctx.lineTo(1600,570);ctx.lineTo(1600,900);ctx.lineTo(0,900);ctx.fill();
+ // Barre système et raccourcis du bureau
+ ctx.fillStyle='rgba(17,22,37,.72)';ctx.fillRect(0,0,1600,44);
+ ctx.fillStyle='#f7f0df';ctx.font='600 21px Arial';ctx.fillText('●  Finder     Fichier    Édition    Présentation',34,29);
+ ctx.textAlign='right';ctx.font='18px Arial';ctx.fillText('Wi-Fi   ◉   12:45',1560,29);ctx.textAlign='left';
+ // Fenêtre principale du portfolio
+ const x=185,y=105,w=1230,h=680;
+ ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=42;ctx.shadowOffsetY=18;
+ ctx.fillStyle='#f7f0df';roundRect(ctx,x,y,w,h,22);ctx.fill();ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+ ctx.save();ctx.beginPath();roundRect(ctx,x,y,w,54,22);ctx.clip();ctx.fillStyle='#e8e4da';ctx.fillRect(x,y,w,54);ctx.restore();
+ ['#ef6a62','#e9bb4e','#62b879'].forEach((col,i)=>{ctx.beginPath();ctx.fillStyle=col;ctx.arc(x+30+i*27,y+27,8,0,Math.PI*2);ctx.fill();});
+ ctx.fillStyle='#555b69';ctx.font='17px Arial';ctx.textAlign='center';ctx.fillText('Bureau — Valentin Gollion Portfolio',x+w/2,y+33);ctx.textAlign='left';
+ // Barre latérale Finder
+ ctx.fillStyle='#ece9e1';ctx.fillRect(x,y+54,225,h-54);
+ ctx.fillStyle='#85899a';ctx.font='bold 15px Arial';ctx.fillText('FAVORIS',x+28,y+98);
+ [['⌂','Bureau'],['▣','À propos'],['▤','Mes projets'],['✦','Compétences'],['✉','Contact']].forEach((it,i)=>{
+  const yy=y+142+i*57;if(i===1){ctx.fillStyle='#d9dfed';roundRect(ctx,x+14,yy-25,196,42,10);ctx.fill();}
+  ctx.fillStyle='#52617f';ctx.font='24px Arial';ctx.fillText(it[0],x+30,yy+3);ctx.fillStyle='#30364a';ctx.font='18px Arial';ctx.fillText(it[1],x+72,yy+2);
+ });
+ // Contenu réel résumé de la page À propos
+ const cx=x+265;
+ ctx.fillStyle='#202437';ctx.font='bold 19px Arial';ctx.fillText('BUREAU  ›  À PROPOS',cx,y+100);
+ ctx.fillStyle='#85899a';ctx.font='15px Arial';ctx.fillText('FICHE DE PRÉSENTATION',cx,y+137);
+ // Portrait illustré stylisé
+ const px=x+910,py=y+160;
+ ctx.fillStyle='#d8dce7';roundRect(ctx,px,py,245,390,16);ctx.fill();
+ ctx.fillStyle='#8c9ab4';ctx.beginPath();ctx.ellipse(px+122,py+145,83,105,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#303449';ctx.beginPath();ctx.arc(px+122,py+119,82,Math.PI,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#f1c9a8';ctx.beginPath();ctx.arc(px+122,py+151,56,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#303449';ctx.beginPath();ctx.arc(px+122,py+99,60,Math.PI,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#39445e';ctx.beginPath();ctx.moveTo(px+35,py+370);ctx.quadraticCurveTo(px+122,py+230,px+210,py+370);ctx.fill();
+ ctx.fillStyle='#202437';ctx.font='bold 53px Arial';ctx.fillText('VALENTIN',cx,y+225);
+ ctx.fillStyle='#53617f';ctx.font='bold 49px Arial';ctx.fillText('GOLLION',cx,y+282);
+ ctx.fillStyle='#85899a';ctx.font='bold 15px Arial';ctx.fillText('CONCEPTEUR-RÉDACTEUR',cx,y+337);
+ ctx.fillText('GRAPHISTE & COMMUNITY MANAGER',cx,y+365);
+ ctx.fillStyle='#c9cfdd';ctx.fillRect(cx,y+395,560,2);
+ const facts=[['NOM','GOLLION'],['PRÉNOM','Valentin'],['MÉTIER','Concepteur-rédacteur · Graphiste'],['SITE','divaloo.github.io'],['LIEU','Lyon et alentours']];
+ facts.forEach((f,i)=>{const yy=y+443+i*43;ctx.fillStyle='#85899a';ctx.font='bold 13px Arial';ctx.fillText(f[0],cx,yy);ctx.fillStyle='#30364a';ctx.font='18px Arial';ctx.fillText(f[1],cx+150,yy);});
+ ctx.fillStyle='#536b9a';ctx.font='bold 17px Arial';ctx.fillText('LinkedIn  ↗',cx,y+655);
+ // Dock macOS
+ ctx.fillStyle='rgba(238,240,246,.76)';roundRect(ctx,570,820,460,60,18);ctx.fill();
+ ['▦','✉','◉','✎','◈','⚙'].forEach((v,i)=>{ctx.fillStyle=['#687da9','#d27b77','#5d9b8a','#c39b60','#8c82b5','#737b8c'][i];roundRect(ctx,590+i*72,830,42,40,10);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 23px Arial';ctx.textAlign='center';ctx.fillText(v,611+i*72,858);});ctx.textAlign='left';
+ const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();return tex;
+}
+function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);}
+const screenTexture=makePortfolioScreen();
+const screenGlow=new THREE.MeshBasicMaterial({map:screenTexture,toneMapped:false});
 function rodBetween(parent,p1,p2,r,material){const d=new THREE.Vector3().subVectors(p2,p1);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),20),material);mesh.position.copy(p1).add(p2).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());mesh.castShadow=true;parent.add(mesh);return mesh;}
 function part(parent,geo,material,x,y,z){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
 part(laptop,new THREE.BoxGeometry(1.7,.075,1.08),laptopMetal,0,0,0);
