@@ -657,7 +657,7 @@ chair.userData={name:"Fauteuil",desc:"Un fauteuil de bureau rembourré, avec dos
 const targets=[];scene.traverse(o=>{if(o.userData.name)targets.push(o)});
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();const info=document.querySelector('#info');
 const missionToggle=document.getElementById("missionToggle"),missionPanel=document.getElementById("missionPanel"),missionList=document.getElementById("missionList"),missionCount=document.getElementById("missionCount"),missionReward=document.getElementById("missionReward");
-const missionRequiredNames=[...new Set(targets.map(o=>o.userData.name).filter(name=>name&&name!=="Ordinateur"))];
+const missionRequiredNames=["Tapis","Cadre photo","Plateau du bureau","Carnet","Tasse de café","Smartphone","Lampe","Plante","Fauteuil","Mur du fond","Mur gauche"];
 const missionState={lampOff:false,lampOn:false,metMimi:false,clicked:[]};
 try{const saved=JSON.parse(localStorage.getItem("valentinSecretMissions")||"null");if(saved){missionState.lampOff=!!saved.lampOff;missionState.lampOn=!!saved.lampOn;missionState.metMimi=!!saved.metMimi;missionState.clicked=Array.isArray(saved.clicked)?saved.clicked.filter(n=>missionRequiredNames.includes(n)):[];}}catch(e){}
 function missionDone(){return [missionState.lampOff&&missionState.lampOn,missionState.metMimi,missionRequiredNames.every(n=>missionState.clicked.includes(n))];}
@@ -701,7 +701,7 @@ renderer.domElement.addEventListener('pointerdown',e=>{
  const hit=ray.intersectObjects(targets,true);
  if(hit.length){
   let object=hit[0].object;while(object&&!object.userData?.name)object=object.parent;
-  if(object?.userData?.name)registerMissionClick(object.userData);
+  if(object?.userData?.name){if(object.userData.name==="Tasseau mural")registerMissionClick({name:"Mur du fond"});else registerMissionClick(object.userData);}
   if(object?.userData?.url){
    window.location.href=object.userData.url;
   }else if(object?.userData?.isPhone){
