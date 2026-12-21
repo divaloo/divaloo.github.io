@@ -666,7 +666,7 @@ function saveMissions(){try{localStorage.setItem("valentinSecretMissions",JSON.s
 function renderMissions(){
  const done=missionDone(),count=done.filter(Boolean).length;
  missionCount.textContent=count+"/3";
- missionDock.hidden=count!==3;
+ missionDock.hidden=false;missionDock.style.display=count===3?"block":"none";
  const entries=[
   {ok:done[0],title:"Il va faire tout noir",detail:"Tu as joué avec l'interrupteur : lumière éteinte, puis rallumée."},
   {ok:done[1],title:"Rencontrer Mimi la souris",detail:"Tu as allumé la plante et fait sortir sa petite habitante."},
