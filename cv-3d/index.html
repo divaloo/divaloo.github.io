@@ -45,15 +45,57 @@ box('Mur du fond',0,2.5,-2.35,12,5,.18,wallMat);box('Mur gauche',-5.8,2.5,0,.18,
 const windowFrame=mat(0x332f2a,.35);box('Fenêtre',3.2,3.05,-2.22,2.35,2.15,.12,windowFrame);box('Vue lumineuse',3.2,3.05,-2.14,2.12,1.92,.025,mat(0xd7e3df,.22));box('Montant fenêtre',3.2,3.05,-2.08,.055,1.95,.05,cream);box('Traverse fenêtre',3.2,3.05,-2.08,2.1,.055,.05,cream);
 box('Plateau du bureau',0,1.65,0,5.2,.18,2.2,wood);
 for(const x of [-2.25,2.25])for(const z of [-.85,.85])box('Pied de bureau',x,.82,z,.12,1.55,.12,dark);
-box('Ordinateur portable',-.15,1.79,-.05,1.65,.12,1.05,silver);box('Clavier',-.15,1.86,.02,1.25,.025,.62,dark);
+// Ordinateur portable détaillé : châssis, écran, clavier, charnière et trackpad
+const laptop=new THREE.Group();laptop.position.set(-.15,1.78,-.05);scene.add(laptop);
+const laptopMetal=new THREE.MeshStandardMaterial({color:0x9ca5a8,metalness:.78,roughness:.27});
+const laptopEdge=new THREE.MeshStandardMaterial({color:0x51585a,metalness:.65,roughness:.32});
+const screenMat=new THREE.MeshPhysicalMaterial({color:0x111923,metalness:.22,roughness:.12,clearcoat:1,clearcoatRoughness:.08});
+const screenGlow=new THREE.MeshBasicMaterial({color:0x273b4a});
+function part(parent,geo,material,x,y,z){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
+part(laptop,new THREE.BoxGeometry(1.7,.075,1.08),laptopMetal,0,0,0);
+part(laptop,new THREE.BoxGeometry(1.62,.018,.98),laptopEdge,0,.045,0);
+part(laptop,new THREE.BoxGeometry(1.49,.018,.78),dark,0,.06,.02);
+for(let row=0;row<5;row++)for(let col=0;col<13;col++)part(laptop,new THREE.BoxGeometry(.083,.012,.09),mat(0x343a3d,.55),-.58+col*.097,.075,-.29+row*.115);
+part(laptop,new THREE.BoxGeometry(.42,.009,.25),silver,0,.073,.38);
+const hinge=part(laptop,new THREE.CylinderGeometry(.035,.035,1.52,24),laptopEdge,0,.08,-.49);hinge.rotation.z=Math.PI/2;
+const display=new THREE.Group();display.position.set(0,.11,-.49);display.rotation.x=-.19;laptop.add(display);
+part(display,new THREE.BoxGeometry(1.68,1.02,.065),laptopMetal,0,.5,-.025);
+part(display,new THREE.BoxGeometry(1.57,.9,.012),screenMat,0,.5,.014);
+part(display,new THREE.BoxGeometry(1.48,.8,.008),screenGlow,0,.5,.023);
+part(display,new THREE.SphereGeometry(.018,12,8),black,0,.94,.02);
+part(display,new THREE.CircleGeometry(.045,24),silver,0,.05,.024);
+part(laptop,new THREE.BoxGeometry(.18,.012,.012),silver,0,.08,.54);
+laptop.userData={name:"Ordinateur",desc:"Mon outil de création : rédaction, graphisme et production de contenus."};targets.push(laptop);
 box('Carnet',-1.75,1.77,.5,.75,.07,.55,mat(0x292c2b));box('Stylo',-1.7,1.83,.5,.08,.04,.65,silver);
 cyl(1.72,1.86,.55,.25,.25,.28,cream);
-cyl(-1.9,1.9,-.55,.35,.3,.08,black);cyl(-1.9,2.45,-.55,.055,.055,1.05,black);const shade=cyl(-1.9,2.95,-.55,.35,.16,.3,black);shade.rotation.x=Math.PI;
+// Lampe articulée en métal avec abat-jour conique et ampoule
+const lamp=new THREE.Group();lamp.position.set(-1.9,1.82,-.55);scene.add(lamp);
+const metalLamp=new THREE.MeshStandardMaterial({color:0x242829,metalness:.82,roughness:.24});
+part(lamp,new THREE.CylinderGeometry(.34,.34,.075,48),metalLamp,0,0,0);
+part(lamp,new THREE.CylinderGeometry(.045,.055,.12,24),silver,0,.09,0);
+function rodBetween(parent,p1,p2,r,material){const d=new THREE.Vector3().subVectors(p2,p1);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),20),material);mesh.position.copy(p1).add(p2).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());mesh.castShadow=true;parent.add(mesh);return mesh;}
+const p1=new THREE.Vector3(0,.15,0),p2=new THREE.Vector3(.05,.78,0),p3=new THREE.Vector3(.42,1.1,0);
+rodBetween(lamp,p1,p2,.035,metalLamp);rodBetween(lamp,p2,p3,.03,metalLamp);
+part(lamp,new THREE.SphereGeometry(.075,24,16),silver,.05,.78,0);
+const shadeGeo=new THREE.CylinderGeometry(.17,.39,.34,48,1,true);
+const shadeMesh=part(lamp,shadeGeo,metalLamp,.42,1.22,0);shadeMesh.rotation.z=-.2;
+part(lamp,new THREE.SphereGeometry(.095,24,16),new THREE.MeshStandardMaterial({color:0xffe6b5,emissive:0xffc66b,emissiveIntensity:1.2}),.42,1.04,0);
+lamp.userData={name:"Lampe",desc:"Une lumière douce pour les longues sessions de création."};targets.push(lamp);
 cyl(-1.1,1.9,-.7,.3,.3,.42,cream);for(let i=0;i<5;i++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(.18,12,10),green);leaf.scale.set(.7,1.4,.45);leaf.position.set(-1.1+(Math.random()-.5)*.6,2.25+Math.random()*.4,-.7+(Math.random()-.5)*.5);leaf.castShadow=true;scene.add(leaf)}
 // étagère et livres
 box('Étagère',0,3.55,-1.25,3.7,.12,.45,wood);
 for(let i=0;i<5;i++){const b=box('Livre',-1.3+i*.25,3.83,-1.25,.19,.48,.28,[mat(0x343b37),mat(0x66513b),mat(0x9a8465)][i%3]);b.rotation.z=(Math.random()-.5)*.08}
-box('Assise de chaise',0,.85,2.0,1.05,.2,.9,fabric);box('Dossier de chaise',0,1.55,2.38,1.05,1.25,.2,fabric);cyl(0,.35,2.0,.09,.09,.7,black);
+// Fauteuil de bureau détaillé : coussins, dossier, accoudoirs, vérin et roulettes
+const chair=new THREE.Group();chair.position.set(0,0,2);scene.add(chair);
+part(chair,new THREE.BoxGeometry(1.08,.2,.94),fabric,0,.86,0);
+part(chair,new THREE.BoxGeometry(.98,.13,.82),mat(0x383936,.98),0,.97,0);
+const back=part(chair,new THREE.BoxGeometry(1.04,1.18,.2),fabric,0,1.55,.39);back.rotation.x=-.1;
+part(chair,new THREE.BoxGeometry(.9,.95,.035),mat(0x464640,.98),0,1.56,.275);
+for(const x of [-.61,.61]){rodBetween(chair,new THREE.Vector3(x,.9,.02),new THREE.Vector3(x,1.18,.02),.045,black);part(chair,new THREE.BoxGeometry(.12,.08,.62),black,x,1.2,.02);}
+part(chair,new THREE.CylinderGeometry(.07,.09,.58,24),silver,0,.48,0);
+part(chair,new THREE.CylinderGeometry(.22,.22,.07,32),black,0,.18,0);
+for(let i=0;i<5;i++){const angle=i*Math.PI*2/5;const end=new THREE.Vector3(Math.cos(angle)*.55,.16,Math.sin(angle)*.55);rodBetween(chair,new THREE.Vector3(0,.18,0),end,.035,black);part(chair,new THREE.SphereGeometry(.09,16,12),black,end.x,.1,end.z);}
+chair.userData={name:"Fauteuil",desc:"Un siège confortable pour imaginer, écrire et créer."};targets.push(chair);
 const targets=[];scene.traverse(o=>{if(o.userData.name)targets.push(o)});
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();const info=document.querySelector('#info');
 function show(name,desc){document.querySelector('#ititle').textContent=name;document.querySelector('#idesc').textContent=desc;info.classList.add('show')}
