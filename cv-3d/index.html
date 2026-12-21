@@ -574,7 +574,7 @@ for(const side of [-1,1]){
 mousePart(new THREE.SphereGeometry(.025,16,12),mousePink,0,.055,.207,.8,.7,.8);
 const tailCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.015,-.23),new THREE.Vector3(.06,.025,-.31),new THREE.Vector3(.1,.055,-.39),new THREE.Vector3(.16,.045,-.42)]);
 const mouseTail=new THREE.Mesh(new THREE.TubeGeometry(tailCurve,24,.012,8,false),mousePink);plantMouse.add(mouseTail);
-const mouseHidden=new THREE.Vector3(0,.69,-.02),mouseExit=new THREE.Vector3(.04,.7,.58);
+const mouseHidden=new THREE.Vector3(0,.69,-.02),mouseExit=new THREE.Vector3(.48,.82,.22);
 let mouseExitStart=0,mouseExiting=false;
 plant.userData={name:"Plante",desc:"Une plante tropicale luxuriante, aux longues frondes souples et aux folioles délicates.",isPlant:true,isOn:false};const plantSpot=new THREE.SpotLight(0xffd49a,0,12,.72,.72,2);plantSpot.position.set(5.15,5.1,3.7);plantSpot.target.position.set(5.05,1.25,.75);plantSpot.castShadow=true;plantSpot.shadow.mapSize.set(1024,1024);scene.add(plantSpot,plantSpot.target);
 // Fauteuil de bureau rembourré : coque galbée, coussins doux, coutures et piètement métal
@@ -694,7 +694,7 @@ if(returnFromPortfolio){
 }
 function animate(){
  requestAnimationFrame(animate);
- if(mouseExiting){const t=Math.min(1,(performance.now()-mouseExitStart)/1250);const easedMouse=1-Math.pow(1-t,3);plantMouse.position.lerpVectors(mouseHidden,mouseExit,easedMouse);plantMouse.rotation.y=Math.sin(easedMouse*Math.PI)*.22;if(t>=1)mouseExiting=false;}
+ if(mouseExiting){const t=Math.min(1,(performance.now()-mouseExitStart)/1250);const easedMouse=1-Math.pow(1-t,3);plantMouse.position.lerpVectors(mouseHidden,mouseExit,easedMouse);plantMouse.rotation.y=-.35+Math.sin(easedMouse*Math.PI)*.22;if(t>=1)mouseExiting=false;}
  const eased=scrollProgress*scrollProgress*(3-2*scrollProgress);
  startSceneFill.intensity=95*(1-eased);
  desiredCamera.lerpVectors(cameraStart,cameraDesk,eased);
