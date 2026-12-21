@@ -43,11 +43,18 @@ function startScreenTransition(){
  const header=document.querySelector("header");header.style.transition="opacity .5s";header.style.opacity="0";
  const info=document.getElementById("info");if(info)info.classList.remove("show");
 }
+function reverseScreenTransition(){
+ if(!screenTransitioning)return;
+ screenTransitioning=false;
+ document.body.style.overflow="";
+}
 window.addEventListener("wheel",e=>{
+ if(screenTransitioning && e.deltaY<0){e.preventDefault();reverseScreenTransition();return;}
  const atDesk=scrollProgress>=.995 || window.scrollY>=document.documentElement.scrollHeight-innerHeight-2;
  if(atDesk && e.deltaY>0){e.preventDefault();startScreenTransition();}
 },{passive:false});
 window.addEventListener("keydown",e=>{
+ if(screenTransitioning && ["ArrowUp","PageUp"].includes(e.key)){e.preventDefault();reverseScreenTransition();return;}
  if(["ArrowDown","PageDown"," "].includes(e.key) && !screenTransitioning && (scrollProgress>=.995 || window.scrollY>=document.documentElement.scrollHeight-innerHeight-2)){e.preventDefault();startScreenTransition();}
 });
 scene.add(new THREE.HemisphereLight(0xffead2,0x343b3c,1.65));const key=new THREE.DirectionalLight(0xffdfb8,3.2);key.position.set(3.5,7,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;key.shadow.bias=-.00015;scene.add(key);const fill=new THREE.DirectionalLight(0xc8d9ed,1.1);fill.position.set(-5,4,-3);scene.add(fill);
@@ -602,6 +609,8 @@ function animate(){
  }else{
   camera.position.lerp(desiredCamera,.09);
   controls.target.lerp(desiredTarget,.09);
+  camera.fov=THREE.MathUtils.lerp(camera.fov,innerWidth<700?52:38,.09);
+  camera.updateProjectionMatrix();
   introPanel.style.opacity=String(1-eased);
  }
  controls.update();renderer.render(scene,camera);
