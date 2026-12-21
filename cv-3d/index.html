@@ -192,12 +192,20 @@ for(const x of [-4.75,-4.58,-4.41,-4.24,-4.07,-3.90,-3.73,-3.56,-3.39,-3.22,-3.0
 }
 // Un unique cadre photo posé à droite de l'ordinateur
 function artworkTexture(){
- const canvas=document.createElement('canvas');canvas.width=512;canvas.height=640;const ctx=canvas.getContext('2d');
- const grad=ctx.createLinearGradient(0,0,512,640);grad.addColorStop(0,'#d7c7aa');grad.addColorStop(1,'#b7b19e');ctx.fillStyle=grad;ctx.fillRect(0,0,512,640);
- ctx.fillStyle='#6f796f';ctx.beginPath();ctx.moveTo(0,410);ctx.lineTo(130,250);ctx.lineTo(235,390);ctx.lineTo(350,205);ctx.lineTo(512,420);ctx.lineTo(512,640);ctx.lineTo(0,640);ctx.fill();
- ctx.fillStyle='#34454a';ctx.beginPath();ctx.moveTo(0,500);ctx.lineTo(170,360);ctx.lineTo(290,485);ctx.lineTo(420,330);ctx.lineTo(512,440);ctx.lineTo(512,640);ctx.lineTo(0,640);ctx.fill();
- ctx.fillStyle='rgba(255,255,255,.28)';ctx.beginPath();ctx.arc(380,130,48,0,Math.PI*2);ctx.fill();
- const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;
+ const canvas=document.createElement('canvas');canvas.width=512;canvas.height=640;
+ const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,512,640);
+ const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ const logo=new Image();
+ logo.onload=()=>{
+  const maxW=420,maxH=520,scale=Math.min(maxW/logo.width,maxH/logo.height);
+  const w=logo.width*scale,h=logo.height*scale;
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,512,640);
+  ctx.drawImage(logo,(512-w)/2,(640-h)/2,w,h);
+  texture.needsUpdate=true;
+ };
+ logo.onerror=()=>console.warn("Impossible de charger Fichier 1.png pour le cadre.");
+ logo.src="https://divaloo.github.io/Fichier%201.png";
+ return texture;
 }
 function roundedFramePanel(width,height,depth,radius){
  const s=new THREE.Shape(),x=-width/2,y=-height/2;
