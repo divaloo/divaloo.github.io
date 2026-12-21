@@ -591,12 +591,41 @@ function adaptCameraToViewport(){
 addEventListener('resize',adaptCameraToViewport);adaptCameraToViewport();
 const desiredCamera=new THREE.Vector3(),desiredTarget=new THREE.Vector3();
 const introPanel=document.querySelector('main');
+let returnFromPortfolio= new URLSearchParams(location.search).get("return")==="1";
+let returnAnimationStart=0;
+if(returnFromPortfolio){
+ window.scrollTo(0,document.documentElement.scrollHeight-innerHeight);
+ scrollProgress=1;
+ camera.position.copy(screenCameraEnd);
+ controls.target.copy(screenTargetEnd);
+ camera.fov=9;camera.updateProjectionMatrix();
+ introPanel.style.opacity="0";
+ document.querySelector("header").style.opacity="0";
+ returnAnimationStart=performance.now();
+}
 function animate(){
  requestAnimationFrame(animate);
  const eased=scrollProgress*scrollProgress*(3-2*scrollProgress);
  desiredCamera.lerpVectors(cameraStart,cameraDesk,eased);
  desiredTarget.lerpVectors(targetStart,targetDesk,eased);
- if(screenTransitioning){
+ if(returnFromPortfolio){
+  const raw=Math.min(1,(performance.now()-returnAnimationStart)/1850);
+  const reverse=1-raw*raw*raw;
+  desiredCamera.lerpVectors(cameraDesk,screenCameraEnd,reverse);
+  desiredTarget.lerpVectors(targetDesk,screenTargetEnd,reverse);
+  camera.position.lerp(desiredCamera,.16);
+  controls.target.lerp(desiredTarget,.16);
+  camera.fov=THREE.MathUtils.lerp(innerWidth<700?52:38,9,reverse);camera.updateProjectionMatrix();
+  introPanel.style.opacity=String(1-reverse);
+  document.querySelector("header").style.opacity=String(1-reverse);
+  if(raw>=1){
+   returnFromPortfolio=false;
+   camera.position.copy(cameraDesk);controls.target.copy(targetDesk);
+   camera.fov=innerWidth<700?52:38;camera.updateProjectionMatrix();
+   introPanel.style.opacity="0";document.querySelector("header").style.opacity="1";
+   history.replaceState(null,"",location.pathname);
+  }
+ }else if(screenTransitioning){
   const raw=Math.min(1,(performance.now()-screenTransitionStart)/1850);
   const suction=raw*raw*raw;
   desiredCamera.lerpVectors(cameraDesk,screenCameraEnd,suction);
