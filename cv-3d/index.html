@@ -7,7 +7,7 @@
  <div class="mission-head"><div><small>À TOI DE JOUER</small><h2>Missions secrètes</h2></div><button id="missionClose" type="button" aria-label="Fermer">×</button></div>
  <p class="mission-lead">Certaines choses ne se découvrent qu'en prenant le temps de fouiller…</p>
  <div id="missionList"></div>
- <div id="missionReward" hidden><div class="mission-reward-title">TOUTES LES MISSIONS ACCOMPLIES</div><p>Bravo, tu as exploré le bureau jusque dans ses moindres recoins. Voici la vraie récompense :</p><a href="https://divaloo.github.io/CV-%20Valentin%20gollion.pdf.pdf" target="_blank" rel="noreferrer">Télécharger mon CV PDF ↗</a><a href="https://divaloo.github.io/portfolio/" target="_blank" rel="noreferrer">Découvrir mon portfolio ↗</a></div>
+ <div id="missionReward" class="mission-reward" hidden><div class="mission-reward-title">TOUTES LES MISSIONS ACCOMPLIES</div><p>Bravo, tu as exploré le bureau jusque dans ses moindres recoins. Voici la vraie récompense :</p><a href="https://divaloo.github.io/CV-%20Valentin%20gollion.pdf.pdf" target="_blank" rel="noreferrer">Télécharger mon CV PDF ↗</a><a href="https://divaloo.github.io/portfolio/" target="_blank" rel="noreferrer">Découvrir mon portfolio ↗</a></div>
 </section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script>
@@ -678,7 +678,7 @@ function registerMissionClick(data){
  if(!data?.name)return;
  if(!missionState.clicked.includes(data.name))missionState.clicked.push(data.name);
  if(data.isPlant)missionState.metMimi=true;
- if(data.isLamp){if(data.isOn)missionState.lampOn=true;else missionState.lampOff=true;}
+ if(data.isLamp){if(data.isOn)missionState.lampOff=true;else missionState.lampOn=true;}
  saveMissions();renderMissions();
 }
 missionToggle.addEventListener("click",()=>{const open=!missionPanel.classList.contains("open");missionPanel.classList.toggle("open",open);missionPanel.setAttribute("aria-hidden",String(!open));});
