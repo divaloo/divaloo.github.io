@@ -33,7 +33,7 @@ function updateScrollProgress(){
 window.addEventListener("scroll",updateScrollProgress,{passive:true});
 updateScrollProgress();
 // Second défilement : aspiration vers l'écran puis ouverture du portfolio.
-let screenTransitionStart=0,screenTransitioning=false;
+let screenTransitionStart=0,screenTransitioning=false,deskScrollDown=0,deskKeyDown=0;
 const screenCameraEnd=new THREE.Vector3(-.15,2.55,1.28);
 const screenTargetEnd=new THREE.Vector3(-.15,2.28,-.52);
 function startScreenTransition(){
@@ -51,11 +51,19 @@ function reverseScreenTransition(){
 window.addEventListener("wheel",e=>{
  if(screenTransitioning && e.deltaY<0){e.preventDefault();reverseScreenTransition();return;}
  const atDesk=scrollProgress>=.995 || window.scrollY>=document.documentElement.scrollHeight-innerHeight-2;
- if(atDesk && e.deltaY>0){e.preventDefault();startScreenTransition();}
+ if(atDesk && e.deltaY>0){
+  e.preventDefault();
+  deskScrollDown+=Math.abs(e.deltaY);
+  if(deskScrollDown>=300)startScreenTransition();
+ }else if(e.deltaY<0){deskScrollDown=0;deskKeyDown=0;}
 },{passive:false});
 window.addEventListener("keydown",e=>{
  if(screenTransitioning && ["ArrowUp","PageUp"].includes(e.key)){e.preventDefault();reverseScreenTransition();return;}
- if(["ArrowDown","PageDown"," "].includes(e.key) && !screenTransitioning && (scrollProgress>=.995 || window.scrollY>=document.documentElement.scrollHeight-innerHeight-2)){e.preventDefault();startScreenTransition();}
+ const atDesk=scrollProgress>=.995 || window.scrollY>=document.documentElement.scrollHeight-innerHeight-2;
+ if(["ArrowDown","PageDown"," "].includes(e.key) && !screenTransitioning && atDesk){
+  e.preventDefault();deskKeyDown++;
+  if(deskKeyDown>=3)startScreenTransition();
+ }else if(["ArrowUp","PageUp"].includes(e.key)){deskKeyDown=0;deskScrollDown=0;}
 });
 scene.add(new THREE.HemisphereLight(0xffead2,0x343b3c,1.65));const key=new THREE.DirectionalLight(0xffdfb8,3.2);key.position.set(3.5,7,4);key.castShadow=true;key.shadow.mapSize.set(2048,2048);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;key.shadow.bias=-.00015;scene.add(key);const fill=new THREE.DirectionalLight(0xc8d9ed,1.1);fill.position.set(-5,4,-3);scene.add(fill);
 const mat=(c,r=.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
