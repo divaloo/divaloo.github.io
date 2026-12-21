@@ -179,20 +179,42 @@ const screenTexture=makePortfolioScreen();
 const screenGlow=new THREE.MeshBasicMaterial({map:screenTexture,toneMapped:false});
 function rodBetween(parent,p1,p2,r,material){const d=new THREE.Vector3().subVectors(p2,p1);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),20),material);mesh.position.copy(p1).add(p2).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());mesh.castShadow=true;parent.add(mesh);return mesh;}
 function part(parent,geo,material,x,y,z){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}
-part(laptop,new THREE.BoxGeometry(1.7,.075,1.08),laptopMetal,0,0,0);
-part(laptop,new THREE.BoxGeometry(1.62,.018,.98),laptopEdge,0,.045,0);
-part(laptop,new THREE.BoxGeometry(1.49,.018,.78),dark,0,.06,.02);
-for(let row=0;row<5;row++)for(let col=0;col<13;col++)part(laptop,new THREE.BoxGeometry(.083,.012,.09),mat(0x343a3d,.55),-.58+col*.097,.075,-.29+row*.115);
-part(laptop,new THREE.BoxGeometry(.42,.009,.25),silver,0,.073,.38);
-const hinge=part(laptop,new THREE.CylinderGeometry(.035,.035,1.52,24),laptopEdge,0,.08,-.49);hinge.rotation.z=Math.PI/2;
+function roundedLaptopPlate(width,depth,height,radius,bevel){
+ const shape=new THREE.Shape(),x=-width/2,z=-depth/2;
+ shape.moveTo(x+radius,z);shape.lineTo(x+width-radius,z);shape.quadraticCurveTo(x+width,z,x+width,z+radius);
+ shape.lineTo(x+width,z+depth-radius);shape.quadraticCurveTo(x+width,z+depth,x+width-radius,z+depth);
+ shape.lineTo(x+radius,z+depth);shape.quadraticCurveTo(x,z+depth,x,z+depth-radius);
+ shape.lineTo(x,z+radius);shape.quadraticCurveTo(x,z,x+radius,z);
+ const g=new THREE.ExtrudeGeometry(shape,{depth:height,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:12});
+ g.rotateX(-Math.PI/2);g.computeVertexNormals();return g;
+}
+// Base monocoque aux angles généreusement arrondis et aux arêtes chanfreinées
+part(laptop,roundedLaptopPlate(1.7,1.08,.075,.075,.012),laptopMetal,0,-.0375,0);
+// Fine ligne de séparation sur le pourtour du châssis
+part(laptop,roundedLaptopPlate(1.674,1.055,.009,.067,.003),laptopEdge,0,.006,-.002);
+// Surface supérieure légèrement en retrait
+part(laptop,roundedLaptopPlate(1.59,.94,.006,.052,.002),laptopMetal,0,.016,.005);
+// Clavier et touches à profil adouci
+const keyMat=mat(0x303638,.48);
+for(let row=0;row<5;row++)for(let col=0;col<13;col++){
+ const key=part(laptop,roundedLaptopPlate(.078,.082,.012,.012,.002),keyMat,-.58+col*.097,.029,-.29+row*.115);
+}
+// Trackpad affleurant, avec contour discret
+part(laptop,roundedLaptopPlate(.46,.29,.004,.035,.001),laptopEdge,0,.026,.38);
+part(laptop,roundedLaptopPlate(.435,.265,.003,.03,.001),laptopMetal,0,.03,.38);
+// Charnière métallique continue, avec embouts arrondis
+const hinge=part(laptop,new THREE.CylinderGeometry(.032,.032,1.42,32),laptopEdge,0,.026,-.49);hinge.rotation.z=Math.PI/2;
+for(const x of [-.73,.73])part(laptop,new THREE.SphereGeometry(.038,20,16),laptopMetal,x,.026,-.49);
 const display=new THREE.Group();display.position.set(0,.11,-.49);display.rotation.x=-.19;laptop.add(display);
-part(display,new THREE.BoxGeometry(1.68,1.02,.065),laptopMetal,0,.5,-.025);
-part(display,new THREE.BoxGeometry(1.57,.9,.012),screenMat,0,.5,.014);
+// Coque arrière et cadre d’écran arrondis, sans modifier la dalle ni son fond
+part(display,roundedLaptopPlate(1.68,1.02,.065,.075,.012),laptopMetal,0,.5,-.025);
+part(display,roundedLaptopPlate(1.57,.9,.012,.052,.002),laptopEdge,0,.5,.014);
 part(display,new THREE.BoxGeometry(1.48,.8,.008),screenGlow,0,.5,.023);
-part(display,new THREE.SphereGeometry(.018,12,8),black,0,.94,.02);
-part(display,new THREE.CircleGeometry(.045,24),silver,0,.05,.024);
-part(laptop,new THREE.BoxGeometry(.18,.012,.012),silver,0,.08,.54);
+// Webcam discrète et petit témoin dans la bordure supérieure
+part(display,new THREE.SphereGeometry(.012,16,12),black,0,.94,.025);
+part(display,new THREE.SphereGeometry(.004,12,8),silver,.035,.94,.026);
 laptop.userData={name:"Ordinateur",desc:"Mon outil de création : rédaction, graphisme et production de contenus."};
+
 box('Carnet',-1.75,1.77,.5,.75,.07,.55,mat(0x292c2b));box('Stylo',-1.7,1.83,.5,.08,.04,.65,silver);
 cyl(1.72,1.86,.55,.25,.25,.28,cream);
 // Smartphone posé à plat sur le bureau, à droite de l'ordinateur
