@@ -351,7 +351,7 @@ part(display,new THREE.PlaneGeometry(1.48,.8),screenGlow,0,.5,.023);
 // Webcam discrète et petit témoin dans la bordure supérieure
 part(display,new THREE.SphereGeometry(.012,16,12),black,0,.94,.025);
 part(display,new THREE.SphereGeometry(.004,12,8),silver,.035,.94,.026);
-laptop.userData={name:"Ordinateur",desc:"Ouvrir le portfolio de Valentin.",url:"https://divaloo.github.io/"};
+laptop.userData={name:"Ordinateur",desc:"Ouvrir le portfolio de Valentin.",url:"https://divaloo.github.io/portfolio/"};
 
 // Carnet de notes relié, couverture souple texturée, pages ivoire et détails réalistes
 const notebook=new THREE.Group();notebook.position.set(-1.75,1.72,.5);notebook.rotation.y=-.12;notebook.rotation.z=-.025;scene.add(notebook);
@@ -642,7 +642,7 @@ function animate(){
   controls.target.lerp(desiredTarget,.055+suction*.22);
   camera.fov=THREE.MathUtils.lerp(innerWidth<700?52:38,9,suction);camera.updateProjectionMatrix();
   introPanel.style.opacity=String(1-suction);
-  if(raw>=1){window.location.href="https://divaloo.github.io/";return;}
+  if(raw>=1){window.location.href="https://divaloo.github.io/portfolio/";return;}
  }else{
   camera.position.lerp(desiredCamera,.09);
   controls.target.lerp(desiredTarget,.09);
