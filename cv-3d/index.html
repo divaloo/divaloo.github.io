@@ -90,7 +90,7 @@ const floorTex=proceduralTexture("#70513a","","wood");floorTex.repeat.set(5,5);
 const floorMat=new THREE.MeshStandardMaterial({map:floorTex,roughness:.82});
 box('Sol',0,-.12,0,200,.2,200,floorMat);
 // Grand tapis vert profond, tissage dense et bordure textile légèrement plus sombre
-const rugGroup=new THREE.Group();rugGroup.position.set(0,.006,.8);scene.add(rugGroup);
+const rugGroup=new THREE.Group();rugGroup.position.set(0,.006,.45);rugGroup.scale.set(.84,1,.78);scene.add(rugGroup);
 const rugTex=proceduralTexture("#183b2c","","fabric");rugTex.repeat.set(3,2);
 const rugMat=new THREE.MeshStandardMaterial({map:rugTex,color:0xffffff,roughness:1});
 const rugEdgeMat=new THREE.MeshStandardMaterial({color:0x10291f,roughness:1});
@@ -515,8 +515,8 @@ for(let i=-2;i<=2;i++){
 // Accoudoirs rembourrés, supports métalliques courbés
 for(const x of [-.57,.57]){
  const support=new THREE.Mesh(new THREE.CapsuleGeometry(.025,.28,5,12),chairMetal);support.position.set(x,1.04,.05);support.rotation.z=x<0?-.12:.12;chair.add(support);
- const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.065,.43,6,20),chairSide);arm.scale.set(1,.72,1);arm.rotation.y=Math.PI/2;arm.position.set(x,1.24,.015);chair.add(arm);
- const armPad=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.38,6,20),chairFabric);armPad.scale.set(1,.72,1);armPad.rotation.y=Math.PI/2;armPad.position.set(x,1.265,.015);chair.add(armPad);
+ const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.065,.43,6,20),chairSide);arm.scale.set(1,.72,1);arm.rotation.z=Math.PI/2;arm.position.set(x,1.24,.015);chair.add(arm);
+ const armPad=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.38,6,20),chairFabric);armPad.scale.set(1,.72,1);armPad.rotation.z=Math.PI/2;armPad.position.set(x,1.265,.015);chair.add(armPad);
 }
 // Vérin à gaz, cache télescopique et embase
 const gasLift=new THREE.Mesh(new THREE.CylinderGeometry(.043,.052,.48,32),chairMetal);gasLift.position.set(0,.48,0);chair.add(gasLift);
