@@ -448,17 +448,59 @@ for(let i=0;i<18;i++){const y=.68+Math.random()*.15,angle=i*2.399,r=.08+Math.ran
  const leaf=part(plant,leafGeo,mat([0x315b38,0x496d3b,0x66834b][i%3],.86),mid.x,mid.y,mid.z);
  leaf.scale.set(.12,length*.38,.035);leaf.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),end.clone().sub(start).normalize());
 }
-// Fauteuil de bureau détaillé : coussins, dossier, accoudoirs, vérin et roulettes
+// Fauteuil de bureau rembourré : coque galbée, coussins doux, coutures et piètement métal
 const chair=new THREE.Group();chair.position.set(0,0,2);scene.add(chair);
-part(chair,new THREE.BoxGeometry(1.08,.2,.94),fabric,0,.86,0);
-part(chair,new THREE.BoxGeometry(.98,.13,.82),mat(0x383936,.98),0,.97,0);
-const back=part(chair,new THREE.BoxGeometry(1.04,1.18,.2),fabric,0,1.55,.39);back.rotation.x=-.1;
-part(chair,new THREE.BoxGeometry(.9,.95,.035),mat(0x464640,.98),0,1.56,.275);
-for(const x of [-.61,.61]){rodBetween(chair,new THREE.Vector3(x,.9,.02),new THREE.Vector3(x,1.18,.02),.045,black);part(chair,new THREE.BoxGeometry(.12,.08,.62),black,x,1.2,.02);}
-part(chair,new THREE.CylinderGeometry(.07,.09,.58,24),silver,0,.48,0);
-part(chair,new THREE.CylinderGeometry(.22,.22,.07,32),black,0,.18,0);
-for(let i=0;i<5;i++){const angle=i*Math.PI*2/5;const end=new THREE.Vector3(Math.cos(angle)*.55,.16,Math.sin(angle)*.55);rodBetween(chair,new THREE.Vector3(0,.18,0),end,.035,black);part(chair,new THREE.SphereGeometry(.09,16,12),black,end.x,.1,end.z);}
-chair.userData={name:"Fauteuil",desc:"Un siège confortable pour imaginer, écrire et créer."};
+const chairFabric=new THREE.MeshStandardMaterial({color:0x454943,roughness:.96,metalness:0});
+const chairSide=new THREE.MeshStandardMaterial({color:0x303632,roughness:.82});
+const chairSeam=new THREE.MeshStandardMaterial({color:0x77786d,roughness:1});
+const chairMetal=new THREE.MeshStandardMaterial({color:0x444a4b,metalness:.88,roughness:.25});
+const chairRubber=new THREE.MeshStandardMaterial({color:0x171a19,roughness:.78});
+function softSeatShape(w,d,r){
+ const s=new THREE.Shape(),x=-w/2,z=-d/2;
+ s.moveTo(x+r,z);s.lineTo(x+w-r,z);s.quadraticCurveTo(x+w,z,x+w,z+r);s.lineTo(x+w,z+d-r);s.quadraticCurveTo(x+w,z+d,x+w-r,z+d);s.lineTo(x+r,z+d);s.quadraticCurveTo(x,z+d,x,z+d-r);s.lineTo(x,z+r);s.quadraticCurveTo(x,z,x+r,z);return s;
+}
+function upholsteredPad(w,d,h,r,material,y,z,bevel=.045){
+ const g=new THREE.ExtrudeGeometry(softSeatShape(w,d,r),{depth:h,bevelEnabled:true,bevelSegments:6,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:18});
+ const m=new THREE.Mesh(g,material);m.rotation.x=-Math.PI/2;m.position.set(0,y,z);m.castShadow=true;m.receiveShadow=true;chair.add(m);return m;
+}
+// Assise épaisse et bombée avec dessous de coque
+upholsteredPad(1.02,.91,.16,.17,chairSide,.78,0,.055);
+upholsteredPad(.96,.84,.13,.16,chairFabric,.88,0,.052);
+const seatTop=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),chairFabric);seatTop.scale.set(.47,.055,.39);seatTop.position.set(0,1.015,0);seatTop.castShadow=true;chair.add(seatTop);
+// Dossier haut, légèrement incliné, avec forme arrondie et coussin central galbé
+const backShell=new THREE.Mesh(new THREE.CapsuleGeometry(.47,.52,8,32),chairSide);backShell.scale.set(1,1.06,.19);backShell.position.set(0,1.58,.39);backShell.rotation.x=-.12;backShell.castShadow=true;chair.add(backShell);
+const backPad=new THREE.Mesh(new THREE.CapsuleGeometry(.425,.49,10,40),chairFabric);backPad.scale.set(1,1.04,.105);backPad.position.set(0,1.59,.265);backPad.rotation.x=-.12;backPad.castShadow=true;backPad.receiveShadow=true;chair.add(backPad);
+// Coutures périphériques fines et nervures discrètes du dossier
+for(const side of [-1,1]){
+ const seamPoints=[];
+ for(let i=0;i<=24;i++){const t=-Math.PI/2+i*Math.PI/24;seamPoints.push(new THREE.Vector3(side*(.405*Math.cos(t)),1.58+.52*Math.sin(t),.155));}
+ const seamCurve=new THREE.CatmullRomCurve3(seamPoints);
+ const seam=new THREE.Mesh(new THREE.TubeGeometry(seamCurve,48,.0035,6,false),chairSeam);chair.add(seam);
+}
+for(let i=-2;i<=2;i++){
+ const groove=new THREE.Mesh(new THREE.TorusGeometry(.23,.003,6,40,Math.PI),chairSeam);
+ groove.position.set(i*.105,1.64,.163);groove.scale.set(.48,.8,1);groove.rotation.z=Math.PI;chair.add(groove);
+}
+// Accoudoirs rembourrés, supports métalliques courbés
+for(const x of [-.57,.57]){
+ const support=new THREE.Mesh(new THREE.CapsuleGeometry(.025,.28,5,12),chairMetal);support.position.set(x,1.04,.05);support.rotation.z=x<0?-.12:.12;chair.add(support);
+ const arm=new THREE.Mesh(new THREE.CapsuleGeometry(.065,.43,6,20),chairSide);arm.scale.set(1,.72,1);arm.rotation.y=Math.PI/2;arm.position.set(x,1.24,.015);chair.add(arm);
+ const armPad=new THREE.Mesh(new THREE.CapsuleGeometry(.055,.38,6,20),chairFabric);armPad.scale.set(1,.72,1);armPad.rotation.y=Math.PI/2;armPad.position.set(x,1.265,.015);chair.add(armPad);
+}
+// Vérin à gaz, cache télescopique et embase
+const gasLift=new THREE.Mesh(new THREE.CylinderGeometry(.043,.052,.48,32),chairMetal);gasLift.position.set(0,.48,0);chair.add(gasLift);
+const liftSleeve=new THREE.Mesh(new THREE.CylinderGeometry(.078,.09,.23,32),chairRubber);liftSleeve.position.set(0,.32,0);chair.add(liftSleeve);
+const hub=new THREE.Mesh(new THREE.CylinderGeometry(.19,.21,.075,48),chairSide);hub.position.y=.19;chair.add(hub);
+// Piètement étoile en aluminium moulé et roulettes doubles
+for(let i=0;i<5;i++){
+ const angle=i*Math.PI*2/5;
+ const start=new THREE.Vector3(0,.18,0),end=new THREE.Vector3(Math.cos(angle)*.58,.105,Math.sin(angle)*.58);
+ const leg=new THREE.Mesh(new THREE.CylinderGeometry(.045,.07,.62,24),chairMetal);leg.position.copy(start).add(end).multiplyScalar(.5);leg.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),end.clone().sub(start).normalize());chair.add(leg);
+ const wheelStem=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.075,16),chairMetal);wheelStem.position.set(end.x,.075,end.z);chair.add(wheelStem);
+ const wheelFork=new THREE.Mesh(new THREE.CapsuleGeometry(.045,.105,5,12),chairRubber);wheelFork.rotation.z=Math.PI/2;wheelFork.position.set(end.x,.07,end.z);chair.add(wheelFork);
+ const wheel=new THREE.Mesh(new THREE.TorusGeometry(.055,.022,12,24),chairRubber);wheel.rotation.y=Math.PI/2;wheel.position.set(end.x,.07,end.z);chair.add(wheel);
+}
+chair.userData={name:"Fauteuil",desc:"Un fauteuil de bureau rembourré, avec dossier galbé, accoudoirs confortables et piètement à roulettes."};
 const targets=[];scene.traverse(o=>{if(o.userData.name)targets.push(o)});
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();const info=document.querySelector('#info');
 function show(name,desc){document.querySelector('#ititle').textContent=name;document.querySelector('#idesc').textContent=desc;info.classList.add('show')}
