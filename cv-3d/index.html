@@ -498,19 +498,63 @@ const lightPool=new THREE.Mesh(new THREE.CircleGeometry(.72,48),new THREE.MeshBa
 lightPool.rotation.x=-Math.PI/2;lightPool.position.set(-1.47,1.721,-.55);scene.add(lightPool);
 lamp.userData={name:"Lampe",desc:"Une lampe de bureau en métal noir, avec une lumière chaude pour accompagner les idées."};
 lamp.userData.isLamp=true;lamp.userData.isOn=true;
-// Plante tropicale en pot tressé, avec grandes feuilles lancéolées
+// Plante tropicale luxuriante : frondes souples et folioles organiques, sans volumes géométriques visibles
 const plant=new THREE.Group();plant.position.set(5.05,0,.75);scene.add(plant);
 const potMat=mat(0x9b7751,.95),soilMat=mat(0x33251b,1);
-part(plant,new THREE.CylinderGeometry(.34,.26,.62,40,1),potMat,0,.34,0);
-part(plant,new THREE.CylinderGeometry(.34,.34,.045,40),soilMat,0,.66,0);
-for(let i=0;i<18;i++){const y=.68+Math.random()*.15,angle=i*2.399,r=.08+Math.random()*.18;
- const start=new THREE.Vector3(Math.cos(angle)*r,y,Math.sin(angle)*r);
- const length=1.1+Math.random()*.9,spread=.35+Math.random()*.65;
- const end=new THREE.Vector3(Math.cos(angle)*spread,y+length,Math.sin(angle)*spread);
- const stemDir=end.clone().sub(start);const stem=new THREE.Mesh(new THREE.CylinderGeometry(.012,.012,stemDir.length(),10),mat(0x53643b,.9));stem.position.copy(start).add(end).multiplyScalar(.5);stem.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),stemDir.normalize());plant.add(stem);
- const mid=start.clone().lerp(end,.55);const leafGeo=new THREE.SphereGeometry(1,16,12);
- const leaf=part(plant,leafGeo,mat([0x315b38,0x496d3b,0x66834b][i%3],.86),mid.x,mid.y,mid.z);
- leaf.scale.set(.12,length*.38,.035);leaf.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),end.clone().sub(start).normalize());
+part(plant,new THREE.CylinderGeometry(.34,.26,.62,48,2),potMat,0,.34,0);
+part(plant,new THREE.CylinderGeometry(.34,.34,.045,48),soilMat,0,.66,0);
+const leafMats=[0x244d32,0x315f3b,0x416f43,0x527b49,0x365f39].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.88,side:THREE.DoubleSide}));
+const veinMat=new THREE.MeshStandardMaterial({color:0x78905a,roughness:.95});
+function makeSoftLeaf(start,end,width,material,curve=0){
+ const axis=end.clone().sub(start),dir=axis.clone().normalize();
+ let side=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,0,1));
+ if(side.length()<.15)side.crossVectors(dir,new THREE.Vector3(1,0,0));
+ side.normalize();
+ const normal=new THREE.Vector3().crossVectors(dir,side).normalize();
+ const verts=[],uvs=[],indices=[],steps=18,sides=6;
+ for(let j=0;j<=steps;j++){
+  const t=j/steps,center=start.clone().lerp(end,t);
+  center.addScaledVector(normal,Math.sin(Math.PI*t)*curve);
+  const taper=Math.pow(Math.sin(Math.PI*t),.78);
+  const w=width*taper*(.88+.12*Math.sin(t*Math.PI*2));
+  for(let k=0;k<=sides;k++){
+   const v=k/sides*2-1;
+   const ridge=(1-Math.abs(v))*width*.12*taper;
+   const p=center.clone().addScaledVector(side,v*w).addScaledVector(normal,ridge);
+   verts.push(p.x,p.y,p.z);uvs.push(t,k/sides);
+   if(j<steps&&k<sides){const a=j*(sides+1)+k,b=a+sides+1;indices.push(a,b,a+1,b,b+1,a+1);}
+  }
+ }
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));geo.setIndex(indices);geo.computeVertexNormals();
+ const mesh=new THREE.Mesh(geo,material);plant.add(mesh);
+ // Nervure centrale très fine, légèrement courbe, qui donne du relief sans rigidifier la feuille.
+ const points=[];for(let j=0;j<=10;j++){const t=j/10,p=start.clone().lerp(end,t);p.addScaledVector(normal,Math.sin(Math.PI*t)*curve+width*.12*Math.sin(Math.PI*t));points.push(p);}
+ const vein=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points),16,width*.025,5,false),veinMat);plant.add(vein);
+}
+const frondCount=11;
+for(let i=0;i<frondCount;i++){
+ const a=i*2.399+Math.random()*.18,root=new THREE.Vector3(Math.cos(a)*(.07+Math.random()*.08),.69+Math.random()*.1,Math.sin(a)*(.07+Math.random()*.08));
+ const reach=.72+Math.random()*.38,height=1.05+Math.random()*.58;
+ const sideDir=new THREE.Vector3(-Math.sin(a),0,Math.cos(a));
+ const points=[root,root.clone().add(new THREE.Vector3(Math.cos(a)*.24,.42,Math.sin(a)*.24)),root.clone().add(new THREE.Vector3(Math.cos(a)*reach*.72,height*.82,Math.sin(a)*reach*.72)),root.clone().add(new THREE.Vector3(Math.cos(a)*reach,height,Math.sin(a)*reach))];
+ const rachisCurve=new THREE.CatmullRomCurve3(points);
+ const rachis=new THREE.Mesh(new THREE.TubeGeometry(rachisCurve,24,.009+Math.random()*.003,7,false),new THREE.MeshStandardMaterial({color:0x526d3e,roughness:.92}));plant.add(rachis);
+ const leafletCount=9+Math.floor(Math.random()*4);
+ for(let j=0;j<leafletCount;j++){
+  const t=.22+j/(leafletCount-1)*.7,base=rachisCurve.getPoint(t),tangent=rachisCurve.getTangent(t);
+  for(const sign of [-1,1]){
+   const len=(.28+Math.sin(Math.PI*(j/(leafletCount-1)))*.28)*(1-t*.2)*(0.88+Math.random()*.22);
+   const outward=sideDir.clone().multiplyScalar(sign);
+   const down=new THREE.Vector3(0,-.18-Math.random()*.16,0);
+   const tip=base.clone().addScaledVector(outward,len).add(down).addScaledVector(tangent,.08);
+   makeSoftLeaf(base,tip,.075+Math.random()*.018,leafMats[(i+j+(sign>0?1:0))%leafMats.length],-.025);
+  }
+ }
+ // Quelques folioles terminales plus courtes ferment naturellement la silhouette de chaque fronde.
+ for(let k=-1;k<=1;k++){
+  const base=rachisCurve.getPoint(.88),tip=base.clone().addScaledVector(sideDir,k*.16).add(new THREE.Vector3(Math.cos(a)*.1,.12,Math.sin(a)*.1));
+  makeSoftLeaf(base,tip,.065,leafMats[(i+k+5)%leafMats.length],-.018);
+ }
 }
 // Fauteuil de bureau rembourré : coque galbée, coussins doux, coutures et piètement métal
 const chair=new THREE.Group();chair.position.set(0,0,2);scene.add(chair);
