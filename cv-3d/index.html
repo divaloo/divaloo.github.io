@@ -156,7 +156,7 @@ part(phone,new THREE.BoxGeometry(.07,.006,.025),silver,0,.038,-.32);
 phone.userData={name:"Téléphone",desc:"Toujours connecté aux idées, aux projets et aux échanges."};
 
 // Lampe de bureau : métal noir satiné, bras tubulaire, abat-jour tourné et diffuseur
-const lamp=new THREE.Group();lamp.position.set(-1.9,1.82,-.55);scene.add(lamp);
+const lamp=new THREE.Group();lamp.position.set(-1.9,1.71,-.55);scene.add(lamp);
 const metalLamp=new THREE.MeshStandardMaterial({color:0x17191a,metalness:.86,roughness:.22});
 const brushedMetal=new THREE.MeshStandardMaterial({color:0x55595a,metalness:.9,roughness:.28});
 const innerShade=new THREE.MeshStandardMaterial({color:0xb8a17c,metalness:.35,roughness:.42,side:THREE.DoubleSide});
@@ -180,7 +180,7 @@ tubeBetween(lamp,p1,p2,.035,metalLamp);tubeBetween(lamp,p2,p3,.032,metalLamp);
 for(const p of [p2,p3]){const j=new THREE.Mesh(new THREE.SphereGeometry(.065,32,24),jointMat);j.position.copy(p);lamp.add(j);}
 tubeBetween(lamp,new THREE.Vector3(-.055,.79,0),new THREE.Vector3(.14,.96,0),.012,brushedMetal);
 // Abat-jour évasé, paroi extérieure et intérieur doré
-const shade=new THREE.Group();shade.position.copy(p3);shade.rotation.z=-.23;lamp.add(shade);
+const shade=new THREE.Group();shade.position.copy(p3);shade.rotation.set(Math.PI,0,-.23);lamp.add(shade);
 lathePart(shade,[[.07,0],[.12,.025],[.2,.09],[.29,.2],[.34,.31],[.35,.34],[.32,.35],[.29,.31],[.24,.2],[.16,.09],[.07,.025]],metalLamp,0,0,0,72);
 const inner=lathePart(shade,[[.08,.015],[.15,.09],[.25,.22],[.31,.32],[.29,.32],[.23,.22],[.14,.09],[.07,.02]],innerShade,0,0,0,72);
 const rim=new THREE.Mesh(new THREE.TorusGeometry(.345,.018,12,72),brushedMetal);rim.rotation.x=Math.PI/2;rim.position.y=.32;shade.add(rim);
@@ -188,10 +188,10 @@ const rim=new THREE.Mesh(new THREE.TorusGeometry(.345,.018,12,72),brushedMetal);
 const socket=lathePart(shade,[[.045,0],[.055,.04],[.05,.11],[.04,.15],[0,.15]],brushedMetal,0,-.015,0);
 const bulbMat=new THREE.MeshStandardMaterial({color:0xffe9bd,emissive:0xffc66b,emissiveIntensity:2.1,roughness:.2});
 const bulb=new THREE.Mesh(new THREE.SphereGeometry(.09,32,24),bulbMat);bulb.position.set(0,.07,0);shade.add(bulb);
-const lampLight=new THREE.PointLight(0xffc77d,3.2,5,2);lampLight.position.set(.43,1.03,0);lamp.add(lampLight);
-const lampSpot=new THREE.SpotLight(0xffd49a,5,7,Math.PI/4,.55,1.5);lampSpot.position.set(.43,1.03,0);lampSpot.target.position.set(.35,-.1,.4);lamp.add(lampSpot,lampSpot.target);
+const lampLight=new THREE.PointLight(0xffc77d,3.2,5,2);lampLight.position.set(.43,1.12,0);lamp.add(lampLight);
+const lampSpot=new THREE.SpotLight(0xffd49a,5,7,Math.PI/4,.55,1.5);lampSpot.position.set(.43,1.12,0);lampSpot.target.position.set(.43,.05,.32);lamp.add(lampSpot,lampSpot.target);
 const lightPool=new THREE.Mesh(new THREE.CircleGeometry(.72,48),new THREE.MeshBasicMaterial({color:0xffc879,transparent:true,opacity:.13,depthWrite:false,side:THREE.DoubleSide}));
-lightPool.rotation.x=-Math.PI/2;lightPool.position.set(-1.55,1.751,-.1);scene.add(lightPool);
+lightPool.rotation.x=-Math.PI/2;lightPool.position.set(-1.47,1.721,-.55);scene.add(lightPool);
 lamp.userData={name:"Lampe",desc:"Lampe de bureau en métal noir. Clique à nouveau pour allumer ou éteindre sa lumière."};
 lamp.userData.isLamp=true;lamp.userData.isOn=true;
 // Plante tropicale en pot tressé, avec grandes feuilles lancéolées
