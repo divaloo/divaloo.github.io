@@ -433,6 +433,7 @@ function adaptCameraToViewport(){
 }
 addEventListener('resize',adaptCameraToViewport);adaptCameraToViewport();
 const desiredCamera=new THREE.Vector3(),desiredTarget=new THREE.Vector3();
+const introPanel=document.querySelector('main');
 function animate(){
  requestAnimationFrame(animate);
  const eased=scrollProgress*scrollProgress*(3-2*scrollProgress);
@@ -440,6 +441,7 @@ function animate(){
  desiredTarget.lerpVectors(targetStart,targetDesk,eased);
  camera.position.lerp(desiredCamera,.09);
  controls.target.lerp(desiredTarget,.09);
+ introPanel.style.opacity=String(1-eased);
  controls.update();
  renderer.render(scene,camera);
 }animate();
