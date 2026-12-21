@@ -144,8 +144,43 @@ const wallMat=new THREE.MeshStandardMaterial({map:wallTex,roughness:1});
 function box(name,x,y,z,sx,sy,sz,material,desc){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),material);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;o.userData={name,desc};scene.add(o);return o}
 function cyl(x,y,z,rt,rb,h,material){const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,24),material);o.position.set(x,y,z);o.castShadow=true;scene.add(o);return o}
 // Sol en parquet chaleureux et grand tapis tissé
-const floorTex=proceduralTexture("#70513a","","wood");floorTex.repeat.set(5,5);
-const floorMat=new THREE.MeshStandardMaterial({map:floorTex,roughness:.82});
+function makeParquetMaps(){
+ const w=2048,h=2048,canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
+ const ctx=canvas.getContext("2d");ctx.fillStyle="#4a2e1d";ctx.fillRect(0,0,w,h);
+ const cols=4,rows=16,pw=w/cols,ph=h/rows;
+ for(let row=0;row<rows;row++){
+  const offset=(row%2)*pw/2;
+  for(let col=-1;col<=cols;col++){
+   const x=col*pw+offset,y=row*ph;
+   const tone= Math.floor(91+Math.random()*27);
+   const grad=ctx.createLinearGradient(x,y,x,y+ph);
+   grad.addColorStop(0,`rgb(${tone+25},${tone+7},${tone-9})`);
+   grad.addColorStop(.45,`rgb(${tone+8},${tone-8},${tone-23})`);
+   grad.addColorStop(1,`rgb(${tone+29},${tone+10},${tone-6})`);
+   ctx.fillStyle=grad;ctx.fillRect(x+2,y+2,pw-4,ph-4);
+   for(let line=0;line<180;line++){
+    const yy=y+Math.random()*ph,amp=.5+Math.random()*3,phase=Math.random()*6.28,freq=.003+Math.random()*.012;
+    ctx.beginPath();ctx.moveTo(x,yy);
+    for(let xx=x;xx<=x+pw;xx+=18)ctx.lineTo(xx,yy+Math.sin(xx*freq+phase)*amp+Math.sin(xx*.002+phase)*1.5);
+    ctx.strokeStyle=Math.random()>.5?"rgba(35,18,9,.17)":"rgba(239,197,143,.12)";
+    ctx.lineWidth=.5+Math.random()*1.5;ctx.stroke();
+   }
+   if(Math.random()>.3){
+    const nx=x+pw*(.25+Math.random()*.5),ny=y+ph*(.25+Math.random()*.5);
+    for(let ring=0;ring<4;ring++){ctx.beginPath();ctx.ellipse(nx,ny,4+ring*4,2+ring*2,0,0,Math.PI*2);ctx.strokeStyle="rgba(48,25,12,.2)";ctx.lineWidth=1;ctx.stroke();}
+   }
+  }
+ }
+ for(let col=0;col<=cols;col++){ctx.fillStyle="rgba(27,15,9,.55)";ctx.fillRect(col*pw-2,0,4,h);ctx.fillStyle="rgba(238,197,146,.13)";ctx.fillRect(col*pw+2,0,1,h);}
+ for(let row=0;row<=rows;row++){ctx.fillStyle="rgba(27,15,9,.52)";ctx.fillRect(0,row*ph-2,w,4);ctx.fillStyle="rgba(238,197,146,.12)";ctx.fillRect(0,row*ph+2,w,1);}
+ const color=new THREE.CanvasTexture(canvas);color.wrapS=color.wrapT=THREE.RepeatWrapping;color.repeat.set(40,40);color.colorSpace=THREE.SRGBColorSpace;color.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ const bumpCanvas=document.createElement("canvas");bumpCanvas.width=w;bumpCanvas.height=h;const bctx=bumpCanvas.getContext("2d");bctx.drawImage(canvas,0,0);
+ const pixels=bctx.getImageData(0,0,w,h);for(let i=0;i<pixels.data.length;i+=4){const n=(Math.random()-.5)*18;const lum=(pixels.data[i]+pixels.data[i+1]+pixels.data[i+2])/3;pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=lum+n;}bctx.putImageData(pixels,0,0);
+ const bump=new THREE.CanvasTexture(bumpCanvas);bump.wrapS=bump.wrapT=THREE.RepeatWrapping;bump.repeat.set(40,40);bump.anisotropy=renderer.capabilities.getMaxAnisotropy();
+ return {color,bump};
+}
+const parquetMaps=makeParquetMaps();
+const floorMat=new THREE.MeshStandardMaterial({map:parquetMaps.color,bumpMap:parquetMaps.bump,bumpScale:.018,roughness:.72});
 box('Sol',0,-.12,0,200,.2,200,floorMat);
 // Grand tapis vert profond, tissage dense et bordure textile légèrement plus sombre
 const rugGroup=new THREE.Group();rugGroup.position.set(0,.006,.45);rugGroup.scale.set(.84,1,.78);scene.add(rugGroup);
