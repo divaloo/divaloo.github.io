@@ -197,8 +197,18 @@ box('Carnet',-1.75,1.77,.5,.75,.07,.55,mat(0x292c2b));box('Stylo',-1.7,1.83,.5,.
 cyl(1.72,1.86,.55,.25,.25,.28,cream);
 // Smartphone posé à plat sur le bureau, à droite de l'ordinateur
 const phone=new THREE.Group();phone.position.set(1.05,1.79,.15);phone.rotation.y=-.18;scene.add(phone);
-const phoneFrame=new THREE.MeshStandardMaterial({color:0x252a2d,metalness:.82,roughness:.22});
+const phoneFrame=new THREE.MeshStandardMaterial({color:0x30363a,metalness:.9,roughness:.2});
+const phoneRail=new THREE.MeshStandardMaterial({color:0x737b80,metalness:.95,roughness:.24});
 const phoneGlass=new THREE.MeshPhysicalMaterial({color:0x111923,metalness:.28,roughness:.1,clearcoat:1,clearcoatRoughness:.06});
+function roundedPhoneSlab(width,length,depth,radius,bevel){
+ const shape=new THREE.Shape(),x=-width/2,z=-length/2;
+ shape.moveTo(x+radius,z);shape.lineTo(x+width-radius,z);shape.quadraticCurveTo(x+width,z,x+width,z+radius);
+ shape.lineTo(x+width,z+length-radius);shape.quadraticCurveTo(x+width,z+length,x+width-radius,z+length);
+ shape.lineTo(x+radius,z+length);shape.quadraticCurveTo(x,z+length,x,z+length-radius);
+ shape.lineTo(x,z+radius);shape.quadraticCurveTo(x,z,x+radius,z);
+ const geometry=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:bevel>0,bevelSegments:3,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:12});
+ geometry.rotateX(Math.PI/2);geometry.computeVertexNormals();return geometry;
+}
 function makeCallScreen(){
  const canvas=document.createElement('canvas');canvas.width=640;canvas.height=1280;
  const ctx=canvas.getContext('2d');
@@ -217,13 +227,19 @@ function makeCallScreen(){
 }
 const callTexture=makeCallScreen();
 const phoneScreen=new THREE.MeshBasicMaterial({map:callTexture,toneMapped:false});
-part(phone,new THREE.BoxGeometry(.38,.045,.76),phoneFrame,0,0,0);
-part(phone,new THREE.BoxGeometry(.345,.008,.705),phoneGlass,0,.026,0);
-const callDisplay=part(phone,new THREE.PlaneGeometry(.31,.65),phoneScreen,0,.035,0);callDisplay.rotation.x=-Math.PI/2;
-part(phone,new THREE.BoxGeometry(.09,.006,.012),black,0,.036,.29);
-part(phone,new THREE.CircleGeometry(.022,20),silver,-.105,.036,-.29);
-for(const x of [-.12,.12]){const lens=part(phone,new THREE.CylinderGeometry(.035,.035,.012,24),black,x,.039,-.29);lens.rotation.x=Math.PI/2;}
-part(phone,new THREE.BoxGeometry(.07,.006,.025),silver,0,.038,-.32);
+const chassis=part(phone,roundedPhoneSlab(.38,.76,.045,.055,.006),phoneFrame,0,.045,0);
+chassis.receiveShadow=true;
+const glassBase=part(phone,roundedPhoneSlab(.344,.714,.008,.047,.002),phoneGlass,0,.034,0);
+glassBase.receiveShadow=true;
+const callDisplay=part(phone,new THREE.PlaneGeometry(.31,.65),phoneScreen,0,.043,0);callDisplay.rotation.x=-Math.PI/2;
+const rim=part(phone,roundedPhoneSlab(.354,.724,.003,.05,.001),phoneRail,0,.039,0);
+const screenInset=part(phone,roundedPhoneSlab(.337,.704,.002,.046,0),phoneGlass,0,.041,0);
+for(const z of [-.13,.08])part(phone,new THREE.BoxGeometry(.012,.018,.075),phoneRail,-.194,.027,z);
+part(phone,new THREE.BoxGeometry(.012,.012,.09),phoneRail,.194,.026,-.12);
+part(phone,new THREE.BoxGeometry(.09,.006,.012),black,0,.044,.29);
+part(phone,new THREE.CircleGeometry(.022,24),silver,-.105,.044,-.29);
+for(const x of [-.12,.12]){const lens=part(phone,new THREE.CylinderGeometry(.035,.035,.012,32),black,x,.045,-.29);lens.rotation.x=Math.PI/2;}
+part(phone,new THREE.BoxGeometry(.07,.006,.025),silver,0,.044,-.32);
 phone.userData={name:"Téléphone",desc:"Toujours connecté aux idées, aux projets et aux échanges."};
 
 // Lampe de bureau : métal noir satiné, bras tubulaire, abat-jour tourné et diffuseur
