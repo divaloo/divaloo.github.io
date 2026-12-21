@@ -238,7 +238,7 @@ part(singleFrame,new THREE.BoxGeometry(.30,.025,.20),frameBody,0,.018,-.22);
 // Petite charnière haute du chevalet et patins antidérapants sous l'appui
 part(singleFrame,new THREE.CylinderGeometry(.025,.025,.12,20),frameBody,0,.48,-.045).rotation.z=Math.PI/2;
 part(singleFrame,new THREE.BoxGeometry(.32,.012,.12),mat(0x252321,.85),0,.012,-.12);
-singleFrame.userData={name:"Cadre photo",desc:"Un cadre décoratif posé à droite de l'ordinateur."};
+singleFrame.userData={name:"Mon logo",desc:"Tout est parti d'une idée, mon lapin, mon inspiration, et surtout l'envie de vous prouver non seulement que je sais faire un logo qui représente une identité, mais aussi que je sais répondre a une demande simple avec un élément unique et créatif. Ce logo, c'est plusieurs heures de recherches pour un résultat personnel et unique, que j'ai créé entièrement en le dessinant puis le modélisant"};
 // Plateau massif aux chants adoucis, avec texture chêne dédiée
 const topShape=new THREE.Shape();const tw=5.2,td=2.2,r=.09;
 topShape.moveTo(-tw/2+r,-td/2);topShape.lineTo(tw/2-r,-td/2);topShape.quadraticCurveTo(tw/2,-td/2,tw/2,-td/2+r);topShape.lineTo(tw/2,td/2-r);topShape.quadraticCurveTo(tw/2,td/2,tw/2-r,td/2);topShape.lineTo(-tw/2+r,td/2);topShape.quadraticCurveTo(-tw/2,td/2,-tw/2,td/2-r);topShape.lineTo(-tw/2,-td/2+r);topShape.quadraticCurveTo(-tw/2,-td/2,-tw/2+r,-td/2);
