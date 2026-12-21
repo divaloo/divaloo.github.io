@@ -246,7 +246,7 @@ part(display,new THREE.PlaneGeometry(1.48,.8),screenGlow,0,.5,.023);
 // Webcam discrète et petit témoin dans la bordure supérieure
 part(display,new THREE.SphereGeometry(.012,16,12),black,0,.94,.025);
 part(display,new THREE.SphereGeometry(.004,12,8),silver,.035,.94,.026);
-laptop.userData={name:"Ordinateur",desc:"Mon outil de création : rédaction, graphisme et production de contenus."};
+laptop.userData={name:"Ordinateur",desc:"Ouvrir le portfolio de Valentin.",url:"https://divaloo.github.io/"};
 
 box('Carnet',-1.75,1.77,.5,.75,.07,.55,mat(0x292c2b));box('Stylo',-1.7,1.83,.5,.08,.04,.65,silver);
 cyl(1.72,1.86,.55,.25,.25,.28,cream);
@@ -367,7 +367,9 @@ renderer.domElement.addEventListener('pointerdown',e=>{
  const hit=ray.intersectObjects(targets,true);
  if(hit.length){
   let object=hit[0].object;while(object&&!object.userData?.name)object=object.parent;
-  if(object?.userData?.isLamp){
+  if(object?.userData?.url){
+   window.location.href=object.userData.url;
+  }else if(object?.userData?.isLamp){
    object.userData.isOn=!object.userData.isOn;
    const on=object.userData.isOn;lampLight.intensity=on?3.2:0;lampSpot.intensity=on?5:0;bulbMat.emissiveIntensity=on?2.1:0;lightPool.visible=on;
    show("Lampe "+(on?"allumée":"éteinte"),on?"La lumière chaude éclaire le bureau. Clique sur la lampe pour l’éteindre.":"La lumière est éteinte. Clique sur la lampe pour la rallumer.");
