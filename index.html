@@ -676,8 +676,13 @@ function closeWindow(){
  document.querySelectorAll('.folder').forEach(x=>x.setAttribute('aria-expanded','false'));
 }
 document.querySelectorAll('[data-folder]').forEach(b=>b.addEventListener('click',()=>openWindow(b.dataset.folder,b)));
-finder.querySelector('.close').addEventListener('click',closeWindow);
-finder.querySelector('.min').addEventListener('click',closeWindow);
+// Fermeture fiable des fenêtres À propos / Finder (y compris sur ordinateur).
+finder.querySelectorAll('.traffic .close, .traffic .min').forEach(button=>{
+ button.addEventListener('click',e=>{
+  e.preventDefault();e.stopPropagation();
+  closeWindow();
+ },true);
+});
 finder.querySelector('.max').addEventListener('click',()=>finder.classList.toggle('expanded'));
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openInfo(b.dataset.open,b)));
 
@@ -759,8 +764,13 @@ function closeSkillsWindow(){
  skillsWindow.classList.remove('open','expanded');
  setTimeout(()=>skillsWindow.classList.remove('closing'),400);
 }
-document.getElementById('skills-close').addEventListener('click',closeSkillsWindow);
-document.getElementById('skills-min').addEventListener('click',closeSkillsWindow);
+// Les boutons rouge et jaune ferment/réduisent aussi Mes compétences sur ordinateur.
+[document.getElementById('skills-close'),document.getElementById('skills-min')].forEach(button=>{
+ button.addEventListener('click',e=>{
+  e.preventDefault();e.stopPropagation();
+  closeSkillsWindow();
+ },true);
+});
 document.getElementById('skills-max').addEventListener('click',()=>skillsWindow.classList.toggle('expanded'));
 const skillsBar=document.getElementById('skills-titlebar');let skillsDrag=null;
 skillsBar.addEventListener('pointerdown',e=>{if(e.target.closest('.traffic'))return;const r=skillsWindow.getBoundingClientRect();skillsDrag={x:e.clientX-r.left,y:e.clientY-r.top};skillsWindow.style.transition='none';skillsBar.setPointerCapture(e.pointerId)});
