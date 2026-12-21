@@ -677,7 +677,22 @@ renderer.domElement.addEventListener('pointerdown',e=>{
    object.userData.isOn=!object.userData.isOn;
    const on=object.userData.isOn;lampLight.intensity=on?3.2:0;lampSpot.intensity=on?5:0;bulbMat.emissiveIntensity=on?2.1:0;lightPool.visible=on;
    show("Lampe "+(on?"allumée":"éteinte"),on?"La lumière chaude éclaire le bureau. Clique sur la lampe pour l’éteindre.":"La lumière est éteinte. Clique sur la lampe pour la rallumer.");
-  }else if(object?.userData?.name){const d=object.userData;show(d.name,d.desc||"Découvre cette rubrique de mon portfolio.");}
+  }else if(object?.userData?.name){
+  const d=object.userData;
+  const funDescriptions={
+   "Mur du fond":"Tu viens de cliquer sur un mur. On ne va pas se mentir : c’est un choix assez inattendu. Il est solide, il fait son travail, et il n’a malheureusement aucun projet à te présenter.",
+   "Mur gauche":"Un mur. À gauche, certes, mais toujours un mur. Merci de vérifier que les murs fonctionnent : celui-ci va très bien.",
+   "Plinthe":"Tu as trouvé la plinthe. Peu de visiteurs vont jusque-là. Elle assure pourtant la finition du bureau avec une discrétion remarquable. Une vraie professionnelle de l’ombre.",
+   "Tasseau mural":"Un tasseau. Puis un autre. Puis encore un autre… Oui, j’ai vraiment pris le temps de les poser un par un. Et toi, tu as vraiment pris le temps de cliquer dessus. On se comprend.",
+   "Sol":"C’est le sol. Il est littéralement là pour que tout le reste tienne debout. Merci de lui accorder enfin la reconnaissance qu’il mérite.",
+   "Tapis":"Le tapis officiel des grandes idées et des petites miettes. Il a aussi pour mission de rendre les chutes de café moins dramatiques. Mission presque impossible.",
+   "Cadre photo":"Une œuvre d’art soigneusement choisie pour habiller le bureau. Son artiste préféré ? Le mystérieux « moi, à 2 h du matin sur un logiciel 3D ».",
+   "Plateau du bureau":"Du bois, des idées, et probablement quelques traces de café. C’est ici que les briefs deviennent des concepts… ou que les concepts deviennent des briefs.",
+   "Tasse de café":"Le carburant officiel de la création. Sans elle, les idées arrivent quand même… mais elles prennent leur temps.",
+   "Fauteuil":"Le poste de pilotage. C’est ici que je réfléchis, que j’écris, que je recommence… et que je dis « juste cinq minutes » avant de rester deux heures."
+  };
+  show(d.name,funDescriptions[d.name]||d.desc||"Tu as trouvé un petit détail du décor. Bien joué, peu de visiteurs pensent à cliquer ici.");
+ }
  }
 });
 
