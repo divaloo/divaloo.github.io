@@ -148,4 +148,5 @@ const content={about:['À propos','Valentin Gollion — concepteur-rédacteur, g
 document.querySelectorAll('.dock button').forEach(b=>b.addEventListener('click',()=>show(...content[b.dataset.id])));
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+document.getElementById("load").classList.add("hide");
 </script></body></html>
