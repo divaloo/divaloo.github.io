@@ -154,19 +154,45 @@ for(const x of [-.12,.12]){const lens=part(phone,new THREE.CylinderGeometry(.035
 part(phone,new THREE.BoxGeometry(.07,.006,.025),silver,0,.038,-.32);
 phone.userData={name:"Téléphone",desc:"Toujours connecté aux idées, aux projets et aux échanges."};
 
-// Lampe articulée en métal avec abat-jour conique et ampoule
+// Lampe de bureau : métal noir satiné, bras tubulaire, abat-jour tourné et diffuseur
 const lamp=new THREE.Group();lamp.position.set(-1.9,1.82,-.55);scene.add(lamp);
-const metalLamp=new THREE.MeshStandardMaterial({color:0x242829,metalness:.82,roughness:.24});
-part(lamp,new THREE.CylinderGeometry(.34,.34,.075,48),metalLamp,0,0,0);
-part(lamp,new THREE.CylinderGeometry(.045,.055,.12,24),silver,0,.09,0);
-function rodBetween(parent,p1,p2,r,material){const d=new THREE.Vector3().subVectors(p2,p1);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),20),material);mesh.position.copy(p1).add(p2).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());mesh.castShadow=true;parent.add(mesh);return mesh;}
-const p1=new THREE.Vector3(0,.15,0),p2=new THREE.Vector3(.05,.78,0),p3=new THREE.Vector3(.42,1.1,0);
-rodBetween(lamp,p1,p2,.035,metalLamp);rodBetween(lamp,p2,p3,.03,metalLamp);
-part(lamp,new THREE.SphereGeometry(.075,24,16),silver,.05,.78,0);
-const shadeGeo=new THREE.CylinderGeometry(.17,.39,.34,48,1,true);
-const shadeMesh=part(lamp,shadeGeo,metalLamp,.42,1.22,0);shadeMesh.rotation.z=-.2;
-part(lamp,new THREE.SphereGeometry(.095,24,16),new THREE.MeshStandardMaterial({color:0xffe6b5,emissive:0xffc66b,emissiveIntensity:1.2}),.42,1.04,0);
-lamp.userData={name:"Lampe",desc:"Une lumière douce pour les longues sessions de création."};
+const metalLamp=new THREE.MeshStandardMaterial({color:0x17191a,metalness:.86,roughness:.22});
+const brushedMetal=new THREE.MeshStandardMaterial({color:0x55595a,metalness:.9,roughness:.28});
+const innerShade=new THREE.MeshStandardMaterial({color:0xb8a17c,metalness:.35,roughness:.42,side:THREE.DoubleSide});
+const lampBlackRubber=mat(0x101112,.86);
+function tubeBetween(parent,a,b,r,material){
+ const d=new THREE.Vector3().subVectors(b,a),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),32),material);
+ mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
+}
+function lathePart(parent,points,material,x,y,z,segments=64){
+ const geo=new THREE.LatheGeometry(points.map(p=>new THREE.Vector2(p[0],p[1])),segments);
+ const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;
+}
+// Socle lourd et légèrement bombé
+lathePart(lamp,[[0,0],[.22,0],[.31,.018],[.34,.045],[.33,.075],[.28,.105],[.18,.12],[.08,.12],[0,.12]],metalLamp,0,0,0);
+lathePart(lamp,[[.25,0],[.28,.012],[.28,.026],[.25,.038]],brushedMetal,0,.065,0);
+const jointMat=new THREE.MeshStandardMaterial({color:0x343839,metalness:.92,roughness:.2});
+const baseJoint=new THREE.Mesh(new THREE.SphereGeometry(.075,32,24),jointMat);baseJoint.position.set(0,.17,0);lamp.add(baseJoint);
+// Bras légèrement incliné, avec deux articulations et petits manchons
+const p1=new THREE.Vector3(0,.2,0),p2=new THREE.Vector3(.08,.82,0),p3=new THREE.Vector3(.43,1.12,0);
+tubeBetween(lamp,p1,p2,.035,metalLamp);tubeBetween(lamp,p2,p3,.032,metalLamp);
+for(const p of [p2,p3]){const j=new THREE.Mesh(new THREE.SphereGeometry(.065,32,24),jointMat);j.position.copy(p);lamp.add(j);}
+tubeBetween(lamp,new THREE.Vector3(-.055,.79,0),new THREE.Vector3(.14,.96,0),.012,brushedMetal);
+// Abat-jour évasé, paroi extérieure et intérieur doré
+const shade=new THREE.Group();shade.position.copy(p3);shade.rotation.z=-.23;lamp.add(shade);
+lathePart(shade,[[.07,0],[.12,.025],[.2,.09],[.29,.2],[.34,.31],[.35,.34],[.32,.35],[.29,.31],[.24,.2],[.16,.09],[.07,.025]],metalLamp,0,0,0,72);
+const inner=lathePart(shade,[[.08,.015],[.15,.09],[.25,.22],[.31,.32],[.29,.32],[.23,.22],[.14,.09],[.07,.02]],innerShade,0,0,0,72);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(.345,.018,12,72),brushedMetal);rim.rotation.x=Math.PI/2;rim.position.y=.32;shade.add(rim);
+// Douille et ampoule opaline
+const socket=lathePart(shade,[[.045,0],[.055,.04],[.05,.11],[.04,.15],[0,.15]],brushedMetal,0,-.015,0);
+const bulbMat=new THREE.MeshStandardMaterial({color:0xffe9bd,emissive:0xffc66b,emissiveIntensity:2.1,roughness:.2});
+const bulb=new THREE.Mesh(new THREE.SphereGeometry(.09,32,24),bulbMat);bulb.position.set(0,.07,0);shade.add(bulb);
+const lampLight=new THREE.PointLight(0xffc77d,3.2,5,2);lampLight.position.set(.43,1.03,0);lamp.add(lampLight);
+const lampSpot=new THREE.SpotLight(0xffd49a,5,7,Math.PI/4,.55,1.5);lampSpot.position.set(.43,1.03,0);lampSpot.target.position.set(.35,-.1,.4);lamp.add(lampSpot,lampSpot.target);
+const lightPool=new THREE.Mesh(new THREE.CircleGeometry(.72,48),new THREE.MeshBasicMaterial({color:0xffc879,transparent:true,opacity:.13,depthWrite:false,side:THREE.DoubleSide}));
+lightPool.rotation.x=-Math.PI/2;lightPool.position.set(-1.55,1.751,-.1);scene.add(lightPool);
+lamp.userData={name:"Lampe",desc:"Lampe de bureau en métal noir. Clique à nouveau pour allumer ou éteindre sa lumière."};
+lamp.userData.isLamp=true;lamp.userData.isOn=true;
 // Plante tropicale en pot tressé, avec grandes feuilles lancéolées
 const plant=new THREE.Group();plant.position.set(5.05,0,.75);scene.add(plant);
 const potMat=mat(0x9b7751,.95),soilMat=mat(0x33251b,1);
@@ -195,7 +221,18 @@ chair.userData={name:"Fauteuil",desc:"Un siège confortable pour imaginer, écri
 const targets=[];scene.traverse(o=>{if(o.userData.name)targets.push(o)});
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();const info=document.querySelector('#info');
 function show(name,desc){document.querySelector('#ititle').textContent=name;document.querySelector('#idesc').textContent=desc;info.classList.add('show')}
-renderer.domElement.addEventListener('pointerdown',e=>{mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(mouse,camera);const hit=ray.intersectObjects(targets);if(hit.length){const d=hit[0].object.userData;show(d.name,d.desc||'Découvre cette rubrique de mon portfolio.')}});
+renderer.domElement.addEventListener('pointerdown',e=>{
+ mouse.x=e.clientX/innerWidth*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;ray.setFromCamera(mouse,camera);
+ const hit=ray.intersectObjects(targets,true);
+ if(hit.length){
+  let object=hit[0].object;while(object&&!object.userData?.name)object=object.parent;
+  if(object?.userData?.isLamp){
+   object.userData.isOn=!object.userData.isOn;
+   const on=object.userData.isOn;lampLight.intensity=on?3.2:0;lampSpot.intensity=on?5:0;bulbMat.emissiveIntensity=on?2.1:0;lightPool.visible=on;
+   show("Lampe "+(on?"allumée":"éteinte"),on?"La lumière chaude éclaire le bureau. Clique sur la lampe pour l’éteindre.":"La lumière est éteinte. Clique sur la lampe pour la rallumer.");
+  }else if(object?.userData?.name){const d=object.userData;show(d.name,d.desc||"Découvre cette rubrique de mon portfolio.");}
+ }
+});
 const content={about:['À propos','Valentin Gollion — concepteur-rédacteur, graphiste et community manager. Basé à Lyon et ses alentours.'],work:['Expériences','Parcours professionnel, projets radio et campagnes de communication.'],skills:['Compétences','Rédaction publicitaire, création graphique, montage vidéo et réseaux sociaux.'],contact:['Contact','Échangeons autour de vos projets créatifs et de communication.']};
 document.querySelectorAll('.dock button').forEach(b=>b.addEventListener('click',()=>show(...content[b.dataset.id])));
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
