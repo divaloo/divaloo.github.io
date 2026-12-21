@@ -85,7 +85,7 @@ const slatBacking=mat(0x17191d,.9),slatWood=new THREE.MeshStandardMaterial({colo
 for(const x of [-4.75,-4.58,-4.41,-4.24,-4.07,-3.90,-3.73,-3.56,-3.39,-3.22,-3.05,-2.88,-2.71,-2.54,-2.37,-2.20,-2.03,-1.86,-1.69,-1.52,-1.35,-1.18,-1.01,-.84,-.67,-.50,.50,.67,.84,1.01,1.18,1.35,1.52,1.69,1.86,2.03,2.20,2.37,2.54,2.71,2.88,3.05,3.22,3.39,3.56,3.73,3.90,4.07,4.24,4.41,4.58,4.75]){
  const slat=box('Tasseau mural',x,2.5,-2.51,.075,4.95,.09,slatWood);slat.castShadow=true;
 }
-// Trois petits cadres décoratifs au-dessus du bureau
+// Trois petits cadres photo posés sur le bureau, à gauche de l'ordinateur
 function artworkTexture(index){
  const canvas=document.createElement('canvas');canvas.width=256;canvas.height=320;const ctx=canvas.getContext('2d');
  const palettes=[['#d7c7aa','#6f796f','#34454a'],['#c9b9a2','#8a735e','#343b3c'],['#d9d0bd','#687b7b','#343c43']];
@@ -93,13 +93,37 @@ function artworkTexture(index){
  ctx.fillStyle=p[1];ctx.beginPath();ctx.moveTo(0,205);ctx.lineTo(65,125);ctx.lineTo(118,190);ctx.lineTo(174,100);ctx.lineTo(256,210);ctx.lineTo(256,320);ctx.lineTo(0,320);ctx.fill();
  ctx.fillStyle=p[2];ctx.beginPath();ctx.moveTo(0,250);ctx.lineTo(85,180);ctx.lineTo(145,245);ctx.lineTo(210,165);ctx.lineTo(256,220);ctx.lineTo(256,320);ctx.lineTo(0,320);ctx.fill();
  ctx.fillStyle='rgba(255,255,255,.25)';ctx.beginPath();ctx.arc(190,65,24,0,Math.PI*2);ctx.fill();
- const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;return t;
+ const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;
 }
+function roundedFramePanel(width,height,depth,radius){
+ const s=new THREE.Shape(),x=-width/2,y=-height/2;
+ s.moveTo(x+radius,y);s.lineTo(x+width-radius,y);s.quadraticCurveTo(x+width,y,x+width,y+radius);
+ s.lineTo(x+width,y+height-radius);s.quadraticCurveTo(x+width,y+height,x+width-radius,y+height);
+ s.lineTo(x+radius,y+height);s.quadraticCurveTo(x,y+height,x,y+height-radius);
+ s.lineTo(x,y+radius);s.quadraticCurveTo(x,y,x+radius,y);
+ const g=new THREE.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.006,bevelThickness:.006,curveSegments:12});
+ g.translate(0,0,-depth/2);g.computeVertexNormals();return g;
+}
+const frameWood=[0x302a25,0x806044,0x242729].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.48,metalness:.12}));
+const frameMat=new THREE.MeshStandardMaterial({color:0xe4ddce,roughness:.9});
+const frameGlass=new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.13,roughness:.12,metalness:0,clearcoat:1,clearcoatRoughness:.06,side:THREE.DoubleSide,depthWrite:false});
 for(let i=0;i<3;i++){
- const x=(i-1)*1.05,y=3.12,z=-2.48;
- box('Cadre décoratif',x,y,z,.72,.92,.09,mat(0x171717,.4,.35));
- const art=new THREE.Mesh(new THREE.PlaneGeometry(.61,.81),new THREE.MeshStandardMaterial({map:artworkTexture(i),roughness:.82}));
- art.position.set(x,y,z+.052);scene.add(art);
+ const frame=new THREE.Group();
+ frame.position.set(-2.22+i*.45,1.755,-.28);
+ frame.rotation.y=-.08+i*.08;
+ scene.add(frame);
+ // Cadre épais en bois/métal, avec un passe-partout clair et une image en retrait
+ part(frame,roundedFramePanel(.36,.46,.045,.025),frameWood[i],0,.255,0);
+ part(frame,roundedFramePanel(.316,.414,.008,.014),frameMat,0,.255,.027);
+ const picture=new THREE.Mesh(new THREE.PlaneGeometry(.276,.37),new THREE.MeshStandardMaterial({map:artworkTexture(i),roughness:.82}));
+ picture.position.set(0,.255,.033);picture.castShadow=false;frame.add(picture);
+ // Reflet très léger du verre, sans masquer l'illustration
+ const glass=new THREE.Mesh(new THREE.PlaneGeometry(.296,.394),frameGlass);glass.position.set(0,.255,.038);frame.add(glass);
+ // Petit pied arrière incliné et patin de maintien sur le plateau
+ const support=part(frame,new THREE.BoxGeometry(.035,.31,.025),frameWood[i],0,.13,-.095);
+ support.rotation.x=-.28;
+ part(frame,new THREE.BoxGeometry(.23,.018,.12),frameWood[i],0,.012,-.015);
+ frame.userData={name:"Petit cadre photo",desc:"Un petit cadre décoratif posé sur le bureau."};
 }
 // Plateau massif aux chants adoucis, avec texture chêne dédiée
 const topShape=new THREE.Shape();const tw=5.2,td=2.2,r=.09;
